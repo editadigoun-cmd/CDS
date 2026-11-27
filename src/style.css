@@ -127,3 +127,12 @@ body{font-size:16px}
  .whatsapp-float .wa-label{display:none}
 }
 @media(prefers-reduced-motion:reduce){.art-panel,.floating-tag,.hero h1,.cta-content h2,.hero-lead,.hero-actions{animation:none!important}}
+
+
+/* CDS 3D hero illustration */
+.hero-art-image{width:49%;height:auto;min-height:0;right:5%;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;overflow:visible;z-index:2;}
+.hero-art-image .hero-illustration{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;filter:drop-shadow(0 24px 45px #0005);animation:cdsFloat 7s ease-in-out infinite;}
+.hero-art-legacy{display:none!important;}
+@keyframes cdsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@media(max-width:900px){.hero-art-image{position:relative;top:auto;right:auto;transform:none;width:min(92%,620px);margin:0 auto 35px;min-height:0}.hero-art-image .hero-illustration{max-height:460px}.hero-content{width:100%}}
+@media(max-width:560px){.hero-art-image{width:110%;margin:0 -5% 22px}.hero-art-image .hero-illustration{max-height:340px}}
