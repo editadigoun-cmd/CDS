@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" role="img" aria-labelledby="title desc">
+<title id="title">CDS — CodeCraft Digital Services</title><desc id="desc">Monogram CDS bleu marine et signature CodeCraft Digital Services.</desc>
+<rect width="112" height="112" rx="22" fill="#071b55"/>
+<path d="M57 18 88 36v40L57 94 25 76V36L57 18Z" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+<path d="M45 45h12v30H45zM62 45h12v30H62zM79 45h8v30h-8z" fill="#aeb6c8"/>
+<text x="138" y="61" font-family="Arial,sans-serif" font-size="34" font-weight="800" letter-spacing="4" fill="#071b55">CODECRAFT</text>
+<text x="140" y="88" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="6" fill="#7d879b">DIGITAL SERVICES</text>
+</svg>
