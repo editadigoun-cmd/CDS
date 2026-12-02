@@ -300,3 +300,33 @@ body{font-size:16px}
 @media(max-width:760px){.hero{min-height:1120px;align-items:flex-start}.hero-content{width:100%;padding:70px 0 0}.hero h1{font-size:clamp(43px,11vw,66px)}.hero-art-people{top:475px;right:0;width:100%;height:590px;transform:none}.phone-stage{height:560px}.premium-phone{width:252px;height:500px;transform:rotateY(-7deg) rotateZ(-3deg);animation:phoneLevitateMobile 7s ease-in-out infinite}.phone-screen-copy h3{font-size:38px}.phone-card-top{left:-2%;top:115px}.phone-card-bottom{right:-2%;bottom:95px}.phone-orbit-a{width:350px;height:180px}.phone-orbit-b{width:300px;height:480px}.phone-stage-caption{bottom:0}.hero-marquee{bottom:58px}.hero-bottom{z-index:4}.people-chip{display:none}}
 @keyframes phoneLevitateMobile{0%,100%{transform:translateY(0) rotateZ(-3deg)}50%{transform:translateY(-9px) rotateZ(-1deg)}}
 @media(prefers-reduced-motion:reduce){.premium-phone,.phone-halo,.phone-orbit,.phone-screen-photo,.phone-float-card{animation:none!important}}
+
+/* Next refinement — portfolio photography, expressive symbols and tactile motion */
+.portfolio-card-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;mix-blend-mode:screen;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .6s}
+.work-card:hover .portfolio-card-photo{transform:scale(1.06);opacity:.72}
+.visual-dashboard,.visual-brand,.visual-mobile{position:relative;isolation:isolate;overflow:hidden}
+.visual-dashboard:after,.visual-brand:after,.visual-mobile:after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(135deg,#07183b99,#0b2b6d40 55%,#081b45b8);pointer-events:none}
+.mock-browser,.brand-poster,.phone-mock{z-index:1;position:relative}
+.value-icon,.step-symbol{width:62px;height:62px;border-radius:20px;display:grid;place-items:center;color:#69dfff;background:linear-gradient(145deg,#1c4e9b,#0b2255);border:1px solid #6dbdff60;box-shadow:0 12px 28px #06153c35}
+.value-icon svg,.step-symbol svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.value-card:hover .value-icon,.process-step:hover .step-symbol{transform:translateY(-5px) rotate(-7deg);color:#fff;background:linear-gradient(145deg,#178fe5,#1849a6);box-shadow:0 15px 34px #168bdf40}
+.value-icon,.step-symbol{transition:transform .35s,background .35s,color .35s,box-shadow .35s}
+.contact-whatsapp-cta{display:flex;align-items:center;gap:13px;padding:15px 16px;margin:22px 0;border-radius:16px;border:1px solid #8ecbff55;background:linear-gradient(110deg,#123c7eaa,#0c2867aa);color:#fff;text-decoration:none;transition:transform .3s,border-color .3s}
+.contact-whatsapp-cta:hover{transform:translateY(-3px);border-color:#51d9f3}
+.wa-cta-icon{width:38px;height:38px;border-radius:13px;background:#25d366;color:#fff;display:grid;place-items:center;font-size:20px}
+.contact-whatsapp-cta span:nth-child(2){flex:1}.contact-whatsapp-cta b,.contact-whatsapp-cta small{display:block}.contact-whatsapp-cta b{font-size:11px}.contact-whatsapp-cta small{font-size:9px;color:#bfd4f4;margin-top:4px}.contact-whatsapp-cta strong{font-size:10px;color:#8de9ff}
+.work-card{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}.work-card:hover{transform:translateY(-7px);box-shadow:0 22px 55px #09245b1c}
+.service-row{transition:transform .35s,border-color .35s,background .35s}.service-row:hover{transform:translateX(7px)}
+.btn,.nav-cta,.round-link{transition:transform .25s,box-shadow .25s,background .25s}.btn:hover,.nav-cta:hover{transform:translateY(-2px)}
+.header{transition:background .3s,box-shadow .3s,backdrop-filter .3s}
+.header.is-scrolled{background:#f8fbffed;box-shadow:0 10px 35px #071b5512;backdrop-filter:blur(16px)}
+/* Better photo balance and touch layouts */
+@media(max-width:760px){.portfolio-card-photo{opacity:.42}.value-icon,.step-symbol{width:52px;height:52px;border-radius:16px}.value-icon svg,.step-symbol svg{width:30px;height:30px}.contact-whatsapp-cta{padding:13px}.service-row:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.portfolio-card-photo,.work-card,.service-row,.value-icon,.step-symbol,.btn,.nav-cta{transition:none!important}}
+
+.scroll-progress{position:fixed;z-index:1000;top:0;left:0;right:0;height:3px;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#1689ff,#45d8ef);box-shadow:0 0 12px #2bbef0aa;pointer-events:none}
+.inner-hero-visual,.portfolio-hero-visual,.contact-editorial-visual{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.inner-hero-visual.visual-in,.portfolio-hero-visual.visual-in,.contact-editorial-visual.visual-in{opacity:1;transform:translateY(0)}
+.portfolio-card-photo{clip-path:inset(8% 8% 8% 8%);opacity:0;transition:clip-path .9s cubic-bezier(.2,.7,.2,1),opacity .8s,transform .8s}
+.portfolio-card-photo.visual-in{clip-path:inset(0);opacity:.5}
+@media(prefers-reduced-motion:reduce){.inner-hero-visual,.portfolio-hero-visual,.contact-editorial-visual{opacity:1;transform:none;transition:none}.portfolio-card-photo{clip-path:none;opacity:.5}}
