@@ -424,3 +424,20 @@ body{font-size:16px}
  .nav.nav-open>a.nav-cta{min-height:58px!important;color:#fff!important}
 }
 #heroTypingWord{font-family:'Manrope',sans-serif!important;font-synthesis:none!important;font-kerning:normal!important;font-variant-ligatures:none!important}
+
+/* Typing title: use a real loaded DM Sans face, solid fill, no outline or synthetic stroke */
+#heroTypingWord{
+  font-family:'DM Sans',sans-serif!important;
+  font-weight:800!important;
+  font-style:normal!important;
+  font-synthesis:none!important;
+  letter-spacing:-.055em!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  -webkit-text-stroke:0!important;
+  text-shadow:0 2px 24px #78baff30;
+  font-kerning:normal!important;
+  font-variant-ligatures:normal!important;
+}
+.hero h1 .outline-text{color:#fff!important;-webkit-text-stroke:0!important}
+.typing-caret{background:#66ddf4!important;width:2px!important;margin-left:7px!important}
