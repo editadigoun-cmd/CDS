@@ -2,28 +2,58 @@ const menuButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav');
 
 if (menuButton && nav) {
-  menuButton.addEventListener('click', () => {
-    const open = menuButton.getAttribute('aria-expanded') === 'true';
-    menuButton.setAttribute('aria-expanded', String(!open));
-    menuButton.setAttribute('aria-label', open ? 'Ouvrir le menu' : 'Fermer le menu');
-    nav.classList.toggle('nav-open', !open);
-    document.body.classList.toggle('menu-open', !open);
-  });
-
-  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  const closeMenu = () => {
     menuButton.setAttribute('aria-expanded', 'false');
     menuButton.setAttribute('aria-label', 'Ouvrir le menu');
     nav.classList.remove('nav-open');
     document.body.classList.remove('menu-open');
-  }));
-
+    nav.removeAttribute('style');
+    nav.querySelectorAll('a').forEach(link => link.removeAttribute('style'));
+  };
+  const openMenu = () => {
+    menuButton.setAttribute('aria-expanded', 'true');
+    menuButton.setAttribute('aria-label', 'Fermer le menu');
+    document.body.classList.add('menu-open');
+    nav.classList.add('nav-open');
+    /* Inline fallback avoids mobile browser cascade conflicts. */
+    Object.assign(nav.style, {
+      display: 'flex', position: 'fixed', top: '107px', left: '0', right: '0',
+      bottom: '0', zIndex: '9999', flexDirection: 'column', alignItems: 'stretch',
+      justifyContent: 'flex-start', overflowY: 'auto', visibility: 'visible',
+      opacity: '1', padding: '30px 7% 36px',
+      background: 'radial-gradient(ellipse at 90% 5%, #1a4e9b 0%, transparent 38%), linear-gradient(155deg,#07152f 0%,#0a2257 54%,#071536 100%)'
+    });
+    nav.querySelectorAll('a').forEach((link, i) => {
+      Object.assign(link.style, {
+        display: 'flex', visibility: 'visible', opacity: '1', flex: '0 0 auto',
+        color: link.classList.contains('nav-cta') ? '#ffffff' : '#f4f8ff',
+        minHeight: link.classList.contains('nav-cta') ? '58px' : '68px',
+        alignItems: 'center', position: 'relative'
+      });
+      if (!link.classList.contains('nav-cta')) {
+        link.style.fontFamily = "'Manrope', sans-serif";
+        link.style.fontSize = 'clamp(21px, 5.8vw, 27px)';
+        link.style.fontWeight = '800';
+        link.style.padding = '14px 0 14px 43px';
+        link.style.borderBottom = '1px solid #ffffff2b';
+      } else {
+        link.style.marginTop = '24px';
+        link.style.padding = '18px 20px';
+        link.style.borderRadius = '13px';
+        link.style.background = 'linear-gradient(100deg,#1978d0,#17469d)';
+      }
+    });
+  };
+  menuButton.addEventListener('click', () => {
+    if (menuButton.getAttribute('aria-expanded') === 'true') closeMenu();
+    else openMenu();
+  });
+  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      menuButton.setAttribute('aria-expanded', 'false');
-      menuButton.setAttribute('aria-label', 'Ouvrir le menu');
-      nav.classList.remove('nav-open');
-      document.body.classList.remove('menu-open');
-    }
+    if (event.key === 'Escape') closeMenu();
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 760) closeMenu();
   });
 }
 
