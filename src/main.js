@@ -113,3 +113,24 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   }), { threshold: 0.14 });
   motionTargets.forEach(target => { target.classList.add('reveal'); motionObserver.observe(target); });
 }
+
+/* Gentle scroll depth on image-led sections; disabled for reduced motion/touch */
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(min-width: 900px)').matches) {
+  const depthSections = document.querySelectorAll('.intro-section, .manifesto-section, .services-section, .work-section, .cta-section');
+  let ticking = false;
+  const updateDepth = () => {
+    const vh = window.innerHeight;
+    depthSections.forEach(section => {
+      const rect = section.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.top < vh) {
+        const progress = (vh - rect.top) / (vh + rect.height);
+        section.style.backgroundPosition = 'center ' + Math.round(38 + progress * 24) + '%';
+      }
+    });
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(updateDepth); ticking = true; }
+  }, {passive:true});
+  updateDepth();
+}
