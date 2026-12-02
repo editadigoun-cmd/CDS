@@ -496,3 +496,92 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
  .round-link{width:88px;height:88px;font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.btn,.nav-cta,.text-link,.round-link,.service-arrow{transition:none!important}}
+
+
+/* Direction artistique premium — services, cartes et smartphone */
+.expertise-page{background:#f6f8fc}
+.expertise-hero{min-height:650px;padding:100px 8.2% 86px;background:linear-gradient(118deg,#06163e,#0a286e 58%,#1645a4);color:#fff;display:grid;grid-template-columns:1fr .92fr;gap:7%;align-items:center;position:relative;overflow:hidden}
+.expertise-hero:after{content:"";position:absolute;width:580px;height:580px;border:1px solid #ffffff18;border-radius:50%;right:-170px;top:-210px;box-shadow:0 0 0 65px #ffffff08,0 0 0 130px #ffffff05;pointer-events:none}
+.expertise-hero-copy{position:relative;z-index:2;max-width:610px}
+.expertise-hero h1{font:800 clamp(52px,6.5vw,88px)/1.02 var(--font);letter-spacing:-.075em;margin:30px 0}
+.expertise-hero h1 em,.expertise-end h2 em{font-style:normal;color:#9fb9f2}
+.expertise-hero-copy>p:not(.eyebrow){max-width:490px;color:#c2d0ed;font-size:16px;line-height:1.9;margin:0 0 34px}
+.expertise-hero-image{height:420px;position:relative;z-index:1;border-radius:26px;overflow:hidden;border:1px solid #ffffff45;box-shadow:0 35px 90px #020b2866;transform:rotate(1.5deg)}
+.expertise-hero-image:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#061637c9)}
+.expertise-hero-image img,.expertise-visual img{width:100%;height:100%;object-fit:cover;display:block}
+.expertise-hero-image>span{position:absolute;z-index:2;bottom:25px;left:28px;color:#fff;font-size:9px;letter-spacing:.18em;font-weight:800}
+.expertise-hero-index{position:absolute;bottom:26px;right:8.2%;display:flex;align-items:center;gap:12px;color:#b8c9ee;font-size:10px;letter-spacing:.15em}
+.expertise-hero-index i{width:70px;height:1px;background:#8ba8e7}
+.expertise-intro{padding:120px 8.2% 95px;max-width:1200px}
+.expertise-intro h2{font:800 clamp(42px,5vw,66px)/1.12 var(--font);letter-spacing:-.06em;color:#0a1c49;margin:25px 0}
+.expertise-intro h2 span{color:#8b98b1}
+.expertise-intro>p:last-child{max-width:660px;color:#626f86;font-size:16px;line-height:1.95}
+.expertise-detail{padding:90px 8.2%;display:grid;grid-template-columns:1.06fr .94fr;gap:8%;align-items:center;position:relative;overflow:hidden}
+.expertise-detail:nth-of-type(even){background:#fff}
+.expertise-detail:nth-of-type(odd){background:#edf1f8}
+.expertise-visual{height:480px;position:relative;overflow:hidden;border-radius:24px;background:#dce4f1;box-shadow:0 30px 70px #071b5520}
+.expertise-visual:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#071638b8)}
+.expertise-visual img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.expertise-detail:hover .expertise-visual img{transform:scale(1.045)}
+.visual-stamp{position:absolute;z-index:2;top:22px;left:22px;width:66px;height:66px;border-radius:18px;background:#fff;color:#0c2a70;display:flex;flex-direction:column;justify-content:center;align-items:center;font:800 22px var(--font);box-shadow:0 12px 30px #06194330}
+.visual-stamp small{font:800 8px var(--body);letter-spacing:.12em;color:#5571aa}
+.visual-caption{position:absolute;z-index:2;left:26px;right:26px;bottom:25px;color:#fff;font-size:9px;font-weight:800;letter-spacing:.16em}
+.expertise-copy{max-width:540px}
+.expertise-number{font-size:9px;letter-spacing:.18em;font-weight:800;color:#5573ae}
+.expertise-copy h2{font:800 clamp(36px,4vw,55px)/1.08 var(--font);letter-spacing:-.065em;color:#0a1b46;margin:24px 0}
+.expertise-copy h2 em{font-style:normal;color:#8795b0}
+.expertise-copy>p{font-size:14px;line-height:1.95;color:#606d83;margin:0 0 25px}
+.expertise-offers{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 32px}
+.expertise-offers span{padding:11px 14px;border:1px solid #d3dbe9;border-radius:9px;background:#ffffffb8;color:#334565;font-size:10px;font-weight:700}
+.expertise-appweb{background:#081b50!important;color:#fff}
+.expertise-appweb .expertise-copy h2{color:#fff}.expertise-appweb .expertise-copy h2 em{color:#9fb8ed}
+.expertise-appweb .expertise-copy>p{color:#b8c7e4}.expertise-appweb .expertise-number{color:#91b2f3}
+.expertise-appweb .expertise-offers span{background:#ffffff0c;border-color:#ffffff2d;color:#e6edfc}
+.expertise-mobile{background:#e9eff8!important}.expertise-mobile .expertise-visual{border-radius:46px 46px 20px 20px}
+.expertise-design{background:#fff!important}.expertise-design .expertise-visual{border-radius:20px 100px 20px 20px}
+.expertise-end{padding:110px 8.2%;background:linear-gradient(115deg,#07183f,#123a91);color:#fff;position:relative;overflow:hidden}
+.expertise-end:after{content:"CDS";position:absolute;right:5%;bottom:-80px;font:800 240px var(--font);letter-spacing:-.1em;color:#ffffff08}
+.expertise-end h2{position:relative;z-index:1;font:800 clamp(42px,5.4vw,72px)/1.08 var(--font);letter-spacing:-.065em;margin:25px 0 35px}
+.expertise-end .btn{position:relative;z-index:1}.expertise-detail .btn{margin-top:2px}
+.value-card,.work-card,.portfolio-card,.service-card,.feature-card{border-radius:22px!important;overflow:hidden;box-shadow:0 14px 40px #071b5510;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s}
+.value-card{border:1px solid #ffffff25}
+.value-card:hover,.work-card:hover,.portfolio-card:hover,.service-card:hover,.feature-card:hover{transform:translateY(-8px);box-shadow:0 28px 65px #071b5524}
+.value-icon{display:grid;place-items:center;width:62px;height:62px;border-radius:18px;background:#ffffff17;border:1px solid #ffffff2c;color:#c9dcff}
+.value-icon svg,.service-icon svg,.step-symbol svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.value-light .value-icon{background:#dce6f8;border-color:#cbd8ed;color:#17428f}
+.work-visual{border-radius:20px!important;overflow:hidden}.work-meta{padding:22px 8px 0}
+.work-meta h3{font-size:20px;letter-spacing:-.035em}
+.work-meta>b{display:grid;place-items:center;width:42px;height:42px;border:1px solid #d7dfed;border-radius:50%;transition:background .3s,color .3s,transform .3s}
+.work-card:hover .work-meta>b{background:#123b91;color:#fff;transform:translate(3px,-3px)}
+/* Smartphone premium : aucun badge flottant ni élément qui chevauche le téléphone */
+.phone-stage{display:grid;place-items:center;perspective:1500px}
+.premium-phone{position:relative;isolation:isolate;border-radius:58px;padding:8px;background:linear-gradient(115deg,#f8fbff 0%,#7e899b 8%,#1a2130 18%,#e6ebf3 37%,#566174 57%,#101624 78%,#f5f7fb 96%);box-shadow:inset 0 0 0 1px #ffffffdd,inset 0 0 0 3px #283143,0 45px 100px #020a237a,0 8px 20px #020a2340;transform:rotateY(-9deg) rotateZ(-1deg);animation:none!important}
+.phone-frame{position:relative;width:100%;height:100%;padding:0;border-radius:50px;background:linear-gradient(145deg,#f6f8fc,#1a2130 12%,#d5dce8 48%,#101624 88%,#f5f7fb);box-shadow:inset 0 0 0 1px #ffffffb0;overflow:hidden}
+.phone-screen{position:absolute;inset:5px;border-radius:45px;overflow:hidden;background:#07162f}
+.phone-screen-photo{width:100%;height:100%;object-fit:cover;object-position:center;transform:none!important;filter:saturate(1.08) contrast(1.08)}
+.phone-screen-shade{position:absolute;inset:0;background:linear-gradient(180deg,#06132c66 0%,#06132c05 27%,#06152c38 49%,#061329ed 100%)}
+.phone-dynamic-island{z-index:5;position:absolute;top:12px;left:50%;transform:translateX(-50%);width:104px;height:29px;border-radius:20px;background:#030509;box-shadow:inset 0 1px 2px #ffffff19}
+.phone-dynamic-island:after{content:"";position:absolute;right:13px;top:9px;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#253d70,#080c17 70%)}
+.phone-side-button{position:absolute;width:3px;background:linear-gradient(90deg,#626d80,#eef2f8,#525d70);z-index:8}
+.phone-side-left{left:-3px;top:130px;height:54px;border-radius:3px 0 0 3px}
+.phone-side-right{right:-3px;top:165px;height:78px;border-radius:0 3px 3px 0}
+.phone-status{position:absolute;z-index:6;top:15px;left:23px;right:23px;display:flex;justify-content:space-between;color:#fff;font-size:9px;font-weight:800}
+.phone-brand{position:absolute;z-index:6;top:58px;left:25px;right:25px}
+.phone-screen-copy{position:absolute;z-index:6;left:25px;right:25px;bottom:78px}
+.phone-screen-copy h3{font-size:clamp(39px,4vw,51px);line-height:.98}
+.phone-screen-bottom{position:absolute;z-index:6;bottom:22px;left:25px;right:25px}
+.phone-float-card,.phone-card-top,.phone-card-bottom,.phone-orbit,.phone-stage-caption{display:none!important}
+.phone-halo{position:absolute;width:410px;height:410px;border-radius:50%;background:radial-gradient(circle,#527de04d 0%,#3766cb1b 44%,transparent 72%);filter:blur(16px);z-index:-1}
+.phone-stage:before{content:"";position:absolute;bottom:18px;width:260px;height:30px;border-radius:50%;background:#020a2350;filter:blur(22px)}
+@media(max-width:760px){
+ .expertise-hero{padding:70px 7% 85px;grid-template-columns:1fr;gap:38px}
+ .expertise-hero-image{height:290px;transform:none}.expertise-hero h1{font-size:clamp(46px,12vw,68px)}
+ .expertise-intro{padding:80px 7% 55px}.expertise-detail{padding:65px 7%;grid-template-columns:1fr;gap:34px}
+ .expertise-detail .expertise-visual{order:0;height:320px}.expertise-detail .expertise-copy{order:1}
+ .expertise-copy h2{font-size:clamp(35px,9vw,48px)}.expertise-appweb .expertise-visual{order:0}
+ .expertise-end{padding:80px 7%}.expertise-hero-index{right:7%}
+ .premium-phone{width:min(78vw,325px);height:min(154vw,600px);max-height:600px;transform:rotateZ(-1deg)}
+ .phone-stage{height:610px}.hero-art-people{height:610px}.hero{min-height:1110px}
+}
+@media(max-width:390px){.phone-stage{height:555px}.premium-phone{width:270px;height:530px}.hero{min-height:1080px}}
+@media(prefers-reduced-motion:reduce){.expertise-visual img,.value-card,.work-card,.portfolio-card{transition:none!important}}
