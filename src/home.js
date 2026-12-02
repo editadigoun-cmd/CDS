@@ -1,30 +1,30 @@
 (function () {
   function init() {
-    var menuButton = document.querySelector('.menu');
     var nav = document.getElementById('nav');
+    var menuButton = document.querySelector('.menu');
     var year = document.getElementById('y');
 
     if (year) year.textContent = new Date().getFullYear();
 
-    if (menuButton && nav) {
-      menuButton.addEventListener('click', function () {
-        var isOpen = nav.classList.toggle('open');
-        menuButton.setAttribute('aria-expanded', String(isOpen));
-        menuButton.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
-      });
+    // Le bouton est piloté par son onclick HTML : ne pas ajouter un second
+    // toggle ici, sinon un tap ouvre puis referme immédiatement le menu.
+    function closeMenu() {
+      if (!nav || !menuButton) return;
+      nav.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Ouvrir le menu');
+      menuButton.textContent = 'Menu';
+    }
+
+    if (nav && menuButton) {
       nav.addEventListener('click', function (event) {
-        if (event.target.closest('a')) {
-          nav.classList.remove('open');
-          menuButton.setAttribute('aria-expanded', 'false');
-          menuButton.setAttribute('aria-label', 'Ouvrir le menu');
-        }
+        if (event.target.closest('a')) closeMenu();
       });
       document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') {
-          nav.classList.remove('open');
-          menuButton.setAttribute('aria-expanded', 'false');
-          menuButton.setAttribute('aria-label', 'Ouvrir le menu');
-        }
+        if (event.key === 'Escape') closeMenu();
+      });
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 900) closeMenu();
       });
     }
 
@@ -37,7 +37,7 @@
               observer.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.08, rootMargin: '0px 0px 40px 0px' });
+        }, { threshold: 0.06, rootMargin: '0px 0px 60px 0px' });
         document.body.classList.add('has-reveal');
         document.querySelectorAll('.rv, .tl').forEach(function (element) {
           observer.observe(element);
@@ -58,9 +58,10 @@
           rotator.textContent = words[index];
           rotator.classList.remove('out');
         }, 350);
-      }, 2600);
+      }, 2800);
     }
   }
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
