@@ -176,3 +176,37 @@ body{font-size:16px}
 @media(max-width:900px){.hero-art-phone{position:relative;top:auto;right:auto;transform:none;width:100%;height:570px;margin:0 auto 15px}.hero-content{width:100%}.phone-device{width:245px;height:490px}.orbit-outer{width:450px;height:450px}.orbit-inner{width:340px;height:340px}}
 @media(max-width:560px){.hero-art-phone{height:500px;width:100%;margin:0 auto 0}.phone-device{width:220px;height:440px}.phone-screen{padding-left:12px;padding-right:12px}.orbit-outer{width:340px;height:340px}.orbit-inner{width:275px;height:275px}.phone-chip{font-size:8px;padding:8px 10px}.chip-one{left:0;top:100px}.chip-two{right:0;bottom:70px}.phone-float-label{display:none}}
 @media(prefers-reduced-motion:reduce){.phone-device,.phone-orbit,.phone-chip,.feature-orb,.app-feature-card:after,.feature-progress span{animation:none!important}}
+
+/* CDS signature illustration system — editorial people + expressive service icons */
+.hero-art-people{width:49%;height:590px;right:1.5%;top:55px;display:grid;place-items:center}
+.people-scene{position:relative;width:min(100%,610px);height:510px;border-radius:46% 46% 28px 28px;background:radial-gradient(ellipse at 54% 60%,#1c66c7a8 0%,#0d2d76a0 48%,transparent 73%);isolation:isolate}
+.people-scene:before{content:"";position:absolute;inset:8% 5% 3%;border:1px solid #7ecfff30;border-radius:48% 48% 28px 28px;transform:rotate(-5deg)}
+.people-scene:after{content:"";position:absolute;width:68%;height:2px;left:17%;bottom:11%;background:linear-gradient(90deg,transparent,#27cfff,transparent);box-shadow:0 0 28px #22cfff}
+.people-illustration{position:absolute;width:100%;height:100%;inset:0;z-index:2;filter:drop-shadow(0 24px 30px #020d334d);animation:peopleFloat 7s ease-in-out infinite}
+.scene-window{position:absolute;z-index:3;border:1px solid #8ccfff65;background:#0d2a69d9;box-shadow:0 18px 50px #020b2e55;backdrop-filter:blur(12px);border-radius:12px;color:#eaf7ff}
+.window-code{left:1%;top:12%;width:150px;height:115px;padding:16px;transform:rotate(-7deg)}
+.window-code span{display:block;width:38px;height:5px;border-radius:5px;background:#21d3f4;margin-bottom:15px}
+.window-code i{display:block;width:78%;height:4px;background:#6999e8;border-radius:4px;margin:8px 0}.window-code i:nth-of-type(2){width:55%;background:#20c8e7}.window-code i:nth-of-type(3){width:68%}
+.window-code b{display:block;margin-top:12px;font-size:8px;letter-spacing:.16em;color:#9dc9ff}
+.window-chart{right:0;top:21%;width:130px;padding:15px;transform:rotate(6deg)}
+.window-chart small{font-size:8px;letter-spacing:.16em;color:#a8c7f5}.window-chart strong{display:block;font:800 24px var(--font);color:#48ddf4;margin:5px 0}
+.mini-bars{height:38px;display:flex;align-items:end;gap:5px}.mini-bars i{flex:1;background:#2b9fff;border-radius:4px 4px 0 0;height:35%}.mini-bars i:nth-child(2){height:60%}.mini-bars i:nth-child(3){height:45%}.mini-bars i:nth-child(4){height:88%}.mini-bars i:nth-child(5){height:100%}
+.scene-caption{position:absolute;z-index:4;bottom:4%;left:28%;font-size:9px;letter-spacing:.22em;color:#b8dcff}
+.caption-dot{display:inline-block;width:6px;height:6px;background:#24d8ef;border-radius:50%;margin-right:8px;box-shadow:0 0 12px #24d8ef}
+.scene-plant{position:absolute;z-index:1;right:1%;bottom:8%;width:45px;height:110px;border-bottom:22px solid #6d9dff;border-radius:0 0 10px 10px}
+.scene-plant i{position:absolute;bottom:70px;left:20px;width:22px;height:42px;background:#32b7a2;border-radius:100% 0 100% 0;transform:rotate(-25deg)}
+.scene-plant i:nth-child(2){left:0;bottom:49px;transform:rotate(-65deg);background:#55d2b5}.scene-plant i:nth-child(3){left:23px;bottom:43px;transform:rotate(35deg);background:#198d8b}
+.people-chip{position:absolute;z-index:5;padding:13px 17px;border:1px solid #8ecfff70;border-radius:30px;background:#102c69d9;color:#edf8ff;font-size:10px;font-weight:700;box-shadow:0 12px 35px #020b2e55;backdrop-filter:blur(10px);animation:chipDrift 5s ease-in-out infinite}
+.people-chip b{color:#39d8f2;font-size:15px;margin-right:8px}.chip-one{left:0;bottom:16%}.chip-two{right:0;bottom:8%;animation-delay:-2s}
+@keyframes peopleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes chipDrift{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.service-icon{width:58px;height:58px;border-radius:19px;border:1px solid #66a9ff68;background:linear-gradient(145deg,#2456a9a8,#0d2a69);display:grid;place-items:center;color:#54d8f3;transition:transform .35s,background .35s,box-shadow .35s}
+.service-icon svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s}
+.service-row:hover .service-icon{transform:translateY(-5px) rotate(-7deg);background:linear-gradient(145deg,#1d8bdb,#1747ad);box-shadow:0 12px 28px #020c314d}
+.service-row:hover .service-icon svg{transform:scale(1.12)}
+.service-row:nth-child(2) .service-icon{color:#a8baff}.service-row:nth-child(3) .service-icon{color:#51e0ee}.service-row:nth-child(4) .service-icon{color:#a8d4ff}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+@media(max-width:1050px){.hero-art-people{right:-3%;width:51%;transform:scale(.92)}.window-code{left:-2%}.window-chart{right:-1%}}
+@media(max-width:760px){.hero{min-height:980px;align-items:flex-start}.hero-content{width:100%;padding:75px 0 0}.hero h1{font-size:clamp(43px,11vw,66px)}.hero-lead{font-size:14px;max-width:95%}.hero-art-people{top:430px;right:0;width:100%;height:460px;transform:none}.people-scene{height:420px}.people-chip{font-size:9px;padding:10px 12px}.window-code{width:112px;height:92px;padding:11px;left:0;top:9%}.window-chart{width:100px;right:0;top:18%;padding:10px}.scene-caption{left:23%;font-size:7px}.service-row{grid-template-columns:25px 52px 1fr 25px;gap:12px}.service-desc{display:none}.service-icon{width:48px;height:48px;border-radius:16px}.service-icon svg{width:30px;height:30px}.service-name strong{font-size:17px}.service-name small{font-size:9px}.chip-one{left:0;bottom:5%}.chip-two{right:0;bottom:0}.hero-bottom{left:6%;right:6%}}
+@media(prefers-reduced-motion:reduce){.people-illustration,.people-chip{animation:none!important}.reveal{opacity:1;transform:none;transition:none}}
