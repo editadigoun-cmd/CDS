@@ -398,3 +398,17 @@ body{font-size:16px}
  .phone-card-bottom{right:-2%;bottom:70px;padding:10px}
 }
 @media(prefers-reduced-motion:reduce){.typing-caret{animation:none}.nav{transition:none}}
+
+/* Correctif menu mobile : liens toujours visibles, au-dessus des décors */
+@media(max-width:760px){
+ .nav.nav-open{display:flex!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;z-index:95!important}
+ .nav.nav-open>a{display:flex!important;position:relative!important;visibility:visible!important;opacity:1!important;min-height:68px!important;flex:0 0 auto!important;color:#f4f8ff!important;background:transparent!important;z-index:2!important}
+ .nav.nav-open>a:not(.nav-cta){font-family:'Manrope',sans-serif!important;font-size:clamp(21px,5.8vw,27px)!important;font-weight:800!important;line-height:1.2!important;letter-spacing:-.04em!important;padding:14px 0 14px 43px!important;border-bottom:1px solid #ffffff2b!important}
+ .nav.nav-open>a.active{color:#77e3fa!important}
+ .nav.nav-open>a.nav-cta{display:flex!important;min-height:58px!important;flex:0 0 auto!important;color:#fff!important}
+ .nav.nav-open:before,.nav.nav-open:after{position:relative;z-index:2;flex:0 0 auto}
+ .nav.nav-open:before{margin-bottom:18px!important}
+ .nav.nav-open:after{margin-top:22px!important;padding-top:18px!important}
+}
+#heroTypingWord{display:inline-block;min-width:0;font-family:'Manrope',sans-serif!important;font-size:1em!important;font-weight:800!important;font-style:normal!important;letter-spacing:-.065em!important;line-height:inherit!important;color:transparent!important;-webkit-text-stroke:1px #dce5ff!important;font-synthesis:none;font-kerning:normal;font-variant-ligatures:none;white-space:nowrap}
+.typing-caret{animation:caretBlink 1.1s steps(2,start) infinite}
