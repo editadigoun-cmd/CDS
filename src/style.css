@@ -330,3 +330,71 @@ body{font-size:16px}
 .portfolio-card-photo{clip-path:inset(8% 8% 8% 8%);opacity:0;transition:clip-path .9s cubic-bezier(.2,.7,.2,1),opacity .8s,transform .8s}
 .portfolio-card-photo.visual-in{clip-path:inset(0);opacity:.5}
 @media(prefers-reduced-motion:reduce){.inner-hero-visual,.portfolio-hero-visual,.contact-editorial-visual{opacity:1;transform:none;transition:none}.portfolio-card-photo{clip-path:none;opacity:.5}}
+
+/* CDS — premium mobile navigation, stronger hero typography and larger realistic device */
+@media(min-width:761px){
+ .hero-art-people{width:53%;right:0;top:10px;height:700px}
+ .phone-stage{height:690px}
+ .premium-phone{width:365px;height:710px;transform:rotateY(-8deg) rotateZ(-2deg)}
+ .phone-screen-copy h3{font-size:49px}
+ .phone-screen-photo{object-position:center 38%;filter:saturate(1.08) contrast(1.04)}
+ .phone-card-top{left:-3%;top:125px}
+ .phone-card-bottom{right:-1%;bottom:100px}
+ .hero-content{width:52%}
+ .hero h1{font-size:clamp(56px,6.1vw,88px)}
+}
+.phone-frame{padding:7px;border-radius:53px;background:linear-gradient(125deg,#f8fbff 0%,#8c98ac 9%,#171d2b 20%,#d9e0ec 43%,#4b566c 61%,#0b1020 83%,#e9eef6 100%);box-shadow:inset 0 0 0 1px #ffffffd9,inset 0 0 0 3px #273047,0 0 0 1px #ffffff80,0 28px 55px #02091e70}
+.phone-screen{border-radius:46px;background:#07162f}
+.phone-screen-photo{object-position:center 38%;filter:saturate(1.12) contrast(1.06);transform:scale(1.06)}
+.phone-screen-shade{background:linear-gradient(180deg,#06132c88 0%,#071b3d08 25%,#071a3d25 45%,#06152beF 78%,#061329 100%)}
+.phone-dynamic-island{top:13px;width:104px;height:27px}
+.phone-screen-copy{bottom:105px}
+.phone-screen-copy h3{font-size:clamp(39px,4vw,51px);line-height:.98}
+.typing-caret{display:inline-block;width:3px;height:.82em;background:#62ddf5;margin-left:5px;vertical-align:-.04em;animation:caretBlink .8s steps(2,start) infinite}
+@keyframes caretBlink{to{visibility:hidden}}
+/* Premium full-height mobile navigation */
+@media(max-width:760px){
+ .header{z-index:80;position:sticky;background:#ffffffed;backdrop-filter:blur(18px)}
+ .menu-toggle{position:relative;z-index:90;width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#f7faff,#e9effa);border:1px solid #dbe5f5;box-shadow:0 6px 18px #09265d12;align-items:center}
+ .menu-toggle span{width:21px;height:2px;background:#0b235f;border-radius:3px}
+ .menu-toggle[aria-expanded=true]{background:#0a1e50;border-color:#315a9e}
+ .menu-toggle[aria-expanded=true] span{background:#fff}
+ .nav{display:flex;position:fixed;top:103px;left:0;right:0;bottom:0;z-index:85;padding:34px 7% 38px;background:radial-gradient(ellipse at 90% 5%,#1a4e9b 0%,transparent 38%),linear-gradient(155deg,#07152f 0%,#0a2257 54%,#071536 100%);box-shadow:0 28px 70px #020a236b;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(-14px);transition:opacity .38s ease,visibility .38s,transform .38s cubic-bezier(.2,.7,.2,1);border-top:1px solid #ffffff20}
+ .nav:before{content:"EXPLORER CDS";display:block;color:#7cdcf5;font:800 10px var(--body);letter-spacing:.24em;margin:0 0 25px}
+ .nav:after{content:"CODECRAFT DIGITAL SERVICES  ·  CRÉATIVITÉ & TECHNOLOGIE";display:block;color:#8197bf;font:700 8px var(--body);letter-spacing:.13em;margin-top:auto;padding-top:34px}
+ .nav.nav-open{display:flex;opacity:1;visibility:visible;transform:translateY(0)}
+ .nav>a:not(.nav-cta){position:relative;display:flex;align-items:center;min-height:73px;padding:12px 0 12px 43px;border-bottom:1px solid #ffffff1c;color:#edf5ff;font:700 clamp(22px,6vw,29px) var(--font);letter-spacing:-.045em}
+ .nav>a:not(.nav-cta):before{position:absolute;left:0;top:50%;transform:translateY(-50%);font:700 10px var(--body);letter-spacing:.12em;color:#5dd6f0}
+ .nav>a:nth-child(1):before{content:"01"}.nav>a:nth-child(2):before{content:"02"}.nav>a:nth-child(3):before{content:"03"}.nav>a:nth-child(4):before{content:"04"}.nav>a:nth-child(5):before{content:"05"}
+ .nav>a:not(.nav-cta):after{content:"↗";margin-left:auto;color:#69d8f2;font-size:19px;opacity:0;transform:translateX(-8px);transition:.25s}
+ .nav>a:not(.nav-cta):hover:after,.nav>a.active:after{opacity:1;transform:translateX(0)}
+ .nav>a.active{color:#71def7}
+ .nav-cta{display:flex;align-items:center;justify-content:space-between;margin-top:28px;padding:19px 20px;border:1px solid #6ddcf077;border-radius:13px;background:linear-gradient(100deg,#1978d0,#17469d);color:#fff;font-size:13px;box-shadow:0 14px 34px #020c2c65}
+ .nav-cta span{font-size:19px}
+ body.menu-open{overflow:hidden}
+ .hero{min-height:1180px}
+ .hero-content{padding-top:62px}
+ .hero h1{font-size:clamp(43px,11.3vw,66px);line-height:1.04}
+ .hero-art-people{top:500px;bottom:auto;width:100%;height:610px;right:0;transform:none}
+ .phone-stage{height:600px}
+ .premium-phone{width:min(78vw,325px);height:min(154vw,625px);max-height:600px;transform:rotateZ(-2deg);animation:phoneLevitateMobile 8s ease-in-out infinite}
+ .phone-screen-copy h3{font-size:clamp(37px,10vw,48px)}
+ .phone-screen-copy p{font-size:10px}
+ .phone-orbit-a{width:370px;height:190px}
+ .phone-orbit-b{width:315px;height:500px}
+ .phone-card-top{left:-1%;top:100px}
+ .phone-card-bottom{right:-1%;bottom:88px}
+ .phone-stage-caption{bottom:4px}
+ .hero-marquee{bottom:56px}
+}
+@media(max-width:390px){
+ .nav{top:103px;padding-left:6%;padding-right:6%}
+ .nav>a:not(.nav-cta){min-height:65px;font-size:22px}
+ .hero{min-height:1120px}
+ .hero-art-people{top:490px}
+ .premium-phone{width:270px;height:530px}
+ .phone-stage{height:555px}
+ .phone-card-top{left:-2%;top:110px;padding:10px}
+ .phone-card-bottom{right:-2%;bottom:70px;padding:10px}
+}
+@media(prefers-reduced-motion:reduce){.typing-caret{animation:none}.nav{transition:none}}
