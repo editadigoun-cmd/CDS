@@ -585,3 +585,48 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 }
 @media(max-width:390px){.phone-stage{height:555px}.premium-phone{width:270px;height:530px}.hero{min-height:1080px}}
 @media(prefers-reduced-motion:reduce){.expertise-visual img,.value-card,.work-card,.portfolio-card{transition:none!important}}
+
+
+/* Portfolio CDS — études de cas réelles */
+.realizations-page{background:#f4f6fb}
+.realizations-hero{padding:100px 8.2% 95px;min-height:600px;display:grid;grid-template-columns:1fr .9fr;gap:7%;align-items:center;background:linear-gradient(120deg,#07183f,#0b2d78 65%,#1646a3);color:#fff;position:relative;overflow:hidden}
+.realizations-hero-copy{max-width:610px;position:relative;z-index:2}
+.realizations-hero h1{font:800 clamp(48px,6vw,82px)/1.04 var(--font);letter-spacing:-.075em;margin:30px 0}
+.realizations-hero h1 em,.realizations-intro h2 em,.realizations-end h2 em{font-style:normal;color:#9eb9f2}
+.realizations-hero-copy>p:not(.eyebrow){font-size:15px;line-height:1.9;color:#c3d1ed;max-width:510px;margin:0 0 32px}
+.realizations-hero-photo{height:390px;position:relative;overflow:hidden;border-radius:25px;border:1px solid #ffffff45;box-shadow:0 35px 80px #020b2866;transform:rotate(1.2deg)}
+.realizations-hero-photo:after,.realization-image:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#061638bd)}
+.realizations-hero-photo img,.realization-image img{width:100%;height:100%;object-fit:cover;display:block}
+.realizations-hero-photo>span{position:absolute;z-index:2;bottom:24px;left:26px;font-size:9px;font-weight:800;letter-spacing:.16em;color:white}
+.realizations-intro{padding:100px 8.2% 55px}
+.realizations-intro h2{font:800 clamp(40px,5vw,64px)/1.1 var(--font);letter-spacing:-.065em;color:#0a1b46;margin:24px 0}
+.realizations-intro>p{max-width:640px;color:#647189;font-size:15px;line-height:1.9}
+.realizations-grid{padding:20px 8.2% 115px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 30px}
+.realization-card{background:#fff;border-radius:22px;overflow:hidden;border:1px solid #e2e8f2;box-shadow:0 15px 45px #071b5510;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.realization-card:hover{transform:translateY(-8px);box-shadow:0 30px 65px #071b5522}
+.realization-image{height:310px;display:block;position:relative;overflow:hidden;background:#dce5f3}
+.realization-image img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.realization-card:hover .realization-image img{transform:scale(1.055)}
+.realization-open{position:absolute;z-index:3;right:20px;bottom:20px;padding:12px 16px;border:1px solid #ffffff70;border-radius:10px;background:#071a4dbd;color:#fff;font-size:9px;font-weight:800;letter-spacing:.12em;backdrop-filter:blur(10px)}
+.realization-count{position:absolute;z-index:3;left:22px;top:22px;color:#fff;font-size:10px;font-weight:800;letter-spacing:.16em}
+.realization-info{padding:27px 28px 30px;display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
+.realization-type{font-size:9px;font-weight:800;letter-spacing:.15em;color:#5774ad}
+.realization-info h3{font:800 27px/1.15 var(--font);letter-spacing:-.045em;color:#0a1b46;margin:13px 0}
+.realization-info p{font-size:13px;line-height:1.85;color:#66738a;margin:0;max-width:480px}
+.realization-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+.realization-tags span{padding:8px 11px;border-radius:7px;background:#f0f4fa;color:#3e5276;font-size:9px;font-weight:700}
+.realization-arrow{flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid #d6dfed;color:#143b86;font-size:19px;transition:background .3s,color .3s,transform .3s}
+.realization-card:hover .realization-arrow{background:#143b86;color:#fff;transform:translate(3px,-3px)}
+.realizations-end{padding:100px 8.2%;background:linear-gradient(115deg,#07183f,#123a91);color:#fff}
+.realizations-end h2{font:800 clamp(40px,5.3vw,70px)/1.08 var(--font);letter-spacing:-.065em;margin:25px 0 35px}
+@media(max-width:760px){
+ .realizations-hero{padding:72px 7% 80px;grid-template-columns:1fr;gap:36px}
+ .realizations-hero h1{font-size:clamp(44px,11vw,65px)}
+ .realizations-hero-photo{height:280px;transform:none}
+ .realizations-intro{padding:76px 7% 40px}
+ .realizations-grid{padding:15px 7% 80px;grid-template-columns:1fr;gap:25px}
+ .realization-image{height:245px}
+ .realization-info{padding:23px 20px 25px}
+ .realization-info h3{font-size:23px}
+ .realizations-end{padding:78px 7%}
+}
