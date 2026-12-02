@@ -76,3 +76,15 @@ details{border-bottom:1px solid var(--line);padding:22px 0}summary{cursor:pointe
 .side2{display:grid;gap:20px}.ct{display:flex;gap:20px;align-items:center;padding:28px;border-radius:24px;background:var(--deep);color:#fff;transition:transform .4s,box-shadow .4s}.ct:hover{transform:translateX(8px);box-shadow:var(--glow)}.ct svg{width:64px;height:64px;stroke:#9fb4ff;flex:none}.ct b{display:block;font:700 1.15rem var(--f1)}.ct span{color:#c3cdf2;font-size:.95rem;word-break:break-word}
 @media(max-width:900px){.ph .wrap,.pj,.sv,.fm{grid-template-columns:1fr}.pj:nth-child(even) .win{order:0}.sv{padding:32px}.ph .bigi{display:none}}
 .h nav a.on{color:#fff;border-bottom:2px solid #9fb4ff}
+
+/* Correctifs robustesse : le contenu reste visible si les animations ne démarrent pas. */
+.rv { opacity: 1; transform: none; }
+.has-reveal .rv { opacity: 0; transform: translateY(28px); }
+.has-reveal .rv.l { transform: translateX(-36px); }
+.has-reveal .rv.r { transform: translateX(36px); }
+.has-reveal .rv.in { opacity: 1; transform: none; }
+@media (max-width: 900px) {
+  .h nav.open { display: flex !important; visibility: visible; opacity: 1; }
+  .h .menu { position: relative; z-index: 12; }
+  .h nav { z-index: 11; }
+}
