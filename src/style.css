@@ -654,3 +654,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .xprofesso-wordmark strong{font:800 clamp(28px,3vw,42px)/1 var(--font);letter-spacing:-.055em}
 .xprofesso-wordmark small{flex-basis:100%;font:700 9px var(--body);letter-spacing:.34em;color:#a8c5d7;margin-top:8px}
 @media(max-width:760px){.realization-brand-panel{height:245px}.official-logo{max-height:115px}.escape-wordmark strong{font-size:27px}.xprofesso-symbol{font-size:56px}.xprofesso-wordmark strong{font-size:32px}}
+
+/* Ajustement des signatures de marques sans pictogrammes inventés */
+.escape-wordmark .escape-key,.xprofesso-symbol{display:none!important}
+.escape-wordmark strong{font-size:clamp(28px,3.5vw,44px);letter-spacing:.16em}
+.escape-wordmark small{font-size:12px;letter-spacing:.38em}
+.xprofesso-wordmark{flex-direction:column;gap:8px}
+.xprofesso-wordmark strong{font-size:clamp(32px,4vw,48px);letter-spacing:.04em;color:#fff}
+.xprofesso-wordmark small{margin-top:4px;font-size:10px;letter-spacing:.24em}
+.realization-info p{max-width:520px}
