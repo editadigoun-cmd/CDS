@@ -163,24 +163,42 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   visualTargets.forEach(target => visualObserver.observe(target));
 }
 
-/* Rotating French hero promise — typing and erasing */
+/* Texte animé : police Manrope native, rythme plus lent et régulier */
 const typingTarget = document.querySelector('#heroTypingWord');
 if (typingTarget && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const words = ['extraordinaire','inoubliable','audacieuse','unique'];
-  let wordIndex = 0, letterIndex = words[0].length, deleting = true;
+  let wordIndex = 0;
+  let letterIndex = words[0].length;
+  let deleting = true;
+  let pauseUntilNext = false;
   const typeNext = () => {
-    const word = words[wordIndex];
+    if (pauseUntilNext) {
+      pauseUntilNext = false;
+      deleting = true;
+      window.setTimeout(typeNext, 2100);
+      return;
+    }
     if (deleting) {
       letterIndex = Math.max(0, letterIndex - 1);
-      typingTarget.textContent = word.slice(0, letterIndex);
-      if (letterIndex === 0) { deleting = false; wordIndex = (wordIndex + 1) % words.length; }
+      typingTarget.textContent = words[wordIndex].slice(0, letterIndex);
+      if (letterIndex === 0) {
+        deleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        window.setTimeout(typeNext, 500);
+        return;
+      }
+      window.setTimeout(typeNext, 105);
     } else {
-      const nextWord = words[wordIndex];
-      letterIndex = Math.min(nextWord.length, letterIndex + 1);
-      typingTarget.textContent = nextWord.slice(0, letterIndex);
-      if (letterIndex === nextWord.length) deleting = true;
+      const word = words[wordIndex];
+      letterIndex = Math.min(word.length, letterIndex + 1);
+      typingTarget.textContent = word.slice(0, letterIndex);
+      if (letterIndex === word.length) {
+        pauseUntilNext = true;
+        window.setTimeout(typeNext, 2400);
+        return;
+      }
+      window.setTimeout(typeNext, 185);
     }
-    window.setTimeout(typeNext, deleting ? 75 : 115);
   };
-  window.setTimeout(typeNext, 2600);
+  window.setTimeout(typeNext, 2800);
 }
