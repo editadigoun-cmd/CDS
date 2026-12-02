@@ -192,3 +192,63 @@ html{scroll-padding-top:92px}body.h{overflow-x:clip}
  .h .trust svg{width:30px;height:30px}
 }
 @media(max-width:380px){.h .trust .wrap{grid-template-columns:1fr}.h .menu{padding:9px 11px}.h .brand img{height:34px}}
+
+
+/* Mobile overflow repair — override legacy intrinsic grid sizing */
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+.h .wrap{width:calc(100% - 32px);max-width:1180px;margin-left:auto;margin-right:auto}
+.h main,.h section,.h footer,.h header{max-width:100%;min-width:0}
+.h .bar{width:calc(100% - 32px)}
+.h .hero2 .wrap,.h .ph .wrap,.h .show .wrap,.h .why,.h .fm,.h .pj,.h .sv{min-width:0}
+.h .pj>* ,.h .sv>* ,.h .why>* ,.h .fm>* ,.h .icons>* ,.h .cards>*{min-width:0;max-width:100%}
+.h .ic>div,.h .ct>div,.h .sv>div,.h .pj>div{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.h .ct{min-width:0;max-width:100%;width:100%;overflow:hidden}
+.h .ct span{display:block;min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+.h .pj .win,.h .pj .rv,.h .pj .body,.h .pj .bar2{min-width:0;max-width:100%;width:100%}
+.h .pj .body{overflow:hidden}
+.h .pj .body b{overflow-wrap:anywhere;word-break:break-word}
+.h .tg{min-width:0;max-width:100%}
+.h .tg span{white-space:normal;overflow-wrap:anywhere}
+.h .fcard,.h form,.h label,.h input,.h select,.h textarea{min-width:0;max-width:100%}
+.h input,.h select,.h textarea{width:100%}
+@media(max-width:900px){
+ .h .bar{width:calc(100% - 32px)}
+ .h .two,.h .val{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:640px){
+ .h .wrap{width:calc(100% - 32px)!important}
+ .h .icons[style],.h .cards[style],.h .val[style]{grid-template-columns:minmax(0,1fr)!important}
+ .h .icons,.h .cards,.h .tl,.h .trust .wrap{grid-template-columns:minmax(0,1fr)!important}
+ .h .ic{width:100%;display:flex;align-items:flex-start;gap:18px;padding:22px 20px}
+ .h .ic>div{flex:1 1 auto;width:0}
+ .h .ic h3{font-size:1.18rem;line-height:1.15;overflow-wrap:normal;word-break:normal}
+ .h .ic p{font-size:.98rem;line-height:1.55;overflow-wrap:break-word}
+ .h .ic svg{width:44px;height:44px;flex:0 0 44px}
+ .h .pj{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:22px;width:100%;margin-bottom:58px}
+ .h .pj>*{grid-column:1;grid-row:auto;order:initial!important}
+ .h .pj .win{width:100%;max-width:100%}
+ .h .pj .body{height:auto;min-height:200px;aspect-ratio:16/9}
+ .h .pj .body>div{max-width:100%;padding:20px 12px}
+ .h .pj .body b{font-size:clamp(1.25rem,6vw,1.8rem)}
+ .h .pj .rv{width:100%;padding-inline:0}
+ .h .pj h2{font-size:clamp(1.8rem,8vw,2.5rem);overflow-wrap:normal}
+ .h .pj p{overflow-wrap:anywhere}
+ .h .fm{grid-template-columns:minmax(0,1fr)!important}
+ .h .side2{width:100%;min-width:0}
+ .h .ct{display:flex;gap:18px;padding:22px 18px;border-radius:24px}
+ .h .ct svg{width:52px;height:52px;flex:0 0 52px}
+ .h .fcard{padding:24px 18px}
+ .h .ph{overflow:hidden}
+ .h .ph .wrap{grid-template-columns:minmax(0,1fr)!important}
+ .h .hero2 .wrap{grid-template-columns:minmax(0,1fr)!important}
+ .h .show .wrap,.h .why{grid-template-columns:minmax(0,1fr)!important}
+ .h .why img{width:100%;max-width:100%;aspect-ratio:4/3}
+ .h .stage{width:100%;max-width:100%;overflow:hidden}
+ .h .bar2 span{max-width:65%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media(max-width:380px){
+ .h .ic{padding:18px 16px;gap:14px}
+ .h .ic svg{width:38px;height:38px;flex-basis:38px}
+ .h .ct{gap:14px;padding:20px 16px}
+}
