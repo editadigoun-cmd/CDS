@@ -162,3 +162,25 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   }), {threshold:0.12});
   visualTargets.forEach(target => visualObserver.observe(target));
 }
+
+/* Rotating French hero promise — typing and erasing */
+const typingTarget = document.querySelector('#heroTypingWord');
+if (typingTarget && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const words = ['extraordinaire','inoubliable','audacieuse','unique'];
+  let wordIndex = 0, letterIndex = words[0].length, deleting = true;
+  const typeNext = () => {
+    const word = words[wordIndex];
+    if (deleting) {
+      letterIndex = Math.max(0, letterIndex - 1);
+      typingTarget.textContent = word.slice(0, letterIndex);
+      if (letterIndex === 0) { deleting = false; wordIndex = (wordIndex + 1) % words.length; }
+    } else {
+      const nextWord = words[wordIndex];
+      letterIndex = Math.min(nextWord.length, letterIndex + 1);
+      typingTarget.textContent = nextWord.slice(0, letterIndex);
+      if (letterIndex === nextWord.length) deleting = true;
+    }
+    window.setTimeout(typeNext, deleting ? 75 : 115);
+  };
+  window.setTimeout(typeNext, 2600);
+}
