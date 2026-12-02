@@ -134,3 +134,31 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia
   }, {passive:true});
   updateDepth();
 }
+
+/* Header depth and scroll progress indicator */
+const siteHeader = document.querySelector('.header');
+const scrollProgress = document.createElement('div');
+scrollProgress.className = 'scroll-progress';
+scrollProgress.setAttribute('aria-hidden','true');
+document.body.appendChild(scrollProgress);
+let scrollFrame = false;
+const updateSiteScroll = () => {
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const ratio = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+  scrollProgress.style.transform = 'scaleX(' + ratio + ')';
+  if (siteHeader) siteHeader.classList.toggle('is-scrolled', window.scrollY > 18);
+  scrollFrame = false;
+};
+window.addEventListener('scroll', () => {
+  if (!scrollFrame) { requestAnimationFrame(updateSiteScroll); scrollFrame = true; }
+}, {passive:true});
+updateSiteScroll();
+
+/* Reveal image-led cards and editorial figures on scroll */
+const visualTargets = document.querySelectorAll('.inner-hero-visual, .portfolio-hero-visual, .contact-editorial-visual, .portfolio-card-photo');
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const visualObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('visual-in'); visualObserver.unobserve(entry.target); }
+  }), {threshold:0.12});
+  visualTargets.forEach(target => visualObserver.observe(target));
+}
