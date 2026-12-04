@@ -71,3 +71,7 @@
  .site-header:has(.nav-links.open) .nav-links a{flex-shrink:0}
 }
 @media(min-width:761px){.mobile-menu-brand{display:none}}
+
+/* Final cleanup: one brand in the mobile menu and one visual layer per card */
+@media(max-width:760px){.mobile-menu-brand{display:none!important}}
+.why-visual img{display:none!important}
