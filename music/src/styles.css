@@ -132,3 +132,61 @@
 
 
 .account-overlay{position:fixed;inset:0;z-index:80;background:#050604d9;backdrop-filter:blur(8px);display:grid;place-items:center;padding:18px}.account-modal{position:relative;width:min(100%,460px);padding:34px;border:1px solid #414638;border-radius:16px;background:#191c16;box-shadow:0 25px 90px #0009}.account-modal h2{font:800 30px Manrope;letter-spacing:-.04em;margin:15px 0 24px}.account-close{position:absolute;right:16px;top:16px}.account-field{display:grid;gap:8px;margin:17px 0;color:#c8ccbf;font-size:13px;font-weight:700}.account-field input{height:50px;width:100%;border:1px solid #414638;border-radius:9px;background:#10120e;color:#fff;padding:0 14px;outline:none;font-size:15px}.account-field input:focus{border-color:var(--accent)}.account-submit{width:100%;margin-top:14px;justify-content:center}.account-switch{font-size:13px;color:#a3a69b;text-align:center;margin:20px 0 0}.account-switch button{border:0;background:transparent;color:var(--accent);font-weight:800}.account-error{padding:11px 13px;border-radius:8px;background:#8c302a25;color:#ffaaa2;font-size:13px;line-height:1.5}.account-stats{display:flex;gap:10px;margin:18px 0}.account-stats span{padding:12px;border:1px solid var(--line);border-radius:8px;color:#c8ccbf;font-size:13px}@media(max-width:560px){.account-modal{padding:26px 20px}.account-modal h2{font-size:26px}}
+
+
+/* Premium studio refinement */
+:root{--bg:#080d18;--panel:#111827;--panel2:#172235;--line:#26344b;--muted:#9aa9c0;--text:#f4f6ff;--accent:#9b8cff;--accent-ink:#101326}
+body,.app-shell{background:var(--bg);color:var(--text)}
+.sidebar{background:#0b1220;border-color:#202d42}
+.brand-mark{background:linear-gradient(135deg,#a99bff,#6d7cff);color:#101326;box-shadow:0 8px 26px #8d7bff35}
+.brand strong span{color:#b9adff}
+.workspace-label{color:#8291aa}
+.nav-item{color:#b7c3d8}
+.nav-item.active{background:linear-gradient(100deg,#9b8cff,#7e8dff);color:#101326;box-shadow:0 8px 24px #8276ff2b}
+.nav-item:hover{background:#ffffff0d}
+.guest-card{background:#111c2e;border-color:#293b57;color:#f3f5ff}
+.guest-card-button{width:100%;text-align:left;cursor:pointer}
+.guest-card-button>svg{margin-left:auto;color:#9b8cff;flex:0 0 auto}
+.guest-icon{background:#8f83ff;color:#101326}
+.support-button{width:100%;border:0;background:transparent;text-align:left;cursor:pointer}
+.support-button:hover{color:#fff}
+.secure-note svg,.eyebrow,.step-title>span,.field-hint svg,.privacy-note svg{color:#a99cff}
+.topbar{background:#0c1422;border-color:#243149;backdrop-filter:blur(18px)}
+.topbar-context{display:grid;gap:4px}
+.topbar-context span{font-size:9px;letter-spacing:.18em;color:#8e9cb4;font-weight:800}
+.topbar-context strong{font:700 14px Manrope;color:#f5f6ff}
+.account-btn{background:#151f32;border-color:#35445e}
+.content{max-width:1480px}
+.hero-panel{background:linear-gradient(115deg,#111c2e,#151c32 58%,#211d3c);border-color:#34405c}
+.hero-visual{background:radial-gradient(circle at 50% 45%,#564d9b55,#171e32 65%)}
+.visual-glow{background:#9b8cff24}
+.vinyl-center{background:linear-gradient(135deg,#b4a9ff,#7d8cff);color:#101326}
+.primary-btn{background:linear-gradient(105deg,#a99bff,#8292ff);border-color:#a99bff;color:#101326;box-shadow:0 9px 24px #8276ff24}
+.primary-btn:hover{background:linear-gradient(105deg,#c0b7ff,#9ba8ff)}
+.secondary-btn,.ghost-btn{background:#17243a;border-color:#3a4b68;color:#f0f3ff}
+.panel,.creator-aside,.price-card,.track-list,.quick-card,.process-card,.occasion-card,.benefit-card{background:#111a2a;border-color:#293850}
+.quick-card:hover,.genre-tile:hover{border-color:#a99cff;background:#17243a}
+.type-card,.summary-grid>div,.summary-prompt,.search-box,.filter-btn{background:#0d1625;border-color:#2d3c55}
+.type-card.selected{background:#1b2040;border-color:#a99cff;box-shadow:inset 3px 0 #a99cff}
+.type-symbol,.process-icon,.benefit-icon,.quick-icon.purple,.quick-icon.pink,.quick-icon.gold,.quick-icon.cyan{background:#9b8cff20;color:#b9adff}
+.choice-chip.chosen{border-color:#a99cff;background:#24244a;color:#e6e1ff}
+.step-number{border-color:#4b5871}
+.step-item.current .step-number{border-color:#a99cff;background:#9b8cff20;color:#c4baff}
+.step-item.done .step-number{border-color:#a99cff;background:#a99cff;color:#101326}
+.field-columns select,.form-step input,.idea-input,.account-field input{background:#0a1220;border-color:#34435d;color:#f6f7ff}
+.account-modal{background:#111b2c;border-color:#394766}
+.account-field{color:#d5dcef}
+.account-field input:focus{border-color:#a99cff;box-shadow:0 0 0 3px #a99cff20}
+.account-error{background:#a83b4926;color:#ffb7c0}
+.account-switch button{color:#b8adff}
+.price-featured,.home-price-highlight,.summary-card,.aside-art{background:#1b2040;border-color:#514c8c}
+.popular-label{background:#a99cff;color:#101326}
+.status.ready{background:#9b8cff22;color:#c4baff}
+.toast{background:#b8adff;color:#101326}
+.payment-notice{background:#1b2040;border-color:#514c8c;color:#e9e6ff}
+.password-control{display:flex;position:relative;align-items:center}
+.password-control input{padding-right:52px}
+.password-toggle{position:absolute;right:7px;width:38px;height:38px;border:0;border-radius:7px;background:transparent;color:#aebbd2;display:grid;place-items:center}
+.password-toggle:hover{background:#ffffff12;color:#fff}
+.guest-card-button:focus-visible,.password-toggle:focus-visible,.support-button:focus-visible{outline:2px solid #b8adff;outline-offset:3px}
+@media(max-width:760px){.topbar-context strong{font-size:13px}.topbar-context span{font-size:8px}.topbar{gap:12px}.guest-card-button{padding:14px}.content{padding-top:24px}}
