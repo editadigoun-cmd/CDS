@@ -1,4 +1,4 @@
-import {json,markOrderPaid} from "../_lib.js";
+import {json,markOrderPaid,markOrderRefunded} from "../_lib.js";
 import {sendBrevo} from "../_email.js";
 const apiBase=env=>String(env.FEDAPAY_ENVIRONMENT||"live").toLowerCase()==="sandbox"?"https://sandbox-api.fedapay.com/v1":"https://api.fedapay.com/v1";
 export async function onRequestPost({request,env}) {
@@ -19,7 +19,9 @@ export async function onRequestPost({request,env}) {
   if(status==="approved") {
    const transitioned=await markOrderPaid(env,order);
    if(transitioned)await sendBrevo(env,{to:order.email,subject:"Paiement confirmé — CDS Music",text:"Votre paiement de "+order.amount_xof+" FCFA a été confirmé. Votre création est maintenant disponible dans votre bibliothèque.",html:"<p>Votre paiement de <strong>"+order.amount_xof+" FCFA</strong> a été confirmé.</p><p>Votre création CDS Music est maintenant disponible dans votre bibliothèque.</p>"}).catch(()=>{});
-  } else if(["canceled","declined","refunded"].includes(status)&&order.status!=="paid") {
+  } else if(status==="refunded") {
+   await markOrderRefunded(env,order);
+  } else if(["canceled","declined"].includes(status)&&order.status!=="paid") {
    await env.DB.prepare("UPDATE orders SET status=?,updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(status,order.id).run();
   }
   return json({received:true});
