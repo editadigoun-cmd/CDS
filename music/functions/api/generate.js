@@ -7,16 +7,12 @@ export async function onRequestPost({request,env}) {
  if(!creation)return json({error:"Création introuvable."},404);
  const paid=await env.DB.prepare("SELECT id FROM orders WHERE user_id=? AND status='paid' AND creation_payload LIKE ? LIMIT 1").bind(auth.user.id,"%"+id+"%").first();
  if(!paid)return json({error:"La génération sera disponible après confirmation du paiement de votre commande."},402);
- const prompt=[creation.prompt, "Genre musical: "+creation.genre, "Ambiance: "+creation.mood, "Langue: "+creation.language, "Voix: "+creation.voice, "Type: "+creation.kind].filter(Boolean).join(". ");
+ const prompt=[creation.prompt,"Genre musical: "+creation.genre,"Ambiance: "+creation.mood,"Langue: "+creation.language,"Type de voix: "+creation.voice,"Type de création: "+creation.kind].filter(Boolean).join(". ");
  await env.DB.prepare("UPDATE creations SET status='generating',updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(id).run();
  try {
-  const result=await env.MUSIC_AI.fetch("https://music-ai.internal/generate",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({prompt,isInstrumental:creation.voice==="Instrumental",lyricsOptimizer:true})});
-  const data=await result.json();
-  if(!result.ok||!data.audio)throw new Error(data.error||"Le moteur audio n'a pas retourné de fichier.");
+  const result=await env.MUSIC_AI.fetch("https://music-ai.internal/generate",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({prompt,isInstrumental:creation.voice.toLowerCase().includes("instrumental"),lyricsOptimizer:true})});
+  const data=await result.json();if(!result.ok||!data.audio)throw new Error(data.error||"Le moteur audio n'a pas retourné de fichier.");
   await env.DB.prepare("UPDATE creations SET status='ready',audio_key=?,updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(data.audio,id).run();
   return json({creation:{id,title:creation.title,status:"ready",audioUrl:data.audio},model:data.model});
- } catch(e) {
-  await env.DB.prepare("UPDATE creations SET status='failed',updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(id).run();
-  return json({error:"La génération musicale a échoué.",detail:String(e.message||e).slice(0,250)},502);
- }
+ } catch(e) {await env.DB.prepare("UPDATE creations SET status='failed',updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(id).run();return json({error:"La génération musicale a échoué.",detail:String(e.message||e).slice(0,250)},502);}
 }
