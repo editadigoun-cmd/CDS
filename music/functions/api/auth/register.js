@@ -21,6 +21,6 @@ export async function onRequestPost({request,env}) {
   return json({user:{id,email,fullName,emailVerified:false}},201,{"set-cookie":cookie(token,2592000)});
  } catch(error) {
   console.error("CDS_MUSIC_AUTH_REGISTER_FAILED",reference,stage,error?.name||"Error",error?.message||"unknown");
-  return json({error:"Une erreur technique empêche la création du compte. Réessayez dans quelques instants.",code:"AUTH_REGISTER_FAILED",reference,stage},500);
+  return json({error:"Une erreur technique empêche la création du compte. Réessayez dans quelques instants.",code:"AUTH_REGISTER_FAILED",reference,stage,diagnostic:{name:error?.name||"Error",message:String(error?.message||"unknown").slice(0,240)}},500);
  }
 }
