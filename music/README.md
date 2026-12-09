@@ -15,12 +15,12 @@ Application web CDS Music, déployée séparément sur Cloudflare Pages depuis c
 ```bash
 npm install
 npm run dev
-``
+```
 
 ## Compilation
 ```bash
 npm run build
-``
+```
 
 ## Déploiement
 - Projet Cloudflare Pages : `cds-music`
@@ -60,7 +60,9 @@ Le Worker `cds-music-ai` doit conserver sa liaison Workers AI `AI` et le modèle
 - `GET /api/credits` : solde de crédits de l'utilisateur connecté.
 
 ## Configuration externe à vérifier
-Dans le tableau de bord FedaPay, enregistrer le webhook de production :
+Dans le tableau de bord FedaPay, créer le webhook de production :
 `https://cds-music.pages.dev/api/fedapay/webhook`
 
-Les secrets sont gérés dans Cloudflare et ne doivent jamais être ajoutés au dépôt.
+Activer les notifications de transactions (approbation, annulation, déclin et remboursement). Copier la clé secrète propre à ce webhook et l'ajouter dans Cloudflare Pages > `cds-music` > Settings > Variables and Secrets > Production sous le nom `FEDAPAY_WEBHOOK_SECRET` (type Secret), puis relancer un déploiement. Le webhook refuse les notifications tant que cette clé n'est pas configurée et vérifie la signature HMAC FedaPay avec une tolérance de cinq minutes avant de relire la transaction auprès de l'API.
+
+Dans Brevo, vérifier que l'expéditeur `editadigoun@gmail.com` est autorisé pour l'envoi. Les secrets sont gérés dans Cloudflare et ne doivent jamais être ajoutés au dépôt.
