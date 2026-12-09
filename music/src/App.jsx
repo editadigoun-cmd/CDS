@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState, useRef } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import {
   AudioLines, BadgeCheck, ChevronDown, ChevronLeft, ChevronRight, CircleHelp,
   Clock3, CreditCard, Disc3, Download, Headphones, Home, Library, LockKeyhole,
@@ -13,11 +13,6 @@ const packs = [
   { count: 3, price: "1 000", note: "Le plus populaire", featured: true },
   { count: 5, price: "1 500", note: "Pour plusieurs idées", featured: false },
   
-];
-const tracks = [
-  { title: "Lumière sur ma route", style: "Afrobeat · Inspirant", date: "Aujourd’hui", duration: "03:18", status: "Prête", color: "violet" },
-  { title: "Le bonheur nous va si bien", style: "Zouk · Romantique", date: "Hier", duration: "02:54", status: "Prête", color: "blue" },
-  { title: "Debout et plus fort", style: "Gospel · Énergique", date: "En attente", duration: "—", status: "En préparation", color: "orange" },
 ];
 
 function App() {
@@ -48,7 +43,6 @@ function App() {
   useEffect(()=>{if(!currentUser||!returnedOrderId||paymentResult!=="success")return;let cancelled=false;(async()=>{try{const [or,cr]=await Promise.all([fetch("/api/orders"),fetch("/api/creations")]);const od=await or.json(),cd=await cr.json();if(cancelled)return;setOrders(od.orders||[]);setSavedCreations(cd.creations||[]);const order=(od.orders||[]).find(o=>o.id===returnedOrderId&&o.status==="paid");if(order?.creationId)await generateCreation(order.creationId);}catch{}})();return()=>{cancelled=true;};},[currentUser,returnedOrderId,paymentResult]);
   const resetPassword=async e=>{e.preventDefault();setAccountBusy(true);setAccountError("");try{const r=await fetch("/api/auth/reset-password",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({token:resetToken,password:accountPassword})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Réinitialisation impossible.");setAccountMode("login");setResetToken("");setAccountPassword("");window.history.replaceState({},"",window.location.pathname);notify("Mot de passe modifié. Connectez-vous.");}catch(err){setAccountError(err.message);}finally{setAccountBusy(false);}};
 
-  const filteredTracks = useMemo(() => tracks.filter(t => (t.title + t.style).toLowerCase().includes(query.toLowerCase())), [query]);
   const notify = (message) => { setToast(message); window.setTimeout(() => setToast(""), 2600); };
   const openCreator = () => { setStep(1); setShowCreate(true); setActive("Créer"); };
 
@@ -70,7 +64,7 @@ function App() {
       <aside className={`sidebar ${mobileMenu ? "sidebar-open" : ""}`}>
         <div className="brand">
           <div className="brand-mark"><AudioLines size={22}/></div>
-          <div><strong>CDS<span> MUSIC</span></strong><small>VOTRE STUDIO CRÉATIF</small></div>
+          <div><strong>CDS<span> MUSIC</span></strong><small>VOTRE ESPACE MUSICAL</small></div>
           <button className="icon-btn mobile-close" onClick={() => setMobileMenu(false)} aria-label="Fermer"><X size={19}/></button>
         </div>
         <div className="workspace-label">ESPACE DE CRÉATION</div>
@@ -85,7 +79,7 @@ function App() {
         <div className="workspace-label">VOTRE ESPACE</div>
         <div className="guest-card">
           <div className="guest-icon"><UserRound size={18}/></div>
-          <div><strong>Mode invité</strong><span>Vos créations restent accessibles avec votre code de commande.</span></div>
+          <div><strong>{currentUser?"Compte connecté":"Espace personnel"}</strong><span>{currentUser?"Vos créations et commandes sont enregistrées dans votre compte.":"Connectez-vous pour conserver et retrouver vos créations."}</span></div>
         </div>
         <div className="sidebar-bottom">
           <button className="support-row support-button" onClick={()=>window.location.href="mailto:editadigoun@gmail.com?subject=Assistance%20CDS%20Music"}><CircleHelp size={17}/><span>Contacter l’assistance</span><ArrowUpRight size={14}/></button>
@@ -97,7 +91,7 @@ function App() {
       <main className="main-area">{paymentNotice&&<div className="payment-notice" role="status">{paymentNotice}<button className="icon-btn" onClick={()=>setPaymentNotice("")} aria-label="Fermer"><X size={16}/></button></div> }
         <header className="topbar">
           <button className="icon-btn menu-trigger" onClick={() => setMobileMenu(true)} aria-label="Ouvrir le menu"><Menu size={21}/></button>
-          <div className="topbar-context"><span>CDS MUSIC / STUDIO</span><strong>{showCreate ? "Nouvelle création" : active}</strong></div>
+          <div className="topbar-context"><span>CDS MUSIC</span><strong>{showCreate ? "Nouvelle création" : active}</strong></div>
           <div className="top-actions">
             <button className="help-link" onClick={() => window.location.href="mailto:editadigoun@gmail.com?subject=Assistance%20CDS%20Music"}><CircleHelp size={17}/> Aide</button>
             {currentUser&&<span className="credits-badge"><Sparkles size={13}/>{generationCredits} crédit{generationCredits===1?"":"s"}</span>}<button className="account-btn" onClick={() => {setAccountError("");setAccountOpen(true);}}><UserRound size={17}/><span>{currentUser?currentUser.fullName.split(" ")[0]:"Mon espace"}</span><ChevronDown size={14}/></button>
@@ -107,8 +101,8 @@ function App() {
         {showCreate ? (
           <section className="content creator-content">
             <div className="page-heading compact-heading">
-              <div><div className="eyebrow"><Sparkles size={14}/> STUDIO DE CRÉATION</div><h1>Donnez vie à votre <em>idée.</em></h1><p>Votre inspiration suffit. Nous vous accompagnons pour créer une chanson qui vous ressemble.</p></div>
-              <button className="text-back" onClick={() => {setShowCreate(false);setActive("Accueil");}}><ChevronLeft size={17}/> Retour au studio</button>
+              <div><div className="eyebrow"><Sparkles size={14}/> ESPACE DE CRÉATION</div><h1>Donnez vie à votre <em>idée.</em></h1><p>Votre inspiration suffit. Nous vous accompagnons pour créer une chanson qui vous ressemble.</p></div>
+              <button className="text-back" onClick={() => {setShowCreate(false);setActive("Accueil");}}><ChevronLeft size={17}/> Retour à l’accueil</button>
             </div>
             <div className="creator-layout">
               <div className="creator-main panel">
@@ -175,10 +169,10 @@ function App() {
         ) : (
           <section className="content">
             <div className="hero-panel">
-              <div className="hero-copy"><div className="eyebrow"><span className="live-dot"/> LE STUDIO MUSICAL NOUVELLE GÉNÉRATION</div><h1>La musique commence<br/>par <em>une idée.</em></h1><p>Imaginez. Racontez. Créez. Transformez vos inspirations en chansons uniques, avec votre univers et votre signature.</p><div className="hero-actions"><button className="primary-btn large-btn" onClick={openCreator}><Sparkles size={18}/> Créer ma chanson <ArrowUpRight size={17}/></button><button className="ghost-btn" onClick={()=>setActive("Forfaits & tarifs")}>Découvrir les tarifs <ChevronRight size={16}/></button></div><div className="hero-trust"><span><ShieldCheck size={15}/> Simple et accessible</span><span><Headphones size={15}/> Votre univers musical</span></div></div>
+              <div className="hero-copy"><div className="eyebrow"><span className="live-dot"/> LA CRÉATION MUSICALE NOUVELLE GÉNÉRATION</div><h1>La musique commence<br/>par <em>une idée.</em></h1><p>Imaginez. Racontez. Créez. Transformez vos inspirations en chansons uniques, avec votre univers et votre signature.</p><div className="hero-actions"><button className="primary-btn large-btn" onClick={openCreator}><Sparkles size={18}/> Créer ma chanson <ArrowUpRight size={17}/></button><button className="ghost-btn" onClick={()=>setActive("Forfaits & tarifs")}>Découvrir les tarifs <ChevronRight size={16}/></button></div><div className="hero-trust"><span><ShieldCheck size={15}/> Simple et accessible</span><span><Headphones size={15}/> Votre univers musical</span></div></div>
               <div className="hero-visual"><div className="visual-glow"/><div className="vinyl vinyl-back"/><div className="vinyl"><div className="vinyl-center"><AudioLines size={31}/><small>CDS</small></div></div><div className="visual-caption"><span className="equalizer"><i/><i/><i/><i/><i/></span><div><strong>Votre prochain morceau</strong><small>Commence par une idée.</small></div><Sparkles size={17}/></div><div className="floating-pill pill-top"><Mic2 size={15}/> Votre voix, votre style</div><div className="floating-pill pill-bottom"><WandSparkles size={15}/> Création assistée</div></div>
             </div>
-            <div className="section-heading"><div><span className="eyebrow">VOTRE STUDIO, VOS RÈGLES</span><h2>Qu’avez-vous envie de créer ?</h2></div><span className="section-sub">Tout commence avec votre inspiration.</span></div>
+            <div className="section-heading"><div><span className="eyebrow">VOTRE MUSIQUE, VOS RÈGLES</span><h2>Qu’avez-vous envie de créer ?</h2></div><span className="section-sub">Tout commence avec votre inspiration.</span></div>
             <div className="quick-grid">
               <button className="quick-card" onClick={openCreator}><span className="quick-icon purple"><Sparkles size={20}/></span><strong>Une création libre</strong><small>Une mélodie née de votre imagination.</small><span className="quick-arrow"><ArrowUpRight size={17}/></span></button>
               <button className="quick-card" onClick={()=>{setKind("personnalisee");openCreator();}}><span className="quick-icon pink"><Heart size={20}/></span><strong>Une chanson personnalisée</strong><small>Un message, une histoire, une personne.</small><span className="quick-arrow"><ArrowUpRight size={17}/></span></button>
@@ -203,7 +197,7 @@ function App() {
             </div>
             <div className="section-heading home-section-heading"><div><span className="eyebrow">EXPLOREZ LES COULEURS MUSICALES</span><h2>Quel sera votre son ?</h2></div><span className="section-sub">Un style pour chaque émotion.</span></div>
             <div className="genre-showcase">{[["Afrobeat","Rythmes solaires"],["Amapiano","Groove et profondeur"],["Gospel","Force et émotion"],["Zouk","Douceur et romance"],["Rap","Mots et caractère"],["Traditionnel","Racines et modernité"]].map(([g,d],i)=><button key={g} className="genre-tile" onClick={()=>{setGenre(g==="Traditionnel"?"Musique traditionnelle":g);openCreator();}}><span>0{i+1}</span><strong>{g}</strong><small>{d}</small><ArrowUpRight size={17}/></button>)}</div>
-            <div className="section-heading home-section-heading"><div><span className="eyebrow">POURQUOI CDS MUSIC</span><h2>Un studio pensé autour de vos idées.</h2></div><span className="section-sub">La liberté de créer, sans parcours compliqué.</span></div>
+            <div className="section-heading home-section-heading"><div><span className="eyebrow">POURQUOI CDS MUSIC</span><h2>Une expérience pensée autour de vos idées.</h2></div><span className="section-sub">La liberté de créer, sans parcours compliqué.</span></div>
             <div className="benefit-grid">
               <article className="benefit-card"><span className="benefit-number">01</span><div className="benefit-icon"><WandSparkles size={22}/></div><h3>Votre idée au centre</h3><p>Partez d'une émotion, d'une personne, d'un événement ou d'un projet. Pas besoin de connaître la musique pour commencer.</p></article>
               <article className="benefit-card"><span className="benefit-number">02</span><div className="benefit-icon"><SlidersHorizontal size={22}/></div><h3>Un univers à votre image</h3><p>Choisissez votre style, l'ambiance, la langue et le type de voix qui correspondent à votre intention.</p></article>
@@ -212,7 +206,7 @@ function App() {
             </div>
             <div className="home-manifesto">
               <div className="manifesto-mark"><AudioLines size={34}/></div>
-              <div><span className="eyebrow">CDS MUSIC · LE STUDIO À VOTRE ÉCOUTE</span><h2>Ce n'est pas juste une chanson.<br/><em>C'est votre histoire qui prend forme.</em></h2><p>Un mot, un souvenir, un rêve ou le nom de votre entreprise : chaque création commence par ce que vous souhaitez raconter.</p></div>
+              <div><span className="eyebrow">CDS MUSIC · CDS MUSIC À VOTRE ÉCOUTE</span><h2>Ce n'est pas juste une chanson.<br/><em>C'est votre histoire qui prend forme.</em></h2><p>Un mot, un souvenir, un rêve ou le nom de votre entreprise : chaque création commence par ce que vous souhaitez raconter.</p></div>
               <button className="primary-btn" onClick={openCreator}>Commencer ma création <ArrowUpRight size={17}/></button>
             </div>
             <div className="home-pricing">
