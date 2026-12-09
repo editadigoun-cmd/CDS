@@ -1,4 +1,4 @@
-import {json,markOrderPaid} from "../_lib.js";
+import {json,markOrderPaid,markOrderRefunded} from "../_lib.js";
 import {sendBrevo} from "../_email.js";
 const apiBase=env=>String(env.FEDAPAY_ENVIRONMENT||"live").toLowerCase()==="sandbox"?"https://sandbox-api.fedapay.com/v1":"https://api.fedapay.com/v1";
 async function retrieve(env,id) {
@@ -19,7 +19,8 @@ async function reconcile(env,transactionId,expectedOrderId) {
   if(transitioned)await sendBrevo(env,{to:row.email,subject:"Paiement confirmé — CDS Music",text:"Votre paiement de "+row.amount_xof+" FCFA a été confirmé. Votre création est maintenant disponible dans votre bibliothèque.",html:"<p>Votre paiement de <strong>"+row.amount_xof+" FCFA</strong> a été confirmé.</p><p>Votre création CDS Music est maintenant disponible dans votre bibliothèque.</p>"}).catch(()=>{});
   return {ok:true,status:"paid"};
  }
- if(["canceled","declined","refunded"].includes(status))await env.DB.prepare("UPDATE orders SET status=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND status!='paid'").bind(status,row.id).run();
+ if(status==="refunded")await markOrderRefunded(env,row);
+ else if(["canceled","declined"].includes(status))await env.DB.prepare("UPDATE orders SET status=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND status!='paid'").bind(status,row.id).run();
  return {ok:true,status:row.status==="paid"?"paid":status||"pending"};
 }
 export async function onRequestGet({request,env}) {
