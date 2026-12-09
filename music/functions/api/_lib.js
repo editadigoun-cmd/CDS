@@ -10,4 +10,4 @@ const body=async request=>{try{return await request.json();}catch{return null;}}
 const userFor=async(request,env)=>{const token=getCookie(request);if(!token)return null;const row=await env.DB.prepare("SELECT u.id,u.email,u.full_name,u.email_verified FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?").bind(await digest(token),new Date().toISOString()).first();return row||null;};
 const requireUser=async(request,env)=>{const user=await userFor(request,env);return user?{user}:{response:json({error:"Authentification requise."},401)};};
 const newSession=async(userId,env)=>{const token=hex(crypto.getRandomValues(new Uint8Array(32)));const id=crypto.randomUUID();const expires=new Date(Date.now()+30*86400000).toISOString();await env.DB.prepare("INSERT INTO sessions(id,user_id,token_hash,expires_at) VALUES(?,?,?,?)").bind(id,userId,await digest(token),expires).run();return token;};
-export {json,cookie,clearCookie,digest,passwordHash,body,userFor,requireUser,newSession,getCookie};
+export {json,cookie,clearCookie,digest,passwordHash,body,userFor,requireUser,newSession,getCookie,hex};
