@@ -230,7 +230,10 @@ function App() {
 }
 
 function TrackRow({track,playing,onPlay,onDownload}) {
-  return <div className="track-row"><button className={`track-art ${track.color}`} onClick={onPlay}>{playing?<Pause size={19}/>:<Play size={19}/>}</button><div className="track-info"><strong>{track.title}</strong><span>{track.style}</span></div><span className="track-date">{track.date}</span><span className={`status ${track.status==="Prête"?"ready":"pending"}`}>{track.status}</span><span className="track-duration">{track.duration}</span><button className="icon-btn" onClick={onDownload} aria-label="Télécharger"><Download size={17}/></button></div>;
+  const audioRef=useRef(null);
+  const [isPlaying,setIsPlaying]=useState(false);
+  const toggle=async()=>{if(!track.audioUrl){onPlay?.();return;}try{if(audioRef.current.paused){await audioRef.current.play();setIsPlaying(true);}else{audioRef.current.pause();setIsPlaying(false);}}catch{setIsPlaying(false);}};
+  return <div className="track-row"><button className={`track-art ${track.color}`} onClick={toggle} aria-label={isPlaying?"Mettre en pause":"Écouter"}>{isPlaying?<Pause size={19}/>:<Play size={19}/>}</button><div className="track-info"><strong>{track.title}</strong><span>{track.style}</span>{track.audioUrl&&<audio ref={audioRef} src={track.audioUrl} controls preload="none" onPlay={()=>setIsPlaying(true)} onPause={()=>setIsPlaying(false)} onEnded={()=>setIsPlaying(false)}/>}</div><span className="track-date">{track.date}</span><span className={`status ${track.status==="Prête"?"ready":"pending"}`}>{track.status}</span><span className="track-duration">{track.duration}</span><button className="icon-btn" onClick={onDownload} aria-label={track.audioUrl?"Télécharger":"Générer"}>{track.audioUrl?<Download size={17}/>:<WandSparkles size={17}/>}</button></div>;
 }
 
 export default App;
