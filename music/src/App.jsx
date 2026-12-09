@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   AudioLines, BadgeCheck, ChevronDown, ChevronLeft, ChevronRight, CircleHelp,
   Clock3, CreditCard, Disc3, Download, Headphones, Home, Library, LockKeyhole,
@@ -36,6 +36,12 @@ function App() {
   const [query, setQuery] = useState("");
   const [pack, setPack] = useState(3);
   const [toast, setToast] = useState("");
+  const [accountOpen,setAccountOpen]=useState(false),[accountMode,setAccountMode]=useState("login"),[accountName,setAccountName]=useState(""),[accountEmail,setAccountEmail]=useState(""),[accountPassword,setAccountPassword]=useState(""),[accountBusy,setAccountBusy]=useState(false),[accountError,setAccountError]=useState(""),[currentUser,setCurrentUser]=useState(null),[savedCreations,setSavedCreations]=useState([]),[orders,setOrders]=useState([]);
+  useEffect(()=>{fetch("/api/auth/me").then(r=>r.json()).then(d=>setCurrentUser(d.user||null)).catch(()=>{});},[]);
+  useEffect(()=>{if(currentUser){fetch("/api/creations").then(r=>r.json()).then(d=>setSavedCreations(d.creations||[])).catch(()=>{});fetch("/api/orders").then(r=>r.json()).then(d=>setOrders(d.orders||[])).catch(()=>{});}else{setSavedCreations([]);setOrders([]);}},[currentUser]);
+  const submitAccount=async e=>{e.preventDefault();setAccountBusy(true);setAccountError("");try{const endpoint=accountMode==="register"?"/api/auth/register":"/api/auth/login";const payload=accountMode==="register"?{fullName:accountName,email:accountEmail,password:accountPassword}:{email:accountEmail,password:accountPassword};const r=await fetch(endpoint,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok)throw new Error(d.error||"Connexion impossible.");setCurrentUser(d.user);setAccountOpen(false);setAccountPassword("");notify(accountMode==="register"?"Compte créé avec succès.":"Connexion réussie.");}catch(err){setAccountError(err.message);}finally{setAccountBusy(false);}};
+  const logout=async()=>{await fetch("/api/auth/logout",{method:"POST"}).catch(()=>{});setCurrentUser(null);notify("Vous êtes déconnecté.");};
+  const saveCreation=async()=>{if(!currentUser){setAccountMode("register");setAccountOpen(true);setAccountError("Créez un compte ou connectez-vous pour enregistrer votre projet.");return false;}const r=await fetch("/api/creations",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({kind,genre,mood,language,voice,prompt,title})});const d=await r.json();if(!r.ok){notify(d.error||"Enregistrement impossible.");return false;}setSavedCreations(v=>[d.creation,...v]);return true;};
 
   const filteredTracks = useMemo(() => tracks.filter(t => (t.title + t.style).toLowerCase().includes(query.toLowerCase())), [query]);
   const notify = (message) => { setToast(message); window.setTimeout(() => setToast(""), 2600); };
@@ -89,7 +95,7 @@ function App() {
           <div className="breadcrumb">Studio <ChevronRight size={14}/> <strong>{showCreate ? "Nouvelle création" : active}</strong></div>
           <div className="top-actions">
             <button className="help-link" onClick={() => notify("Le centre d’aide sera bientôt disponible.")}><CircleHelp size={17}/> Aide</button>
-            <button className="account-btn" onClick={() => notify("La connexion et la création de compte seront activées prochainement.")}><UserRound size={17}/><span>Mon espace</span><ChevronDown size={14}/></button>
+            <button className="account-btn" onClick={() => {setAccountError("");setAccountOpen(true);}}><UserRound size={17}/><span>{currentUser?currentUser.fullName.split(" ")[0]:"Mon espace"}</span><ChevronDown size={14}/></button>
           </div>
         </header>
 
@@ -214,6 +220,7 @@ function App() {
           </section>
         )}
       </main>
+      {accountOpen && <div className="account-overlay" onClick={()=>setAccountOpen(false)}><section className="account-modal" onClick={e=>e.stopPropagation()}><button className="icon-btn account-close" onClick={()=>setAccountOpen(false)} aria-label="Fermer"><X size={19}/></button><div className="eyebrow"><UserRound size={14}/> VOTRE ESPACE CDS MUSIC</div><h2>{currentUser?"Votre compte":accountMode==="register"?"Créer votre compte":"Connexion"}</h2>{currentUser?<><p>Connecté en tant que <strong>{currentUser.email}</strong>.</p><p>{savedCreations.length} création(s) · {orders.length} commande(s)</p><button className="secondary-btn account-submit" onClick={logout}>Se déconnecter</button></>:<form onSubmit={submitAccount}>{accountMode==="register"&&<label className="account-field">Nom complet<input value={accountName} onChange={e=>setAccountName(e.target.value)} required minLength={2} autoComplete="name"/></label>}<label className="account-field">Adresse e-mail<input type="email" value={accountEmail} onChange={e=>setAccountEmail(e.target.value)} required autoComplete="email"/></label><label className="account-field">Mot de passe<input type="password" value={accountPassword} onChange={e=>setAccountPassword(e.target.value)} required minLength={accountMode==="register"?10:1} autoComplete={accountMode==="register"?"new-password":"current-password"}/></label>{accountError&&<p className="account-error">{accountError}</p>}<button className="primary-btn account-submit" disabled={accountBusy}>{accountBusy?"Veuillez patienter…":accountMode==="register"?"Créer mon compte":"Me connecter"}</button><p className="account-switch">{accountMode==="register"?"Déjà inscrit ?":"Pas encore de compte ?"} <button type="button" onClick={()=>{setAccountMode(accountMode==="register"?"login":"register");setAccountError("");}}>{accountMode==="register"?"Se connecter":"Créer un compte"}</button></p></form>}</section></div>}
       {toast && <div className="toast"><BadgeCheck size={17}/>{toast}</div>}
     </div>
   );
