@@ -1,4 +1,4 @@
-import {json} from "../_lib.js";
+import {json,markOrderPaid} from "../_lib.js";
 import {sendBrevo} from "../_email.js";
 const apiBase=env=>String(env.FEDAPAY_ENVIRONMENT||"live").toLowerCase()==="sandbox"?"https://sandbox-api.fedapay.com/v1":"https://api.fedapay.com/v1";
 export async function onRequestPost({request,env}) {
@@ -11,13 +11,14 @@ export async function onRequestPost({request,env}) {
   const raw=await response.json().catch(()=>({}));
   if(!response.ok)return json({error:"Transaction verification failed"},502);
   const tx=raw?.["v1/transaction"]||raw?.transaction||raw?.data||raw;
-  const order=await env.DB.prepare("SELECT id,email,amount_xof,status,pack_count FROM orders WHERE payment_reference=?").bind(String(txId)).first();
+  const order=await env.DB.prepare("SELECT id,user_id,email,amount_xof,status,pack_count FROM orders WHERE payment_reference=?").bind(String(txId)).first();
   if(!order)return json({received:true,ignored:true});
   if(Number(tx.amount)!==Number(order.amount_xof))return json({error:"Amount mismatch"},400);
+  const currency=tx.currency?.iso||tx.currency?.code||tx.currency;if(currency&&String(currency).toUpperCase()!=="XOF")return json({error:"Currency mismatch"},400);
   const status=String(tx.status||"").toLowerCase();
-  if(status==="approved"&&order.status!=="paid") {
-   const updated=await env.DB.prepare("UPDATE orders SET status='paid',updated_at=CURRENT_TIMESTAMP WHERE id=? AND status!='paid'").bind(order.id).run();
-   if(Number(updated.meta?.changes||0)>0)await sendBrevo(env,{to:order.email,subject:"Paiement confirmé — CDS Music",text:"Votre paiement de "+order.amount_xof+" FCFA a été confirmé. Votre création est maintenant disponible dans votre bibliothèque.",html:"<p>Votre paiement de <strong>"+order.amount_xof+" FCFA</strong> a été confirmé.</p><p>Votre création CDS Music est maintenant disponible dans votre bibliothèque.</p>"}).catch(()=>{});
+  if(status==="approved") {
+   const transitioned=await markOrderPaid(env,order);
+   if(transitioned)await sendBrevo(env,{to:order.email,subject:"Paiement confirmé — CDS Music",text:"Votre paiement de "+order.amount_xof+" FCFA a été confirmé. Votre création est maintenant disponible dans votre bibliothèque.",html:"<p>Votre paiement de <strong>"+order.amount_xof+" FCFA</strong> a été confirmé.</p><p>Votre création CDS Music est maintenant disponible dans votre bibliothèque.</p>"}).catch(()=>{});
   } else if(["canceled","declined","refunded"].includes(status)&&order.status!=="paid") {
    await env.DB.prepare("UPDATE orders SET status=?,updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(status,order.id).run();
   }
