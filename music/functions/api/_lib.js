@@ -1,0 +1,13 @@
+const json=(data,status=200,headers={})=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store",...headers}});
+const cookieName="cds_music_session";
+const cookie=(value,maxAge)=>`${cookieName}=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
+const clearCookie=()=>cookie("",0);
+const getCookie=(request)=>{const raw=request.headers.get("Cookie")||"";const part=raw.split(";").map(x=>x.trim()).find(x=>x.startsWith(cookieName+"="));return part?part.slice(cookieName.length+1):null;};
+const hex=(bytes)=>Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,"0")).join("");
+const digest=async(value)=>hex(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value)));
+const passwordHash=async(password,salt)=>{const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveBits"]);return hex(await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(salt),iterations:150000,hash:"SHA-256"},key,256));};
+const body=async request=>{try{return await request.json();}catch{return null;}};
+const userFor=async(request,env)=>{const token=getCookie(request);if(!token)return null;const row=await env.DB.prepare("SELECT u.id,u.email,u.full_name,u.email_verified FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?").bind(await digest(token),new Date().toISOString()).first();return row||null;};
+const requireUser=async(request,env)=>{const user=await userFor(request,env);return user?{user}:{response:json({error:"Authentification requise."},401)};};
+const newSession=async(userId,env)=>{const token=hex(crypto.getRandomValues(new Uint8Array(32)));const id=crypto.randomUUID();const expires=new Date(Date.now()+30*86400000).toISOString();await env.DB.prepare("INSERT INTO sessions(id,user_id,token_hash,expires_at) VALUES(?,?,?,?)").bind(id,userId,await digest(token),expires).run();return token;};
+export {json,cookie,clearCookie,digest,passwordHash,body,userFor,requireUser,newSession,getCookie};
