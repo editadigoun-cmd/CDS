@@ -98,7 +98,7 @@ function App() {
           <button className="icon-btn menu-trigger" onClick={() => setMobileMenu(true)} aria-label="Ouvrir le menu"><Menu size={21}/></button>
           <div className="topbar-context"><span>CDS MUSIC / STUDIO</span><strong>{showCreate ? "Nouvelle création" : active}</strong></div>
           <div className="top-actions">
-            <button className="help-link" onClick={() => notify("Le centre d’aide sera bientôt disponible.")}><CircleHelp size={17}/> Aide</button>
+            <button className="help-link" onClick={() => window.location.href="mailto:editadigoun@gmail.com?subject=Assistance%20CDS%20Music"}><CircleHelp size={17}/> Aide</button>
             <button className="account-btn" onClick={() => {setAccountError("");setAccountOpen(true);}}><UserRound size={17}/><span>{currentUser?currentUser.fullName.split(" ")[0]:"Mon espace"}</span><ChevronDown size={14}/></button>
           </div>
         </header>
