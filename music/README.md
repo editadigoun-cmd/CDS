@@ -34,7 +34,8 @@ Variables de production :
 - `BREVO_API_KEY` (secret)
 - `BREVO_SENDER_EMAIL`
 - `BREVO_SENDER_NAME`
-- `FEDAPAY_SECRET_KEY` (secret)\n- `FEDAPAY_WEBHOOK_SECRET` (secret unique copié depuis les paramètres du webhook FedaPay)
+- `FEDAPAY_SECRET_KEY` (secret)
+- `FEDAPAY_WEBHOOK_SECRET` (secret unique copié depuis les paramètres du webhook FedaPay)
 - `FEDAPAY_PUBLIC_KEY` (secret, conservée pour les intégrations front éventuelles)
 - `FEDAPAY_ENVIRONMENT` (`LIVE` ou `SANDBOX`)
 
