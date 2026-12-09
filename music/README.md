@@ -1,32 +1,65 @@
 # CDS Music
 
-Application React indépendante, isolée dans le dossier `music/` du dépôt CDS existant. Le site vitrine racine n'est pas modifié.
+Application web CDS Music, déployée séparément sur Cloudflare Pages depuis ce dépôt.
 
-## Stack
-- React 19
-- Vite 6
-- Lucide React
-- CSS responsive, expérience mobile/PWA-ready
+## Architecture de production
+- Interface : React 19 + Vite 6.
+- API : Cloudflare Pages Functions.
+- Base de données : Cloudflare D1 (utilisateurs, sessions, créations, commandes, réinitialisations et crédits).
+- Fichiers audio : Cloudflare R2.
+- Génération : Cloudflare Workers AI, MiniMax Music 2.6 via le service Worker `cds-music-ai`.
+- Paiements : FedaPay (XOF).
+- E-mails transactionnels : Brevo.
 
-## Lancer localement
+## Développement local
 ```bash
-cd music
 npm install
 npm run dev
-```
+``
 
-## Build
+## Compilation
 ```bash
 npm run build
-```
+``
 
-## État actuel
-Première base d'interface : studio d'accueil, parcours de création guidé, choix du type de chanson, style, ambiance, langue et voix, bibliothèque illustrative et page de forfaits.
+## Déploiement
+- Projet Cloudflare Pages : `cds-music`
+- Branche de production : `main`
+- Racine : `/music`
+- Commande : `npm install && npm run build`
+- Sortie : `dist`
 
-Les paiements, comptes, stockage des commandes, génération audio et téléchargements réels ne sont pas encore raccordés. Les éléments de bibliothèque sont des données de démonstration. Le tarif du forfait 10 chansons reste à définir.
+## Variables et liaisons Cloudflare
+Variables de production :
+- `BREVO_API_KEY` (secret)
+- `BREVO_SENDER_EMAIL`
+- `BREVO_SENDER_NAME`
+- `FEDAPAY_SECRET_KEY` (secret)
+- `FEDAPAY_PUBLIC_KEY` (secret, conservée pour les intégrations front éventuelles)
+- `FEDAPAY_ENVIRONMENT` (`LIVE` ou `SANDBOX`)
 
-Pour déployer séparément sur Cloudflare Pages, configurer le dossier racine du projet Pages sur `music`, la commande de build sur `npm run build` et le dossier de sortie sur `dist`.
+Liaisons :
+- D1 : `DB`
+- R2 : `AUDIO_BUCKET`
+- Service Worker : `MUSIC_AI`
 
+Le Worker `cds-music-ai` doit conserver sa liaison Workers AI `AI` et le modèle `minimax/music-2.6`.
 
-## Déploiement Cloudflare Pages
-Projet : `cds-music` · Branche : `main` · Racine : `/music` · Build : `npm install && npm run build` · Sortie : `dist`.
+## Parcours fonctionnels
+- Inscription, connexion, déconnexion et réinitialisation de mot de passe.
+- Enregistrement des créations dans D1.
+- Commandes FedaPay en XOF.
+- Confirmation de paiement par vérification serveur de la transaction, au retour FedaPay et via webhook.
+- Attribution idempotente des crédits : un forfait de 1, 3 ou 5 chansons donne le nombre correspondant de générations.
+- Débit d'un crédit à chaque génération ; restitution du crédit si la génération échoue.
+- Audio stocké dans R2 et servi uniquement au propriétaire de la création.
+
+## Endpoints de diagnostic
+- `GET /api/email/status` : état de configuration Brevo.
+- `GET /api/credits` : solde de crédits de l'utilisateur connecté.
+
+## Configuration externe à vérifier
+Dans le tableau de bord FedaPay, enregistrer le webhook de production :
+`https://cds-music.pages.dev/api/fedapay/webhook`
+
+Les secrets sont gérés dans Cloudflare et ne doivent jamais être ajoutés au dépôt.
