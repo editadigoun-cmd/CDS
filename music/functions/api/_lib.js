@@ -11,5 +11,14 @@ const userFor=async(request,env)=>{const token=getCookie(request);if(!token)retu
 const requireUser=async(request,env)=>{const user=await userFor(request,env);return user?{user}:{response:json({error:"Authentification requise."},401)};};
 const markOrderPaid=async(env,order)=>{const results=await env.DB.batch([env.DB.prepare("UPDATE orders SET status='paid',updated_at=CURRENT_TIMESTAMP WHERE id=? AND status!='paid'").bind(order.id),env.DB.prepare("INSERT OR IGNORE INTO generation_credits(id,order_id,user_id,total,remaining) VALUES(?,?,?,?,?)").bind(crypto.randomUUID(),order.id,order.user_id,Number(order.pack_count),Number(order.pack_count))]);return Number(results?.[0]?.meta?.changes||0)>0;};
 const markOrderRefunded=async(env,order)=>{await env.DB.batch([env.DB.prepare("UPDATE orders SET status='refunded',updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(order.id),env.DB.prepare("UPDATE generation_credits SET remaining=0 WHERE order_id=?").bind(order.id)]);};
+const verifyFedaPaySignature=async(payload,header,secret,tolerance=300)=>{
+ if(!payload||!header||!secret)return false;
+ const parsed=String(header).split(",").reduce((out,item)=>{const i=item.indexOf("=");if(i<0)return out;const k=item.slice(0,i).trim(),v=item.slice(i+1).trim();if(k==="t")out.timestamp=Number(v);if(k==="s"&&v)out.signatures.push(v);return out;},{timestamp:0,signatures:[]});
+ if(!Number.isFinite(parsed.timestamp)||parsed.timestamp<=0||!parsed.signatures.length)return false;
+ const age=Math.floor(Date.now()/1000)-parsed.timestamp;if(age>tolerance||age< -tolerance)return false;
+ const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
+ const expected=hex(await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(parsed.timestamp+"."+payload)));
+ return parsed.signatures.some(candidate=>{if(candidate.length!==expected.length)return false;let diff=0;for(let i=0;i<expected.length;i++)diff|=candidate.charCodeAt(i)^expected.charCodeAt(i);return diff===0;});
+};
 const newSession=async(userId,env)=>{const token=hex(crypto.getRandomValues(new Uint8Array(32)));const id=crypto.randomUUID();const expires=new Date(Date.now()+30*86400000).toISOString();await env.DB.prepare("INSERT INTO sessions(id,user_id,token_hash,expires_at) VALUES(?,?,?,?)").bind(id,userId,await digest(token),expires).run();return token;};
-export {json,cookie,clearCookie,digest,passwordHash,body,userFor,requireUser,newSession,getCookie,hex,markOrderPaid,markOrderRefunded};
+export {json,cookie,clearCookie,digest,passwordHash,body,userFor,requireUser,newSession,getCookie,hex,markOrderPaid,markOrderRefunded,verifyFedaPaySignature};
