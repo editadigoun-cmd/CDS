@@ -1,4 +1,4 @@
-import {json,cookie,digest,passwordHash,body,newSession} from "../_lib.js";
+import {json,cookie,digest,passwordHash,body,newSession,hex} from "../_lib.js";
 export async function onRequestPost({request,env}) {
  const data=await body(request);if(!data)return json({error:"Données invalides."},400);
  const fullName=String(data.fullName||"").trim();const email=String(data.email||"").trim().toLowerCase();const password=String(data.password||"");
