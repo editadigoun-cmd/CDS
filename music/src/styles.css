@@ -367,3 +367,8 @@ body{background:radial-gradient(ellipse at 78% -12%,#4c43852b,transparent 38%),v
  .step-item{font-size:9px}
  .hero-copy{padding-left:19px;padding-right:19px}
 }
+
+
+/* Solde de générations disponible */
+.credits-badge{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid rgba(124,92,255,.22);border-radius:999px;background:rgba(124,92,255,.08);color:var(--accent,#8b6cff);font-size:12px;font-weight:700;white-space:nowrap}
+@media(max-width:560px){.credits-badge{padding:7px 9px;font-size:11px}}
