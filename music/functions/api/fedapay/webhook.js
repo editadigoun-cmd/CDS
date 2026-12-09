@@ -1,21 +1,26 @@
 import {json} from "../_lib.js";
+import {sendBrevo} from "../_email.js";
 const apiBase=env=>String(env.FEDAPAY_ENVIRONMENT||"live").toLowerCase()==="sandbox"?"https://sandbox-api.fedapay.com/v1":"https://api.fedapay.com/v1";
 export async function onRequestPost({request,env}) {
  if(!env.FEDAPAY_SECRET_KEY)return json({error:"Not configured"},503);
  const event=await request.json().catch(()=>null);
- const txId=event?.entity?.id||event?.data?.id||event?.["v1/transaction"]?.id||event?.id;
+ const txId=event?.entity?.id||event?.data?.id||event?.data?.object?.id||event?.["v1/transaction"]?.id||event?.id;
  if(!txId)return json({received:true,ignored:true});
  try {
   const response=await fetch(apiBase(env)+"/transactions/"+encodeURIComponent(String(txId)),{headers:{authorization:"Bearer "+env.FEDAPAY_SECRET_KEY,accept:"application/json"}});
   const raw=await response.json().catch(()=>({}));
   if(!response.ok)return json({error:"Transaction verification failed"},502);
   const tx=raw?.["v1/transaction"]||raw?.transaction||raw?.data||raw;
-  const order=await env.DB.prepare("SELECT id,amount_xof,status FROM orders WHERE payment_reference=?").bind(String(txId)).first();
+  const order=await env.DB.prepare("SELECT id,email,amount_xof,status,pack_count FROM orders WHERE payment_reference=?").bind(String(txId)).first();
   if(!order)return json({received:true,ignored:true});
   if(Number(tx.amount)!==Number(order.amount_xof))return json({error:"Amount mismatch"},400);
   const status=String(tx.status||"").toLowerCase();
-  if(status==="approved")await env.DB.prepare("UPDATE orders SET status='paid',updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(order.id).run();
-  else if(["canceled","declined","refunded"].includes(status)&&order.status!=="paid")await env.DB.prepare("UPDATE orders SET status=?,updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(status,order.id).run();
+  if(status==="approved"&&order.status!=="paid") {
+   const updated=await env.DB.prepare("UPDATE orders SET status='paid',updated_at=CURRENT_TIMESTAMP WHERE id=? AND status!='paid'").bind(order.id).run();
+   if(Number(updated.meta?.changes||0)>0)await sendBrevo(env,{to:order.email,subject:"Paiement confirmé — CDS Music",text:"Votre paiement de "+order.amount_xof+" FCFA a été confirmé. Votre création est maintenant disponible dans votre bibliothèque.",html:"<p>Votre paiement de <strong>"+order.amount_xof+" FCFA</strong> a été confirmé.</p><p>Votre création CDS Music est maintenant disponible dans votre bibliothèque.</p>"}).catch(()=>{});
+  } else if(["canceled","declined","refunded"].includes(status)&&order.status!=="paid") {
+   await env.DB.prepare("UPDATE orders SET status=?,updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(status,order.id).run();
+  }
   return json({received:true});
  } catch(e){return json({error:"Webhook processing failed"},500);}
 }
