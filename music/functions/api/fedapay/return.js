@@ -21,7 +21,7 @@ async function reconcile(env,transactionId,expectedOrderId) {
  }
  if(status==="refunded")await markOrderRefunded(env,row);
  else if(["canceled","declined"].includes(status))await env.DB.prepare("UPDATE orders SET status=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND status!='paid'").bind(status,row.id).run();
- return {ok:true,status:row.status==="paid"?"paid":status||"pending"};
+ return {ok:true,status:status==="refunded"?"refunded":row.status==="paid"?"paid":status||"pending"};
 }
 export async function onRequestGet({request,env}) {
  const url=new URL(request.url),transactionId=url.searchParams.get("id"),orderId=url.searchParams.get("orderId");
