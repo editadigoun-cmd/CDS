@@ -1,0 +1,191 @@
+import { useMemo, useState } from "react";
+import {
+  AudioLines, BadgeCheck, ChevronDown, ChevronLeft, ChevronRight, CircleHelp,
+  Clock3, CreditCard, Disc3, Download, Headphones, Home, Library, LockKeyhole,
+  Menu, Mic2, Music2, Plus, Search, Settings2, ShieldCheck, Sparkles, UserRound,
+  Wallet, WandSparkles, X, Play, Pause, Check, ArrowUpRight, Heart, SlidersHorizontal
+} from "lucide-react";
+
+const genres = ["Afrobeat", "Amapiano", "Gospel", "Rap", "Zouk", "R&B", "Pop", "Musique traditionnelle"];
+const moods = ["Festif", "Romantique", "Inspirant", "Énergique", "Mélancolique", "Épique"];
+const packs = [
+  { count: 1, price: "400", note: "Pour découvrir", featured: false },
+  { count: 3, price: "1 000", note: "Le plus populaire", featured: true },
+  { count: 5, price: "1 500", note: "Pour plusieurs idées", featured: false },
+  { count: 10, price: "À définir", note: "Pour les grands projets", featured: false },
+];
+const tracks = [
+  { title: "Lumière sur ma route", style: "Afrobeat · Inspirant", date: "Aujourd’hui", duration: "03:18", status: "Prête", color: "violet" },
+  { title: "Le bonheur nous va si bien", style: "Zouk · Romantique", date: "Hier", duration: "02:54", status: "Prête", color: "blue" },
+  { title: "Debout et plus fort", style: "Gospel · Énergique", date: "En attente", duration: "—", status: "En préparation", color: "orange" },
+];
+
+function App() {
+  const [active, setActive] = useState("Accueil");
+  const [mobileMenu, setMobileMenu] = useState(false);
+  const [showCreate, setShowCreate] = useState(false);
+  const [step, setStep] = useState(1);
+  const [kind, setKind] = useState("libre");
+  const [genre, setGenre] = useState("Afrobeat");
+  const [mood, setMood] = useState("Inspirant");
+  const [voice, setVoice] = useState("Voix au choix");
+  const [language, setLanguage] = useState("Français");
+  const [prompt, setPrompt] = useState("");
+  const [title, setTitle] = useState("");
+  const [playing, setPlaying] = useState(null);
+  const [query, setQuery] = useState("");
+  const [pack, setPack] = useState(3);
+  const [toast, setToast] = useState("");
+
+  const filteredTracks = useMemo(() => tracks.filter(t => (t.title + t.style).toLowerCase().includes(query.toLowerCase())), [query]);
+  const notify = (message) => { setToast(message); window.setTimeout(() => setToast(""), 2600); };
+  const openCreator = () => { setStep(1); setShowCreate(true); setActive("Créer"); };
+
+  const nav = [
+    { label: "Accueil", icon: Home },
+    { label: "Créer une chanson", icon: WandSparkles },
+    { label: "Ma bibliothèque", icon: Library },
+    { label: "Forfaits & tarifs", icon: Wallet },
+  ];
+
+  const chooseNav = (label) => {
+    setMobileMenu(false);
+    if (label === "Créer une chanson") openCreator();
+    else setActive(label);
+  };
+
+  return (
+    <div className="app-shell">
+      <aside className={`sidebar ${mobileMenu ? "sidebar-open" : ""}`}>
+        <div className="brand">
+          <div className="brand-mark"><AudioLines size={22}/></div>
+          <div><strong>CDS<span> MUSIC</span></strong><small>VOTRE STUDIO CRÉATIF</small></div>
+          <button className="icon-btn mobile-close" onClick={() => setMobileMenu(false)} aria-label="Fermer"><X size={19}/></button>
+        </div>
+        <div className="workspace-label">ESPACE DE CRÉATION</div>
+        <nav className="main-nav">
+          {nav.map(({label, icon: Icon}) => (
+            <button key={label} className={`nav-item ${(active === label || (label === "Créer une chanson" && showCreate)) ? "active" : ""}`} onClick={() => chooseNav(label)}>
+              <Icon size={18}/><span>{label}</span>{label === "Créer une chanson" && <Plus className="nav-plus" size={15}/>}
+            </button>
+          ))}
+        </nav>
+        <div className="sidebar-divider"/>
+        <div className="workspace-label">VOTRE ESPACE</div>
+        <div className="guest-card">
+          <div className="guest-icon"><UserRound size={18}/></div>
+          <div><strong>Mode invité</strong><span>Vos créations restent accessibles avec votre code de commande.</span></div>
+        </div>
+        <div className="sidebar-bottom">
+          <div className="support-row"><CircleHelp size={17}/><span>Centre d’aide</span><ArrowUpRight size={14}/></div>
+          <div className="secure-note"><ShieldCheck size={15}/> Paiements sécurisés · Données protégées</div>
+          <div className="sidebar-foot">© 2026 CDS Music</div>
+        </div>
+      </aside>
+
+      <main className="main-area">
+        <header className="topbar">
+          <button className="icon-btn menu-trigger" onClick={() => setMobileMenu(true)} aria-label="Ouvrir le menu"><Menu size={21}/></button>
+          <div className="breadcrumb">Studio <ChevronRight size={14}/> <strong>{showCreate ? "Nouvelle création" : active}</strong></div>
+          <div className="top-actions">
+            <button className="help-link" onClick={() => notify("Le centre d’aide sera bientôt disponible.")}><CircleHelp size={17}/> Aide</button>
+            <button className="account-btn" onClick={() => notify("La connexion et la création de compte seront activées prochainement.")}><UserRound size={17}/><span>Mon espace</span><ChevronDown size={14}/></button>
+          </div>
+        </header>
+
+        {showCreate ? (
+          <section className="content creator-content">
+            <div className="page-heading compact-heading">
+              <div><div className="eyebrow"><Sparkles size={14}/> STUDIO DE CRÉATION</div><h1>Donnez vie à votre <em>idée.</em></h1><p>Votre inspiration suffit. Nous vous accompagnons pour créer une chanson qui vous ressemble.</p></div>
+              <button className="text-back" onClick={() => {setShowCreate(false);setActive("Accueil");}}><ChevronLeft size={17}/> Retour au studio</button>
+            </div>
+            <div className="creator-layout">
+              <div className="creator-main panel">
+                <div className="stepper">
+                  {[["01","Votre idée"],["02","Direction musicale"],["03","Votre création"]].map(([n,l],i) => <div className={`step-item ${step === i+1 ? "current" : step > i+1 ? "done" : ""}`} key={n}><span className="step-number">{step > i+1 ? <Check size={14}/> : n}</span><span>{l}</span></div>)}
+                </div>
+                {step === 1 && <div className="form-step">
+                  <div className="step-title"><span>ÉTAPE 1 / 3</span><h2>Quelle chanson souhaitez-vous créer ?</h2><p>Choisissez votre point de départ. Vous pourrez préciser votre idée ensuite.</p></div>
+                  <div className="creation-types">
+                    {[
+                      ["libre","Création libre","Une idée, une émotion, un univers…","✦"],
+                      ["personnalisee","Chanson personnalisée","Pour une personne, une histoire ou un message.","♡"],
+                      ["evenement","Un événement","Anniversaire, mariage, célébration, hommage…","✧"],
+                      ["marque","Une marque ou un projet","Jingle, publicité, identité sonore…","◈"]
+                    ].map(([id,name,desc,symbol]) => <button key={id} className={`type-card ${kind===id?"selected":""}`} onClick={() => setKind(id)}><span className="type-symbol">{symbol}</span><span className="type-copy"><strong>{name}</strong><small>{desc}</small></span><span className="radio-dot">{kind===id && <Check size={12}/>}</span></button>)}
+                  </div>
+                  <label className="field-label" htmlFor="idea">Décrivez votre idée <span>Facultatif</span></label>
+                  <textarea id="idea" className="idea-input" value={prompt} onChange={e=>setPrompt(e.target.value)} placeholder="Ex. : Une chanson pleine d’énergie qui parle de persévérance et de réussite…"/>
+                  <div className="field-hint"><Sparkles size={14}/> Même quelques mots suffisent. Vous pourrez affiner votre idée à l’étape suivante.</div>
+                  <div className="step-actions"><span className="privacy-note"><LockKeyhole size={14}/> Votre idée reste confidentielle.</span><button className="primary-btn" onClick={() => setStep(2)}>Continuer <ChevronRight size={17}/></button></div>
+                </div>}
+                {step === 2 && <div className="form-step">
+                  <div className="step-title"><span>ÉTAPE 2 / 3</span><h2>Définissons votre univers sonore.</h2><p>Choisissez une direction. Notre moteur musical s’occupe du reste.</p></div>
+                  <label className="field-label">Style musical</label><div className="chip-grid">{genres.map(g=><button key={g} className={`choice-chip ${genre===g?"chosen":""}`} onClick={()=>setGenre(g)}>{g}</button>)}</div>
+                  <label className="field-label">Ambiance recherchée</label><div className="chip-grid mood-grid">{moods.map(m=><button key={m} className={`choice-chip ${mood===m?"chosen":""}`} onClick={()=>setMood(m)}>{m}</button>)}</div>
+                  <div className="field-columns">
+                    <div><label className="field-label" htmlFor="language">Langue</label><select id="language" value={language} onChange={e=>setLanguage(e.target.value)}><option>Français</option><option>Fon</option><option>Yoruba</option><option>Anglais</option><option>Français et Fon</option><option>Autre / à préciser</option></select></div>
+                    <div><label className="field-label" htmlFor="voice">Voix</label><select id="voice" value={voice} onChange={e=>setVoice(e.target.value)}><option>Voix au choix</option><option>Voix masculine</option><option>Voix féminine</option><option>Voix en duo</option><option>Instrumental uniquement</option></select></div>
+                  </div>
+                  <label className="field-label" htmlFor="songtitle">Titre souhaité <span>Facultatif</span></label><input id="songtitle" value={title} onChange={e=>setTitle(e.target.value)} placeholder="Donnez un titre à votre chanson"/>
+                  <div className="step-actions"><button className="secondary-btn" onClick={()=>setStep(1)}><ChevronLeft size={17}/> Retour</button><button className="primary-btn" onClick={()=>setStep(3)}>Voir le récapitulatif <ChevronRight size={17}/></button></div>
+                </div>}
+                {step === 3 && <div className="form-step">
+                  <div className="step-title"><span>ÉTAPE 3 / 3</span><h2>Votre direction artistique est prête.</h2><p>Vérifiez vos choix avant de passer à la sélection de votre forfait.</p></div>
+                  <div className="summary-card">
+                    <div className="summary-icon"><Disc3 size={25}/></div><div><small>TYPE DE CRÉATION</small><strong>{({libre:"Création libre",personnalisee:"Chanson personnalisée",evenement:"Chanson pour un événement",marque:"Marque ou projet"})[kind]}</strong></div>
+                  </div>
+                  <div className="summary-grid"><div><small>STYLE</small><strong>{genre}</strong></div><div><small>AMBIANCE</small><strong>{mood}</strong></div><div><small>LANGUE</small><strong>{language}</strong></div><div><small>VOIX</small><strong>{voice}</strong></div></div>
+                  {prompt && <div className="summary-prompt"><small>VOTRE IDÉE</small><p>{prompt}</p></div>}
+                  <div className="step-actions"><button className="secondary-btn" onClick={()=>setStep(2)}><ChevronLeft size={17}/> Modifier</button><button className="primary-btn" onClick={()=>{setShowCreate(false);setActive("Forfaits & tarifs");notify("Votre direction musicale est conservée dans cette démonstration.");}}>Choisir un forfait <ChevronRight size={17}/></button></div>
+                  <p className="demo-disclaimer">La génération audio et le paiement seront raccordés lors de la prochaine phase.</p>
+                </div>}
+              </div>
+              <aside className="creator-aside">
+                <div className="aside-art"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="art-disc"><AudioLines size={42}/></div><div className="floating-note note-one">♫</div><div className="floating-note note-two">♪</div></div>
+                <div className="aside-copy"><span className="eyebrow">L’INSPIRATION N’A PAS DE LIMITE</span><h3>Une idée devient une mélodie.</h3><p>Une chanson pour vous, pour quelqu’un, pour une marque ou simplement pour le plaisir de créer.</p></div>
+                <div className="aside-feature"><span><ShieldCheck size={16}/></span><div><strong>Votre création, vos choix</strong><small>Vous gardez le contrôle de votre direction musicale.</small></div></div>
+                <div className="aside-feature"><span><Headphones size={16}/></span><div><strong>Une expérience guidée</strong><small>Avancez à votre rythme, étape par étape.</small></div></div>
+              </aside>
+            </div>
+          </section>
+        ) : active === "Ma bibliothèque" ? (
+          <section className="content">
+            <div className="page-heading"><div><div className="eyebrow"><Library size={14}/> VOTRE ESPACE AUDIO</div><h1>Votre bibliothèque<span className="title-dot">.</span></h1><p>Retrouvez vos créations et reprenez votre parcours à tout moment.</p></div><button className="primary-btn" onClick={openCreator}><Plus size={17}/> Créer une chanson</button></div>
+            <div className="library-toolbar"><div className="search-box"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Rechercher une chanson..."/></div><button className="filter-btn" onClick={()=>notify("Filtres disponibles prochainement.")}><SlidersHorizontal size={17}/> Filtrer</button></div>
+            <div className="track-list">{filteredTracks.map((t,i)=><TrackRow key={t.title} track={t} playing={playing===i} onPlay={()=>setPlaying(playing===i?null:i)} onDownload={()=>notify("Le téléchargement sera activé après raccordement du moteur audio.")}/>)}</div>
+            <div className="library-empty-note"><LockKeyhole size={15}/> Mode démonstration : ces titres illustrent la future bibliothèque. Aucune chanson réelle n’est encore enregistrée.</div>
+          </section>
+        ) : active === "Forfaits & tarifs" ? (
+          <section className="content">
+            <div className="page-heading centered-heading"><div><div className="eyebrow"><Wallet size={14}/> TARIFS SIMPLES ET TRANSPARENTS</div><h1>Choisissez votre <em>inspiration.</em></h1><p>Un forfait adapté à vos envies. Sans abonnement obligatoire.</p></div></div>
+            <div className="pricing-grid">{packs.map(p=><div key={p.count} className={`price-card ${p.featured?"price-featured":""}`}>{p.featured&&<div className="popular-label">LE PLUS CHOISI</div>}<div className="price-count">{p.count}<span> chanson{p.count>1?"s":""}</span></div><div className="price-amount">{p.price==="À définir"?p.price:<>{p.price}<small> FCFA</small></>}</div><p>{p.note}</p><ul><li><Check size={15}/> Créations musicales personnalisées</li><li><Check size={15}/> Accès à votre espace de commande</li><li><Check size={15}/> Téléchargement audio après livraison</li></ul><button className={p.featured?"primary-btn":"secondary-btn"} onClick={()=>{setPack(p.count);notify(p.count===10?"Le tarif du forfait 10 chansons reste à confirmer.":"Forfait sélectionné. Le paiement sera raccordé prochainement.");}}>{pack===p.count?"Forfait sélectionné":"Choisir ce forfait"} <ChevronRight size={16}/></button></div>)}</div>
+            <div className="pricing-foot"><ShieldCheck size={17}/> Paiement sécurisé · Aucun abonnement · Achat possible sans compte</div>
+          </section>
+        ) : (
+          <section className="content">
+            <div className="hero-panel">
+              <div className="hero-copy"><div className="eyebrow"><span className="live-dot"/> LE STUDIO MUSICAL NOUVELLE GÉNÉRATION</div><h1>La musique commence<br/>par <em>une idée.</em></h1><p>Imaginez. Racontez. Créez. Transformez vos inspirations en chansons uniques, avec votre univers et votre signature.</p><div className="hero-actions"><button className="primary-btn large-btn" onClick={openCreator}><Sparkles size={18}/> Créer ma chanson <ArrowUpRight size={17}/></button><button className="ghost-btn" onClick={()=>setActive("Forfaits & tarifs")}>Découvrir les tarifs <ChevronRight size={16}/></button></div><div className="hero-trust"><span><ShieldCheck size={15}/> Simple et accessible</span><span><Headphones size={15}/> Votre univers musical</span></div></div>
+              <div className="hero-visual"><div className="visual-glow"/><div className="vinyl vinyl-back"/><div className="vinyl"><div className="vinyl-center"><AudioLines size={31}/><small>CDS</small></div></div><div className="visual-caption"><span className="equalizer"><i/><i/><i/><i/><i/></span><div><strong>Votre prochain morceau</strong><small>Commence par une idée.</small></div><Sparkles size={17}/></div><div className="floating-pill pill-top"><Mic2 size={15}/> Votre voix, votre style</div><div className="floating-pill pill-bottom"><WandSparkles size={15}/> Création assistée</div></div>
+            </div>
+            <div className="section-heading"><div><span className="eyebrow">VOTRE STUDIO, VOS RÈGLES</span><h2>Qu’avez-vous envie de créer ?</h2></div><span className="section-sub">Tout commence avec votre inspiration.</span></div>
+            <div className="quick-grid">
+              <button className="quick-card" onClick={openCreator}><span className="quick-icon purple"><Sparkles size={20}/></span><strong>Une création libre</strong><small>Une mélodie née de votre imagination.</small><span className="quick-arrow"><ArrowUpRight size={17}/></span></button>
+              <button className="quick-card" onClick={()=>{setKind("personnalisee");openCreator();}}><span className="quick-icon pink"><Heart size={20}/></span><strong>Une chanson personnalisée</strong><small>Un message, une histoire, une personne.</small><span className="quick-arrow"><ArrowUpRight size={17}/></span></button>
+              <button className="quick-card" onClick={()=>{setKind("evenement");openCreator();}}><span className="quick-icon gold"><Disc3 size={20}/></span><strong>Un événement</strong><small>Donnez une bande-son à vos moments.</small><span className="quick-arrow"><ArrowUpRight size={17}/></span></button>
+              <button className="quick-card" onClick={()=>{setKind("marque");openCreator();}}><span className="quick-icon cyan"><AudioLines size={20}/></span><strong>Une identité sonore</strong><small>Faites entendre votre marque.</small><span className="quick-arrow"><ArrowUpRight size={17}/></span></button>
+            </div>
+            <div className="bottom-banner"><div className="banner-icon"><Headphones size={22}/></div><div><strong>Votre musique mérite mieux qu’un modèle tout fait.</strong><span>Créez quelque chose qui vous ressemble vraiment.</span></div><button onClick={openCreator}>Commencer <ChevronRight size={16}/></button></div>
+          </section>
+        )}
+      </main>
+      {toast && <div className="toast"><BadgeCheck size={17}/>{toast}</div>}
+    </div>
+  );
+}
+
+function TrackRow({track,playing,onPlay,onDownload}) {
+  return <div className="track-row"><button className={`track-art ${track.color}`} onClick={onPlay}>{playing?<Pause size={19}/>:<Play size={19}/>}</button><div className="track-info"><strong>{track.title}</strong><span>{track.style}</span></div><span className="track-date">{track.date}</span><span className={`status ${track.status==="Prête"?"ready":"pending"}`}>{track.status}</span><span className="track-duration">{track.duration}</span><button className="icon-btn" onClick={onDownload} aria-label="Télécharger"><Download size={17}/></button></div>;
+}
+
+export default App;
