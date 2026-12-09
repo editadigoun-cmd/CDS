@@ -193,6 +193,18 @@ function App() {
             </div>
             <div className="section-heading home-section-heading"><div><span className="eyebrow">EXPLOREZ LES COULEURS MUSICALES</span><h2>Quel sera votre son ?</h2></div><span className="section-sub">Un style pour chaque émotion.</span></div>
             <div className="genre-showcase">{[["Afrobeat","Rythmes solaires"],["Amapiano","Groove et profondeur"],["Gospel","Force et émotion"],["Zouk","Douceur et romance"],["Rap","Mots et caractère"],["Traditionnel","Racines et modernité"]].map(([g,d],i)=><button key={g} className="genre-tile" onClick={()=>{setGenre(g==="Traditionnel"?"Musique traditionnelle":g);openCreator();}}><span>0{i+1}</span><strong>{g}</strong><small>{d}</small><ArrowUpRight size={17}/></button>)}</div>
+            <div className="section-heading home-section-heading"><div><span className="eyebrow">POURQUOI CDS MUSIC</span><h2>Un studio pensé autour de vos idées.</h2></div><span className="section-sub">La liberté de créer, sans parcours compliqué.</span></div>
+            <div className="benefit-grid">
+              <article className="benefit-card"><span className="benefit-number">01</span><div className="benefit-icon"><WandSparkles size={22}/></div><h3>Votre idée au centre</h3><p>Partez d'une émotion, d'une personne, d'un événement ou d'un projet. Pas besoin de connaître la musique pour commencer.</p></article>
+              <article className="benefit-card"><span className="benefit-number">02</span><div className="benefit-icon"><SlidersHorizontal size={22}/></div><h3>Un univers à votre image</h3><p>Choisissez votre style, l'ambiance, la langue et le type de voix qui correspondent à votre intention.</p></article>
+              <article className="benefit-card"><span className="benefit-number">03</span><div className="benefit-icon"><Headphones size={22}/></div><h3>Un parcours accompagné</h3><p>Avancez étape par étape, vérifiez vos choix et sélectionnez le forfait qui vous convient.</p></article>
+              <article className="benefit-card"><span className="benefit-number">04</span><div className="benefit-icon"><Wallet size={22}/></div><h3>Une formule simple</h3><p>Choisissez le nombre de chansons souhaité. Pas d'abonnement mensuel imposé.</p></article>
+            </div>
+            <div className="home-manifesto">
+              <div className="manifesto-mark"><AudioLines size={34}/></div>
+              <div><span className="eyebrow">CDS MUSIC · LE STUDIO À VOTRE ÉCOUTE</span><h2>Ce n'est pas juste une chanson.<br/><em>C'est votre histoire qui prend forme.</em></h2><p>Un mot, un souvenir, un rêve ou le nom de votre entreprise : chaque création commence par ce que vous souhaitez raconter.</p></div>
+              <button className="primary-btn" onClick={openCreator}>Commencer ma création <ArrowUpRight size={17}/></button>
+            </div>
             <div className="home-pricing">
               <div><span className="eyebrow">SIMPLE ET SANS ABONNEMENT</span><h2>La bonne formule<br/>pour votre inspiration.</h2><p>Commencez avec une chanson ou choisissez un pack pour donner vie à plusieurs idées.</p><button className="secondary-btn" onClick={()=>setActive("Forfaits & tarifs")}>Voir tous les forfaits <ChevronRight size={16}/></button></div>
               <div className="home-price-highlight"><span>À PARTIR DE</span><strong>400 <small>FCFA</small></strong><p>Pour une chanson</p><div><Check size={15}/> Achat à l’unité</div><div><Check size={15}/> Sans abonnement</div></div>
