@@ -26,3 +26,7 @@ Première base d'interface : studio d'accueil, parcours de création guidé, cho
 Les paiements, comptes, stockage des commandes, génération audio et téléchargements réels ne sont pas encore raccordés. Les éléments de bibliothèque sont des données de démonstration. Le tarif du forfait 10 chansons reste à définir.
 
 Pour déployer séparément sur Cloudflare Pages, configurer le dossier racine du projet Pages sur `music`, la commande de build sur `npm run build` et le dossier de sortie sur `dist`.
+
+
+## Déploiement Cloudflare Pages
+Projet : `cds-music` · Branche : `main` · Racine : `/music` · Build : `npm install && npm run build` · Sortie : `dist`.
