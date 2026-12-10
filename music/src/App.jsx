@@ -106,14 +106,14 @@ function App() {
 
         {showCreate ? (
           <section className="content creator-content">
-            <div className="page-heading compact-heading">
-              <div><div className="eyebrow"><Sparkles size={14}/> ESPACE DE CRÉATION</div><h1>Donnez vie à votre <em>idée.</em></h1><p>Votre inspiration suffit. Nous vous accompagnons pour créer une chanson qui vous ressemble.</p></div>
-              <button className="text-back" onClick={() => {setShowCreate(false);setActive("Studio");}}><ChevronLeft size={17}/> Retour à l’accueil</button>
+            <div className="creator-page-heading">
+              <h1>Créez ma chanson<span>.</span></h1>
+              <button className="text-back" onClick={() => {setShowCreate(false);setActive("Studio");}}><ChevronLeft size={16}/> Retour</button>
             </div>
             <div className="creator-layout">
               <div className="creator-main panel">
                 <div className="stepper">
-                  {[["01","Votre idée"],["02","Direction musicale"],["03","Paroles"],["04","Validation"],["05","Votre e-mail"]].map(([n,l],i) => <div className={`step-item ${step === i+1 ? "current" : step > i+1 ? "done" : ""}`} key={n}><span className="step-number">{step > i+1 ? <Check size={14}/> : n}</span><span>{l}</span></div>)}
+                  {[["1","Idée"],["2","Style"],["3","Paroles"],["4","Validation"],["5","E-mail"]].map(([n,l],i) => <div className={`step-item ${step === i+1 ? "current" : step > i+1 ? "done" : ""}`} key={n} aria-current={step===i+1?"step":undefined}><span className="step-number">{step > i+1 ? <Check size={13}/> : n}</span><span>{l}</span></div>)}
                 </div>
                 {step === 1 && <div className="form-step">
                   <div className="step-title"><span>ÉTAPE 1 / 4</span><h2>Quelle chanson souhaitez-vous créer ?</h2><p>Choisissez votre point de départ. Vous pourrez préciser votre idée ensuite.</p></div>
