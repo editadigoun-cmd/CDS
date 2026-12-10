@@ -17,7 +17,7 @@ async function reconcile(env,transactionId,expectedOrderId) {
  if(status==="approved") {
   const transitioned=await markOrderPaid(env,row);
   await queuePaidGuest(env,row);
-  if(transitioned)await sendBrevo(env,{to:row.email,subject:"Paiement confirmé — CDS Music",text:"Votre paiement de "+row.amount_xof+" FCFA a été confirmé. Votre création est maintenant disponible dans votre bibliothèque.",html:"<p>Votre paiement de <strong>"+row.amount_xof+" FCFA</strong> a été confirmé.</p><p>Votre création CDS Music est maintenant disponible dans votre bibliothèque.</p>"}).catch(()=>{});
+  if(transitioned){let payload={};try{payload=JSON.parse(row.creation_payload||"{}");}catch{}const guest=Boolean(payload.guestProjectId);await sendBrevo(env,{to:row.email,subject:"Paiement confirmé — CDS Music",text:guest?"Votre paiement de "+row.amount_xof+" FCFA est confirmé. Votre chanson est en cours de génération. Nous vous enverrons son lien de téléchargement dès qu’elle sera prête.":"Votre paiement de "+row.amount_xof+" FCFA a été confirmé. Votre création est maintenant disponible dans votre bibliothèque.",html:guest?"<p>Votre paiement de <strong>"+row.amount_xof+" FCFA</strong> est confirmé.</p><p>Votre chanson est en cours de génération. Nous vous enverrons son lien de téléchargement dès qu’elle sera prête.</p>":"<p>Votre paiement de <strong>"+row.amount_xof+" FCFA</strong> a été confirmé.</p><p>Votre création CDS Music est maintenant disponible dans votre bibliothèque.</p>"}).catch(()=>{});}
   return {ok:true,status:"paid"};
  }
  if(status==="refunded")await markOrderRefunded(env,row);
