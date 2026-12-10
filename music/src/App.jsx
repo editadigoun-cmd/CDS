@@ -193,9 +193,25 @@ function App() {
           </section>
         ) : (
           <section className="content">
-            <div className="hero-panel">
-              <div className="hero-copy"><div className="eyebrow"><span className="live-dot"/> LA CRÉATION MUSICALE NOUVELLE GÉNÉRATION</div><h1>La musique commence<br/>par <em>une idée.</em></h1><p>Imaginez. Racontez. Créez. Transformez vos inspirations en chansons uniques, avec votre univers et votre signature.</p><div className="hero-actions"><button className="primary-btn large-btn" onClick={openCreator}><Sparkles size={18}/> Créer ma chanson <ArrowUpRight size={17}/></button><button className="ghost-btn" onClick={()=>setActive("Forfaits & tarifs")}>Découvrir les tarifs <ChevronRight size={16}/></button></div><div className="hero-trust"><span><ShieldCheck size={15}/> Simple et accessible</span><span><Headphones size={15}/> Votre univers musical</span></div></div>
-              <div className="hero-visual"><div className="visual-glow"/><div className="vinyl vinyl-back"/><div className="vinyl"><div className="vinyl-center"><AudioLines size={31}/><small>CDS</small></div></div><div className="visual-caption"><span className="equalizer"><i/><i/><i/><i/><i/></span><div><strong>Votre prochain morceau</strong><small>Commence par une idée.</small></div><Sparkles size={17}/></div><div className="floating-pill pill-top"><Mic2 size={15}/> Votre voix, votre style</div><div className="floating-pill pill-bottom"><WandSparkles size={15}/> Création assistée</div></div>
+            <div className="music-landing-hero">
+              <div className="landing-orb landing-orb-one"/><div className="landing-orb landing-orb-two"/>
+              <div className="landing-topline"><span><i/> STUDIO MUSICAL IA</span><span>UNE IDÉE. UNE CHANSON. VOUS.</span></div>
+              <div className="landing-center">
+                <div className="eyebrow"><Sparkles size={14}/> CDS MUSIC · VOTRE STUDIO CRÉATIF</div>
+                <h1>Faites entendre<br/><em>ce que vous imaginez.</em></h1>
+                <p>Une émotion, une histoire, quelques mots. Transformez votre idée en une chanson originale.</p>
+                <div className="landing-prompt">
+                  <textarea value={prompt} onChange={e=>setPrompt(e.target.value)} placeholder="Décrivez la chanson que vous avez en tête…" aria-label="Décrivez votre idée de chanson"/>
+                  <div className="landing-prompt-bottom"><span><WandSparkles size={14}/> Pas besoin de connaître la musique</span><button className="primary-btn" onClick={openCreator}><Sparkles size={17}/> Créer ma chanson <ArrowUpRight size={16}/></button></div>
+                </div>
+                <div className="landing-tags"><span>Afrobeat</span><span>Gospel</span><span>R&B</span><span>Amapiano</span><span>Zouk</span></div>
+              </div>
+              <div className="landing-art-row" aria-hidden="true">
+                <div className="landing-art-card art-card-a"><div className="art-shape"><AudioLines size={28}/></div><span>01 · ÉMOTION</span><strong>Une histoire à raconter</strong></div>
+                <div className="landing-art-card art-card-b"><div className="art-shape"><Disc3 size={28}/></div><span>02 · RYTHME</span><strong>Un son qui vous ressemble</strong></div>
+                <div className="landing-art-card art-card-c"><div className="art-shape"><Mic2 size={28}/></div><span>03 · SIGNATURE</span><strong>Votre univers, en musique</strong></div>
+              </div>
+              <div className="landing-bottomline"><span><ShieldCheck size={14}/> Simple à créer</span><span><Headphones size={14}/> Écoutez votre idée prendre vie</span><button onClick={()=>setActive("Forfaits & tarifs")}>Voir les tarifs <ArrowUpRight size={14}/></button></div>
             </div>
             <div className="section-heading"><div><span className="eyebrow">VOTRE MUSIQUE, VOS RÈGLES</span><h2>Qu’avez-vous envie de créer ?</h2></div><span className="section-sub">Tout commence avec votre inspiration.</span></div>
             <div className="quick-grid">
