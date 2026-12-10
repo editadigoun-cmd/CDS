@@ -650,3 +650,52 @@ body,.app-shell{font-family:Inter,"Aptos",system-ui,-apple-system,"Segoe UI",san
 @media(max-width:760px){
   .music-landing-hero{padding:18px 12px 20px!important;border:0!important;border-radius:0!important}
 }
+
+
+/* Studio de création : titre direct, étapes lisibles et formulaire immédiatement visible */
+.creator-content{padding-top:clamp(18px,2.4vw,30px)!important}
+.creator-page-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px}
+.creator-page-heading h1{margin:0;font:800 clamp(32px,4vw,46px)/1.05 Inter,"Aptos",system-ui,sans-serif;letter-spacing:-.055em;color:#fff1e9}
+.creator-page-heading h1 span{color:#ff805b}
+.creator-page-heading .text-back{margin:0;white-space:nowrap}
+.creator-layout{display:block!important}
+.creator-aside{display:none!important}
+.creator-main{width:100%;padding:clamp(18px,2.5vw,32px)!important;border-radius:18px!important}
+.stepper{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px!important;align-items:start;padding:0 0 20px!important;margin:0 0 22px!important;border-bottom:1px solid #ffffff18}
+.step-item{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px!important;min-width:0;text-align:center;font-size:12px!important;font-weight:650;color:#938d99!important}
+.step-item:not(:last-child):after{content:"";position:absolute;z-index:0;left:calc(50% + 21px);right:calc(-50% + 21px);top:15px;height:1px;background:#51404a}
+.step-number{position:relative;z-index:1;width:31px!important;height:31px!important;flex:0 0 31px!important;border-radius:50%;font-size:12px!important;background:#241a23;border:1px solid #624653!important;color:#c7aab2}
+.step-item.current{color:#fff0e8!important}
+.step-item.current .step-number{background:linear-gradient(135deg,#ff9a78,#e86c52)!important;border-color:#ff9a78!important;color:#24100d!important;box-shadow:0 0 0 5px #ff805b1c}
+.step-item.done{color:#f0b49f!important}
+.step-item.done .step-number{background:#ff805b!important;border-color:#ff805b!important;color:#24100d!important}
+.step-item.done:after{background:#b66b59}
+.form-step{max-width:900px}
+.step-title>span,.step-title p{display:none!important}
+.step-title h2{margin:0 0 22px!important;font-size:clamp(24px,2.8vw,32px)!important;line-height:1.14!important}
+.creation-types{gap:10px;margin-bottom:22px}
+.type-card{min-height:82px;padding:15px 17px}
+.field-label{margin-top:19px}
+.step-actions{margin-top:25px;padding-top:19px}
+@media(max-width:760px){
+ .creator-content{padding:18px 14px 38px!important}
+ .creator-page-heading{margin-bottom:14px}
+ .creator-page-heading h1{font-size:34px}
+ .creator-page-heading .text-back{font-size:11px}
+ .creator-main{padding:17px 14px 20px!important}
+ .stepper{gap:3px!important;padding-bottom:16px!important;margin-bottom:19px!important}
+ .step-item{font-size:10px!important;gap:7px!important}
+ .step-item:not(:last-child):after{left:calc(50% + 17px);right:calc(-50% + 17px);top:13px}
+ .step-number{width:27px!important;height:27px!important;flex-basis:27px!important;font-size:11px!important}
+ .step-title h2{font-size:24px!important;margin-bottom:17px!important}
+ .creation-types{gap:8px;margin-bottom:19px}
+ .type-card{min-height:72px;padding:12px}
+ .type-copy strong{font-size:14px}
+ .type-copy small{font-size:11px}
+ .field-label{margin-top:17px}
+}
+@media(max-width:360px){
+ .step-item{font-size:9px!important}
+ .step-number{width:25px!important;height:25px!important;flex-basis:25px!important}
+ .step-item:not(:last-child):after{left:calc(50% + 15px);right:calc(-50% + 15px);top:12px}
+}
