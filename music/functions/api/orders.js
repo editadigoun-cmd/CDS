@@ -1,9 +1,10 @@
 import {json,body,requireUser} from "./_lib.js";
 import {sendBrevo} from "./_email.js";
 const prices={1:400,3:1000,5:1500};
+const fedapaySecret=env=>String(fedapaySecret(env)||env.FEDAPAY_API_SECRET||env.FEDAPAY_SECRET||"").trim();
 const apiBase=env=>String(env.FEDAPAY_ENVIRONMENT||"live").toLowerCase()==="sandbox"?"https://sandbox-api.fedapay.com/v1":"https://api.fedapay.com/v1";
 async function fedapay(env,path,options={}) {
- const response=await fetch(apiBase(env)+path,{...options,headers:{authorization:"Bearer "+env.FEDAPAY_SECRET_KEY,"content-type":"application/json",accept:"application/json",...(options.headers||{})}});
+ const response=await fetch(apiBase(env)+path,{...options,headers:{authorization:"Bearer "+fedapaySecret(env),"content-type":"application/json",accept:"application/json",...(options.headers||{})}});
  const data=await response.json().catch(()=>({}));
  if(!response.ok)throw new Error(data.message||data.error||"Erreur FedaPay ("+response.status+").");
  return data;
@@ -18,7 +19,7 @@ export async function onRequestGet({request,env}) {
 }
 export async function onRequestPost({request,env}) {
  const auth=await requireUser(request,env);if(auth.response)return auth.response;
- if(!env.FEDAPAY_SECRET_KEY)return json({error:"FedaPay n'est pas configuré sur le serveur."},503);
+ if(!fedapaySecret(env))return json({error:"FedaPay n'est pas configuré sur le serveur."},503);
  const d=await body(request),count=Number(d?.packCount),creationId=String(d?.creationId||"");
  if(!prices[count])return json({error:"Ce forfait n'est pas disponible."},400);
  if(!creationId)return json({error:"Enregistrez d'abord votre création."},400);
