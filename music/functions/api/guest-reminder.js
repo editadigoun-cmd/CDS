@@ -11,6 +11,6 @@ export async function onRequestPost({request,env}){
  const link="https://cds-music.pages.dev/api/guest-pay?token="+encodeURIComponent(token);
  const subject=stage===1?"Votre projet musical vous attend — CDS Music":"Envie de terminer votre chanson ? — CDS Music";
  const html="<p>Bonjour,</p><p>Votre projet <strong>"+row.title+"</strong> et ses paroles sont bien conservés.</p><p>Il ne reste qu'à débloquer la génération audio pour recevoir votre chanson.</p><p><a href=\""+link+"\">Reprendre et finaliser ma chanson</a></p><p>Vous recevez ce rappel parce que vous avez accepté de recevoir des nouvelles de votre projet. Vous pouvez ignorer ce message si vous avez changé d'avis.</p>";
- try{await sendBrevo(env,{to:row.email,subject,text:"Votre projet "+row.title+" est conservé. Débloquez sa génération ici : "+link,html});return json({sent:true});}
+ try{const sent=await sendBrevo(env,{to:row.email,subject,text:"Votre projet "+row.title+" est conservé. Débloquez sa génération ici : "+link,html});if(!sent.sent)throw new Error("Brevo n’est pas configuré.");return json({sent:true});}
  catch(e){await env.DB.prepare("UPDATE guest_projects SET reminder_stage=? WHERE id=? AND reminder_stage=?").bind(stage-1,id,stage).run();return json({error:"Envoi e-mail impossible."},502);}
 }
