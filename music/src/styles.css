@@ -871,3 +871,32 @@ body,.app-shell{background:#07142f!important;color:#f4f7ff}
  .topbar-full-logo{width:125px;height:42px}
  .intro-full-logo{max-height:110px}
 }
+
+/* Contraste garanti pour tous les textes saisis, y compris le texte du courriel et les paroles */
+.idea-input,
+.lyrics-editor,
+.guest-email-input,
+.account-field input,
+.form-step input,
+.field-columns input,
+.field-columns select,
+textarea,
+input[type="email"]{
+  color:#f4f7ff!important;
+  -webkit-text-fill-color:#f4f7ff!important;
+  caret-color:#ff8a18!important;
+}
+.idea-input::placeholder,
+.lyrics-editor::placeholder,
+.guest-email-input::placeholder,
+textarea::placeholder,
+input::placeholder{color:#91a5c4!important;-webkit-text-fill-color:#91a5c4!important;opacity:1}
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill{
+  -webkit-text-fill-color:#f4f7ff!important;
+  -webkit-box-shadow:0 0 0 1000px #071a39 inset!important;
+  caret-color:#ff8a18!important;
+  transition:background-color 99999s ease-out 0s
+}
