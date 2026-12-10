@@ -5,9 +5,11 @@ Application web CDS Music, déployée séparément sur Cloudflare Pages depuis c
 ## Architecture de production
 - Interface : React 19 + Vite 6.
 - API : Cloudflare Pages Functions.
-- Base de données : Cloudflare D1 (utilisateurs, sessions, créations, commandes, réinitialisations et crédits).
+- Base de données : Cloudflare D1 (utilisateurs, sessions, créations, paroles, commandes, réinitialisations et crédits).
 - Fichiers audio : Cloudflare R2.
-- Génération : Cloudflare Workers AI, MiniMax Music 2.6 via le service Worker `cds-music-ai`.
+- Paroles : Cloudflare Workers AI avec `@cf/meta/llama-3.1-8b-instruct-fast` (modèle texte léger).
+- Audio : Cloudflare Workers AI, MiniMax Music 2.6 via le service Worker `cds-music-ai`.
+- Traitement en arrière-plan : Cloudflare Queues (`cds-music-generation`) avec file d'échec (`cds-music-generation-dlq`).
 - Paiements : FedaPay (XOF).
 - E-mails transactionnels : Brevo.
 
@@ -43,14 +45,18 @@ Liaisons :
 - D1 : `DB`
 - R2 : `AUDIO_BUCKET`
 - Service Worker : `MUSIC_AI`
+- File de génération : `MUSIC_GENERATION_QUEUE` (Cloudflare Queue `cds-music-generation`)
 
-Le Worker `cds-music-ai` doit conserver sa liaison Workers AI `AI` et le modèle `minimax/music-2.6`.
+Le Worker `cds-music-ai` possède les liaisons `AI`, `DB` et `AUDIO_BUCKET`. Il expose la rédaction des paroles et consomme la file `cds-music-generation` pour générer les chansons en arrière-plan. Le modèle texte est `@cf/meta/llama-3.1-8b-instruct-fast` ; le modèle audio est `minimax/music-2.6`.
 
 ## Parcours fonctionnels
 - Inscription, connexion, déconnexion et réinitialisation de mot de passe.
-- Enregistrement des créations dans D1.
+- Parcours guidé en quatre étapes : idée, direction musicale, paroles proposées par l'IA et modifiables, validation.
+- Enregistrement des créations et des paroles validées dans D1.
+- Si un crédit est disponible, la génération audio est mise en file d'attente et se poursuit en arrière-plan ; la bibliothèque actualise automatiquement le statut.
+- Sans crédit, le projet est conservé comme « À débloquer » ; le paiement est demandé quand l'utilisateur appuie sur Télécharger. Après confirmation FedaPay, la génération démarre automatiquement.
 - Commandes FedaPay en XOF.
-- Confirmation de paiement par vérification serveur de la transaction, au retour FedaPay et via webhook.
+- Confirmation de paiement par vérification serveur de la transaction au retour FedaPay. Le webhook est facultatif mais recommandé pour réconcilier les paiements si l'utilisateur ferme la page avant le retour.
 - Attribution idempotente des crédits : un forfait de 1, 3 ou 5 chansons donne le nombre correspondant de générations.
 - Débit d'un crédit à chaque génération ; restitution du crédit si la génération échoue.
 - Audio stocké dans R2 et servi uniquement au propriétaire de la création.
@@ -60,9 +66,12 @@ Le Worker `cds-music-ai` doit conserver sa liaison Workers AI `AI` et le modèle
 - `GET /api/credits` : solde de crédits de l'utilisateur connecté.
 
 ## Configuration externe à vérifier
-Dans le tableau de bord FedaPay, créer le webhook de production :
+Si tu souhaites activer la réconciliation automatique des paiements même lorsque le client ne revient pas sur le site, créer le webhook de production :
 `https://cds-music.pages.dev/api/fedapay/webhook`
 
-Activer les notifications de transactions (approbation, annulation, déclin et remboursement). Copier la clé secrète propre à ce webhook et l'ajouter dans Cloudflare Pages > `cds-music` > Settings > Variables and Secrets > Production sous le nom `FEDAPAY_WEBHOOK_SECRET` (type Secret), puis relancer un déploiement. Le webhook refuse les notifications tant que cette clé n'est pas configurée et vérifie la signature HMAC FedaPay avec une tolérance de cinq minutes avant de relire la transaction auprès de l'API.
+Activer les notifications de transactions (approbation, annulation, déclin et remboursement). Copier la clé secrète propre à ce webhook et l'ajouter dans Cloudflare Pages > `cds-music` > Settings > Variables and Secrets > Production sous le nom `FEDAPAY_WEBHOOK_SECRET` (type Secret), puis relancer un déploiement. Cette configuration n'est pas nécessaire au parcours de paiement standard : le retour FedaPay vérifie déjà la transaction auprès de l'API. Elle ajoute une sécurité de réconciliation si le navigateur est fermé avant le retour.
 
 Dans Brevo, vérifier que l'expéditeur `editadigoun@gmail.com` est autorisé pour l'envoi. Les secrets sont gérés dans Cloudflare et ne doivent jamais être ajoutés au dépôt.
+
+## Consommation Workers AI
+Le tableau de bord Cloudflare > Workers AI permet de consulter les Neurons consommés. La documentation indique une allocation gratuite de 10 000 Neurons par jour, partagée entre les modèles Workers AI ; au-delà, un compte Workers Paid facture la consommation supplémentaire. Les paroles utilisent le modèle 8B afin de limiter la consommation. Les limites quotidiennes se réinitialisent à 00:00 UTC.
