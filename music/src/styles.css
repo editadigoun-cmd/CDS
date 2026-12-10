@@ -956,3 +956,13 @@ textarea:-webkit-autofill{
 /* Message rassurant pendant la génération audio */
 .generation-wait-note{width:min(100%,420px);margin:18px auto 0;color:#b8cbe5;font-size:13px;line-height:1.7;text-align:center;text-wrap:pretty}
 @media(max-width:760px){.generation-wait-note{max-width:330px;margin-top:16px;font-size:12px;line-height:1.65;padding:0 5px}}
+
+
+/* Messages courts qui alternent pendant la création */
+.generation-wait-note{width:min(100%,420px);min-height:22px;margin:14px auto 0;color:#b8cbe5;font-size:13px;line-height:1.6;text-align:center;animation:generationMessageIn .45s ease both}
+.generation-live-status{display:inline-flex;align-items:center;justify-content:center;gap:8px;letter-spacing:.2em}
+.generation-live-dot{display:inline-block;width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#39df9a;box-shadow:0 0 0 0 #39df9a80;animation:generationLivePulse 1.5s ease-out infinite}
+@keyframes generationMessageIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes generationLivePulse{0%{box-shadow:0 0 0 0 #39df9a80;opacity:1}70%{box-shadow:0 0 0 7px #39df9a00;opacity:.8}100%{box-shadow:0 0 0 0 #39df9a00;opacity:1}}
+@media(max-width:760px){.generation-wait-note{max-width:330px;min-height:20px;margin-top:12px;font-size:12px;line-height:1.55;padding:0 5px}}
+@media(prefers-reduced-motion:reduce){.generation-wait-note,.generation-live-dot{animation:none}}
