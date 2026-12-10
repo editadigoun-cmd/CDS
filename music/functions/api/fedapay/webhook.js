@@ -1,6 +1,6 @@
 import {json,markOrderPaid,markOrderRefunded,verifyFedaPaySignature,queuePaidGuest} from "../_lib.js";
 import {sendBrevo} from "../_email.js";
-const fedapaySecret=env=>String(fedapaySecret(env)||env.FEDAPAY_API_SECRET||env.FEDAPAY_SECRET||"").trim();
+const fedapaySecret=env=>String(env.FEDAPAY_SECRET_KEY||env.FEDAPAY_API_SECRET||env.FEDAPAY_SECRET||"").trim();
 const apiBase=env=>String(env.FEDAPAY_ENVIRONMENT||"live").toLowerCase()==="sandbox"?"https://sandbox-api.fedapay.com/v1":"https://api.fedapay.com/v1";
 export async function onRequestPost({request,env}) {
  if(!fedapaySecret(env)||!env.FEDAPAY_WEBHOOK_SECRET)return json({error:"FedaPay API key or webhook secret is not configured."},503);
