@@ -1,5 +1,6 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
+import App from "./App.jsx";
 import "./styles.css";
 
 const rootElement = document.getElementById("root");
@@ -36,9 +37,8 @@ class StartupErrorBoundary extends React.Component {
 if (!rootElement) {
   document.body.innerHTML = '<p style="padding:24px;color:white;background:#080d18">CDS Music : élément principal introuvable.</p>';
 } else {
-  rootElement.innerHTML = '<div style="min-height:100vh;display:grid;place-items:center;background:#080d18;color:#aebcf2;font:14px system-ui">Chargement de CDS Music…</div>';
-
-  // Écarte les anciennes versions PWA qui peuvent conserver un écran périmé.
+  // Monter directement l'application : pas d'écran technique « Chargement de CDS Music ».
+  // Le premier écran visible est la véritable introduction CDS Music.
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.getRegistrations()
       .then(registrations => Promise.all(registrations.map(registration => registration.unregister())))
@@ -48,17 +48,9 @@ if (!rootElement) {
     caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith("cds-music-")).map(key => caches.delete(key)))).catch(() => {});
   }
 
-  import("./App.jsx")
-    .then(({ default: App }) => {
-      createRoot(rootElement).render(
-        <React.StrictMode>
-          <StartupErrorBoundary><App /></StartupErrorBoundary>
-        </React.StrictMode>
-      );
-    })
-    .catch(error => {
-      console.error("CDS Music import error:", error);
-      rootElement.textContent = "CDS Music : impossible de charger le module principal. " + String(error?.message || error);
-      rootElement.style.cssText = "min-height:100vh;padding:28px;background:#080d18;color:#ffb5b5;font:14px system-ui";
-    });
+  createRoot(rootElement).render(
+    <React.StrictMode>
+      <StartupErrorBoundary><App /></StartupErrorBoundary>
+    </React.StrictMode>
+  );
 }
