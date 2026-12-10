@@ -714,3 +714,28 @@ body{overflow-x:clip}
   .landing-center h1{max-width:100%;overflow-wrap:anywhere}
   .landing-prompt textarea{min-width:0}
 }
+
+
+/* Correctif structurel mobile : supprimer le calcul flex qui rétrécit toute l'application */
+@media(max-width:760px){
+  html,body,#root{width:100%;min-width:0;max-width:100%;margin:0}
+  body{overflow-x:hidden}
+  .app-shell{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;overflow-x:clip}
+  .sidebar{position:fixed!important;left:-270px;top:0;width:250px!important;max-width:85vw;z-index:100}
+  .sidebar.sidebar-open{left:0}
+  .main-area{display:block!important;position:relative;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;flex:none!important}
+  .topbar{width:100%;min-width:0}
+  .content{display:block;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;padding-left:16px!important;padding-right:16px!important}
+  .music-landing-hero{display:block;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;padding-left:12px!important;padding-right:12px!important}
+  .landing-center{width:100%;min-width:0;max-width:100%;margin-left:auto;margin-right:auto}
+  .landing-center h1{font-size:clamp(38px,10.5vw,64px)!important;overflow-wrap:normal;word-break:normal}
+  .landing-prompt{width:100%;min-width:0;max-width:100%}
+  .landing-prompt-bottom{flex-wrap:wrap}
+  .landing-prompt-bottom .primary-btn{max-width:100%;white-space:normal}
+  .landing-art-row{width:100%;min-width:0;max-width:100%}
+  .intro-screen{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-width:0!important;max-width:none!important;margin:0!important;overflow:hidden!important}
+  .intro-content{width:min(100%,760px)!important;max-width:100%!important;min-width:0!important;padding-left:18px!important;padding-right:18px!important}
+  .intro-copy,.intro-brand,.intro-enter,.intro-loading{max-width:100%}
+  .intro-copy h1{font-size:clamp(34px,9vw,58px)}
+  .intro-footer{left:14px!important;right:14px!important;width:auto!important}
+}
