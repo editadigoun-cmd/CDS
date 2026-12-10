@@ -121,10 +121,10 @@ function App() {
                       ["marque","Une marque ou un projet","Jingle, publicité, identité sonore…","◈"]
                     ].map(([id,name,desc,symbol]) => <button key={id} className={`type-card ${kind===id?"selected":""}`} onClick={() => setKind(id)}><span className="type-symbol">{symbol}</span><span className="type-copy"><strong>{name}</strong><small>{desc}</small></span><span className="radio-dot">{kind===id && <Check size={12}/>}</span></button>)}
                   </div>
-                  <label className="field-label" htmlFor="idea">Décrivez votre idée <span>Facultatif</span></label>
+                  <label className="field-label" htmlFor="idea">Décrivez votre idée <span>Obligatoire · 8 caractères minimum</span></label>
                   <textarea id="idea" className="idea-input" value={prompt} onChange={e=>setPrompt(e.target.value)} placeholder="Ex. : Une chanson pleine d’énergie qui parle de persévérance et de réussite…"/>
                   <div className="field-hint"><Sparkles size={14}/> Même quelques mots suffisent. Vous pourrez affiner votre idée à l’étape suivante.</div>
-                  <div className="step-actions"><span className="privacy-note"><LockKeyhole size={14}/> Votre idée reste confidentielle.</span><button className="primary-btn" onClick={() => setStep(2)}>Continuer <ChevronRight size={17}/></button></div>
+                  <div className="step-actions"><span className="privacy-note"><LockKeyhole size={14}/> Votre idée reste confidentielle.</span><button className="primary-btn" disabled={prompt.trim().length<8} onClick={() => setStep(2)}>Continuer <ChevronRight size={17}/></button></div>
                 </div>}
                 {step === 2 && <div className="form-step">
                   <div className="step-title"><span>ÉTAPE 2 / 4</span><h2>Définissons votre univers sonore.</h2><p>Choisissez une direction. Notre moteur musical s’occupe du reste.</p></div>
@@ -147,7 +147,7 @@ function App() {
                     <textarea id="lyrics-editor" className="idea-input lyrics-editor" value={lyrics} onChange={e=>setLyrics(e.target.value)} placeholder="Les paroles de votre chanson apparaîtront ici. Vous pouvez aussi les écrire vous-même…" maxLength={5000}/>
                     <div className="field-hint"><Sparkles size={14}/> Prenez le temps de corriger les noms, les expressions et les passages importants. Seule votre version validée sera utilisée.</div>
                   </>}
-                  <div className="step-actions"><button className="secondary-btn" onClick={()=>setStep(2)}><ChevronLeft size={17}/> Retour</button><button className="primary-btn" onClick={()=>setStep(4)}>Valider les paroles <ChevronRight size={17}/></button></div>
+                  <div className="step-actions"><button className="secondary-btn" onClick={()=>setStep(2)}><ChevronLeft size={17}/> Retour</button><button className="primary-btn" disabled={!String(voice).toLowerCase().includes("instrumental")&&!lyrics.trim()||lyricsBusy} onClick={()=>setStep(4)}>Valider les paroles <ChevronRight size={17}/></button></div>
                 </div>}
                 {step === 4 && <div className="form-step">
                   <div className="step-title"><span>ÉTAPE 4 / 4</span><h2>Votre chanson est prête à prendre forme.</h2><p>Vérifiez votre projet et confirmez. La génération audio sera lancée avec votre crédit ou après paiement.</p></div>
