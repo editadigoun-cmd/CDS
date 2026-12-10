@@ -3,6 +3,7 @@ const tracks={
  "joyeux-anniversaire-fernande":"guest-audio/943f5b9b-59b8-478b-b5ba-e5a148c3c0ac.mp3",
  "toi-et-moi-pour-toujours":"guest-audio/b23c5233-7321-4ca6-a52b-f00f37212f9b.mp3",
  "tu-mas-brise-le-coeur":"guest-audio/d4b71f5e-7a93-4c20-9d61-6b8c2f41a903.mp3",
+ "maman-pardonne-moi":"guest-audio/b9e28f6d-5c3a-4f71-9d20-8a6c4e1f7302.mp3",
  "je-ne-vais-pas-abandonner":"guest-audio/89c16f78-0c1f-481c-8538-e02f2ed749ac.mp3"
 };
 export async function onRequestGet({request,env,params}){
