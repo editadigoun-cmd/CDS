@@ -1,15 +1,16 @@
 import {json,markOrderPaid,markOrderRefunded,verifyFedaPaySignature,queuePaidGuest} from "../_lib.js";
 import {sendBrevo} from "../_email.js";
+const fedapaySecret=env=>String(fedapaySecret(env)||env.FEDAPAY_API_SECRET||env.FEDAPAY_SECRET||"").trim();
 const apiBase=env=>String(env.FEDAPAY_ENVIRONMENT||"live").toLowerCase()==="sandbox"?"https://sandbox-api.fedapay.com/v1":"https://api.fedapay.com/v1";
 export async function onRequestPost({request,env}) {
- if(!env.FEDAPAY_SECRET_KEY||!env.FEDAPAY_WEBHOOK_SECRET)return json({error:"FedaPay API key or webhook secret is not configured."},503);
+ if(!fedapaySecret(env)||!env.FEDAPAY_WEBHOOK_SECRET)return json({error:"FedaPay API key or webhook secret is not configured."},503);
  const payload=await request.text();
  if(!await verifyFedaPaySignature(payload,request.headers.get("X-FEDAPAY-SIGNATURE"),env.FEDAPAY_WEBHOOK_SECRET))return json({error:"Invalid webhook signature"},401);
  const event=(()=>{try{return JSON.parse(payload);}catch{return null;}})();
  const txId=event?.entity?.id||event?.data?.id||event?.data?.object?.id||event?.["v1/transaction"]?.id||event?.id;
  if(!txId)return json({received:true,ignored:true});
  try {
-  const response=await fetch(apiBase(env)+"/transactions/"+encodeURIComponent(String(txId)),{headers:{authorization:"Bearer "+env.FEDAPAY_SECRET_KEY,accept:"application/json"}});
+  const response=await fetch(apiBase(env)+"/transactions/"+encodeURIComponent(String(txId)),{headers:{authorization:"Bearer "+fedapaySecret(env),accept:"application/json"}});
   const raw=await response.json().catch(()=>({}));
   if(!response.ok)return json({error:"Transaction verification failed"},502);
   const tx=raw?.["v1/transaction"]||raw?.transaction||raw?.data||raw;
