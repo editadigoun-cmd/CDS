@@ -1,12 +1,13 @@
 import {json,body} from "./_lib.js";
 const prices={1:400};
+const fedapaySecret=env=>String(env.FEDAPAY_SECRET_KEY||env.FEDAPAY_API_SECRET||env.FEDAPAY_SECRET||"").trim();
 const apiBase=env=>String(env.FEDAPAY_ENVIRONMENT||"live").toLowerCase()==="sandbox"?"https://sandbox-api.fedapay.com/v1":"https://api.fedapay.com/v1";
-async function fedapay(env,path,options={}){const r=await fetch(apiBase(env)+path,{...options,headers:{authorization:"Bearer "+env.FEDAPAY_SECRET_KEY,"content-type":"application/json",accept:"application/json",...(options.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||d.error||"Erreur FedaPay ("+r.status+").");return d;}
+async function fedapay(env,path,options={}){const r=await fetch(apiBase(env)+path,{...options,headers:{authorization:"Bearer "+fedapaySecret(env),"content-type":"application/json",accept:"application/json",...(options.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||d.error||"Erreur FedaPay ("+r.status+").");return d;}
 const unwrap=d=>d?.["v1/transaction"]||d?.["v1/transaction/token"]||d?.transaction||d?.data||d;
 export async function onRequestPost({request,env}){
  const d=await body(request),projectId=String(d?.projectId||""),token=String(d?.token||""),count=Number(d?.packCount||1);
  if(!prices[count]||!projectId||!token)return json({error:"Informations de paiement invalides."},400);
- if(!env.FEDAPAY_SECRET_KEY)return json({error:"FedaPay n'est pas configuré sur le serveur."},503);
+ if(!fedapaySecret(env))return json({error:"Clé secrète FedaPay absente de l’environnement de cette API Pages (Production)."},503);
  const project=await env.DB.prepare("SELECT id,email,title,status,download_token FROM guest_projects WHERE id=?").bind(projectId).first();
  if(!project||project.download_token!==token)return json({error:"Projet introuvable ou lien expiré."},404);
  if(project.status==="ready")return json({error:"Votre chanson est déjà prête. Consultez le lien reçu par e-mail."},409);
