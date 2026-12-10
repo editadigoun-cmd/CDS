@@ -9,7 +9,7 @@ export async function onRequestPost({request,env}){
  const d=await body(request);if(!d)return json({error:"Données invalides."},400);
  const allowed=["libre","personnalisee","evenement","marque"];
  const kind=String(d.kind||"libre"),genre=String(d.genre||""),mood=String(d.mood||""),language=String(d.language||""),voice=String(d.voice||""),prompt=String(d.prompt||"").trim(),title=String(d.title||"").trim()||"Nouvelle création",lyrics=String(d.lyrics||"").trim();
- if(!allowed.includes(kind)||!genre||!mood||!language||!voice||prompt.length>5000||lyrics.length>5000)return json({error:"Complétez les informations de votre création."},400);
+ if(!allowed.includes(kind)||!genre||!mood||!language||!voice||prompt.length>2000||lyrics.length>3500)return json({error:"Complétez les informations de votre création."},400);
  const id=crypto.randomUUID();
  await env.DB.prepare("INSERT INTO creations(id,user_id,title,kind,prompt,genre,mood,language,voice,status) VALUES(?,?,?,?,?,?,?,?,?,'draft')").bind(id,auth.user.id,title,kind,prompt,genre,mood,language,voice).run();
  if(lyrics)await env.DB.prepare("INSERT INTO creation_lyrics(creation_id,user_id,lyrics) VALUES(?,?,?)").bind(id,auth.user.id,lyrics).run();
