@@ -699,3 +699,18 @@ body,.app-shell{font-family:Inter,"Aptos",system-ui,-apple-system,"Segoe UI",san
  .step-number{width:25px!important;height:25px!important;flex-basis:25px!important}
  .step-item:not(:last-child):after{left:calc(50% + 15px);right:calc(-50% + 15px);top:12px}
 }
+
+
+/* Correctif mobile : le studio doit occuper toute la largeur réelle du téléphone */
+html,body,#root{width:100%;max-width:100%;min-width:0}
+body{overflow-x:clip}
+.app-shell{width:100%;max-width:100%;min-width:0}
+.main-area{flex:1 1 0%;width:0;max-width:100%;min-width:0}
+@media(max-width:760px){
+  .app-shell,.main-area{width:100%;max-width:100%;min-width:0}
+  .content{width:100%;max-width:100%;min-width:0}
+  .music-landing-hero{width:100%;max-width:100%;min-width:0}
+  .landing-center,.landing-prompt,.landing-art-row{width:100%;max-width:100%;min-width:0}
+  .landing-center h1{max-width:100%;overflow-wrap:anywhere}
+  .landing-prompt textarea{min-width:0}
+}
