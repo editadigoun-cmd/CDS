@@ -61,9 +61,19 @@ function App() {
 
   const chooseNav = (label) => {
     setMobileMenu(false);
-    if (label === "Créer une chanson") openCreator();
-    else setActive(label);
+    if (label === "Créer une chanson") {
+      openCreator();
+      return;
+    }
+    // Quitter explicitement le créateur avant d'afficher une autre rubrique.
+    setShowCreate(false);
+    setActive(label);
   };
+
+  // Chaque rubrique démarre en haut, indépendamment de la position de la page précédente.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [active, showCreate]);
 
   return (
     <div className="app-shell">
