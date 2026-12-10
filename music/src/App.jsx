@@ -23,11 +23,11 @@ function App() {
   const [step, setStep] = useState(1);
   const [kind, setKind] = useState("libre");
   const [customLanguage, setCustomLanguage] = useState("");
-  const effectiveLanguage = language === "Autre / à préciser" ? customLanguage.trim() : language;
   const [genre, setGenre] = useState("Afrobeat");
   const [mood, setMood] = useState("Inspirant");
   const [voice, setVoice] = useState("Voix au choix");
   const [language, setLanguage] = useState("Français");
+  const effectiveLanguage = language === "Autre / à préciser" ? customLanguage.trim() : language;
   const [prompt, setPrompt] = useState("");
   const [title, setTitle] = useState("");
   const [playing, setPlaying] = useState(null);
