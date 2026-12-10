@@ -108,7 +108,7 @@ function App() {
           <section className="content creator-content">
             <div className="creator-page-heading">
               <h1>Créez ma chanson<span>.</span></h1>
-              <button className="text-back" onClick={() => {setShowCreate(false);setActive("Studio");}}><ChevronLeft size={16}/> Retour</button>
+          
             </div>
             <div className="creator-layout">
               <div className="creator-main panel">
