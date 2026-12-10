@@ -16,6 +16,7 @@ const packs = [
 ];
 
 function App() {
+  const [generationPreview] = useState(() => new URL(window.location.href).searchParams.get("preview") === "generation");
   const [introVisible, setIntroVisible] = useState(true);
   const [active, setActive] = useState("Studio");
   const [mobileMenu, setMobileMenu] = useState(false);
@@ -49,7 +50,7 @@ function App() {
   refresh();return()=>{cancelled=true;window.clearTimeout(timer);};},[returnedOrderId,paymentResult,currentUser]);
   useEffect(()=>{if(!currentUser||!returnedOrderId||paymentResult!=="success")return;let cancelled=false;(async()=>{try{const [or,cr]=await Promise.all([fetch("/api/orders"),fetch("/api/creations")]);const od=await or.json(),cd=await cr.json();if(cancelled)return;setOrders(od.orders||[]);setSavedCreations(cd.creations||[]);const order=(od.orders||[]).find(o=>o.id===returnedOrderId&&o.status==="paid");if(order?.creationId)await generateCreation(order.creationId);}catch{}})();return()=>{cancelled=true;};},[currentUser,returnedOrderId,paymentResult]);
   const generationWaitMessages=["La création peut prendre quelques minutes.","Merci de patienter et de garder cette page ouverte.","Votre chanson arrive bientôt…"];
-  const isGenerationWaiting=Boolean((currentUser&&generationFocus)||(!currentUser&&paymentResult==="success"&&returnedOrderId&&(!guestOrderStatus||["generating","awaiting_payment","paid","queue_error"].includes(guestOrderStatus.status))));
+  const isGenerationWaiting=Boolean(generationPreview||(currentUser&&generationFocus)||(!currentUser&&paymentResult==="success"&&returnedOrderId&&(!guestOrderStatus||["generating","awaiting_payment","paid","queue_error"].includes(guestOrderStatus.status))));
   useEffect(()=>{if(!isGenerationWaiting){setWaitMessageIndex(0);return;}const timer=window.setInterval(()=>setWaitMessageIndex(i=>(i+1)%generationWaitMessages.length),4200);return()=>window.clearInterval(timer);},[isGenerationWaiting]);
   useEffect(()=>{if(!currentUser||(!savedCreations.some(c=>c.status==="generating")&&!generationFocus))return;const refresh=async()=>{try{const [cr,co]=await Promise.all([fetch("/api/creations"),fetch("/api/credits")]);const cd=await cr.json(),od=await co.json();setSavedCreations(cd.creations||[]);setGenerationCredits(Number(od.remaining||0));const focused=(cd.creations||[]).find(c=>c.id===generationFocus);if(focused&&focused.status!=="generating")setGenerationFocus(null);}catch{}};const timer=window.setInterval(refresh,5000);return()=>window.clearInterval(timer);},[currentUser,generationFocus,savedCreations.some(c=>c.status==="generating")]);
   const resetPassword=async e=>{e.preventDefault();setAccountBusy(true);setAccountError("");try{const r=await fetch("/api/auth/reset-password",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({token:resetToken,password:accountPassword})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Réinitialisation impossible.");setAccountMode("login");setResetToken("");setAccountPassword("");window.history.replaceState({},"",window.location.pathname);notify("Mot de passe modifié. Connectez-vous.");}catch(err){setAccountError(err.message);}finally{setAccountBusy(false);}};
@@ -120,7 +121,9 @@ function App() {
           </div>
         </header>
 
-        {generationFocus&&currentUser ? (
+        {generationPreview ? (
+          <section className="generation-stage" aria-live="polite"><div className="generation-orbit generation-orbit-a"/><div className="generation-orbit generation-orbit-b"/><div className="generation-stage-inner"><div className="generation-disc"><div className="generation-disc-core"><AudioLines size={34}/></div><div className="generation-equalizer"><i/><i/><i/><i/><i/><i/><i/><i/><i/></div></div><div className="generation-brand">CDS <span>MUSIC</span></div><h1>Votre musique prend forme.</h1><p className="generation-track-name">Aperçu de la création</p><div className="generation-progress"><i/></div><span className="generation-caption generation-live-status"><i className="generation-live-dot"/> CRÉATION EN COURS</span><p key={waitMessageIndex} className="generation-wait-note">{generationWaitMessages[waitMessageIndex]}</p><a className="generation-preview-exit" href="/">Retour à CDS Music</a></div></section>
+        ) : generationFocus&&currentUser ? (
           <section className="generation-stage" aria-live="polite"><div className="generation-orbit generation-orbit-a"/><div className="generation-orbit generation-orbit-b"/><div className="generation-stage-inner"><div className="generation-disc"><div className="generation-disc-core"><AudioLines size={34}/></div><div className="generation-equalizer"><i/><i/><i/><i/><i/><i/><i/><i/><i/></div></div><div className="generation-brand">CDS <span>MUSIC</span></div><h1>Votre musique prend forme.</h1><p className="generation-track-name">{savedCreations.find(c=>c.id===generationFocus)?.title||"Votre création"}</p><div className="generation-progress"><i/></div><span className="generation-caption generation-live-status"><i className="generation-live-dot"/> CRÉATION EN COURS</span><p key={waitMessageIndex} className="generation-wait-note">{generationWaitMessages[waitMessageIndex]}</p></div></section>
         ) : paymentResult==="success"&&returnedOrderId&&!currentUser ? (
           <section className="content creator-content"><div className="generation-stage guest-generation-stage" aria-live="polite"><div className="generation-stage-inner">
