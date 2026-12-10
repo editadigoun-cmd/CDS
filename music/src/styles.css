@@ -832,3 +832,23 @@ body,.app-shell{background:#07142f!important;color:#f4f7ff}
 .intro-screen .intro-eq i{background:#0877e8!important}
 .intro-enter{background:linear-gradient(105deg,#ff7900,#ff9b2e)!important}
 @media(max-width:760px){.sidebar-full-logo{max-width:185px;margin-bottom:36px}.topbar-full-logo{width:105px;height:35px}.topbar-context{gap:8px}.topbar-context strong{font-size:11px}.account-btn{padding:9px 12px;font-size:11px}.account-btn span{display:inline!important}}
+
+/* Fonds ivoire derrière chaque occurrence du logo officiel */
+.sidebar-full-logo,
+.topbar-full-logo,
+.intro-full-logo{
+  background:#f5f1e8!important;
+  border-radius:12px!important;
+  padding:7px 11px!important;
+  box-sizing:border-box!important;
+}
+.sidebar-full-logo{max-width:205px;max-height:78px}
+.topbar-full-logo{width:clamp(135px,17vw,195px);height:48px}
+.intro-full-logo{width:min(340px,78vw);max-height:124px}
+.topbar-context{display:flex!important;align-items:center;min-width:0}
+.topbar-context strong{display:none!important}
+@media(max-width:760px){
+ .sidebar-full-logo{max-width:185px;max-height:72px}
+ .topbar-full-logo{width:125px;height:42px}
+ .intro-full-logo{max-height:110px}
+}

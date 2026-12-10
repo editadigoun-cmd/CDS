@@ -96,7 +96,7 @@ function App() {
       <main className="main-area">{paymentNotice&&<div className="payment-notice" role="status">{paymentNotice}<button className="icon-btn" onClick={()=>setPaymentNotice("")} aria-label="Fermer"><X size={16}/></button></div> }
         <header className="topbar">
           <button className="icon-btn menu-trigger" onClick={() => setMobileMenu(true)} aria-label="Ouvrir le menu"><Menu size={21}/></button>
-          <div className="topbar-context"><img className="topbar-full-logo" src="/logo.png" alt="CDS Music" /><strong>{showCreate ? "Nouvelle création" : active}</strong></div>
+          <div className="topbar-context"><img className="topbar-full-logo" src="/logo.png" alt="CDS Music" /></div>
           <div className="top-actions">
             <button className="help-link" onClick={() => window.location.href="mailto:editadigoun@gmail.com?subject=Assistance%20CDS%20Music"}><CircleHelp size={17}/> Aide</button>
             {currentUser&&<span className="credits-badge"><Sparkles size={13}/>{generationCredits} crédit{generationCredits===1?"":"s"}</span>}<button className="account-btn" onClick={() => {setAccountError("");setAccountOpen(true);}}><span>{currentUser?currentUser.fullName.split(" ")[0]:"Se connecter"}</span>{currentUser&&<ChevronDown size={14}/>}</button>
