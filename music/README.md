@@ -8,7 +8,7 @@ Application web CDS Music, déployée séparément sur Cloudflare Pages depuis c
 - Base de données : Cloudflare D1 (utilisateurs, sessions, créations, paroles, commandes, projets invités, réinitialisations et crédits).
 - Fichiers audio : Cloudflare R2.
 - Paroles : Cloudflare Workers AI avec `@cf/meta/llama-3.1-8b-instruct-fast` (modèle texte léger).
-- Audio : Cloudflare Workers AI, MiniMax Music 2.6 via le service Worker `cds-music-ai`.
+- Audio : MiniMax Music 2.6 via Cloudflare AI Gateway `cds-music-audio`, appelé depuis le service Worker `cds-music-ai`.
 - Traitement en arrière-plan : Cloudflare Queues (`cds-music-generation`) avec file d'échec (`cds-music-generation-dlq`).
 - Paiements : FedaPay (XOF).
 - E-mails transactionnels : Brevo.
@@ -46,6 +46,7 @@ Liaisons :
 - R2 : `AUDIO_BUCKET`
 - Service Worker : `MUSIC_AI`
 - File de génération : `MUSIC_GENERATION_QUEUE` (Cloudflare Queue `cds-music-generation`)
+- AI Gateway : `cds-music-audio` (journalisation désactivée, limite de 30 requêtes/minute, mode de facturation actuel `postpaid`)
 
 Le Worker `cds-music-ai` possède les liaisons `AI`, `DB` et `AUDIO_BUCKET`. Il expose la rédaction des paroles et consomme la file `cds-music-generation` pour générer les chansons en arrière-plan. Le modèle texte est `@cf/meta/llama-3.1-8b-instruct-fast` ; le modèle audio est `minimax/music-2.6`.
 
@@ -77,9 +78,11 @@ Activer les notifications de transactions (approbation, annulation, déclin et r
 Dans Brevo, vérifier que l'expéditeur `editadigoun@gmail.com` est autorisé pour l'envoi. Les secrets sont gérés dans Cloudflare et ne doivent jamais être ajoutés au dépôt.
 
 ## Paiement et facturation de la génération audio
-- Le modèle `minimax/music-2.6` est fourni par MiniMax via Cloudflare AI. Le tarif publié est de 0,15 USD par piste générée. Vérifier le tarif courant avant de modifier les prix CDS Music.
-- La facturation standard Workers AI est postpayée sur le compte Cloudflare. Pour utiliser un solde prépayé, créer un AI Gateway, régler `Workers AI Billing` sur `Unified billing`, charger des crédits, puis passer l'identifiant du gateway dans l'appel `env.AI.run()`.
+- Le modèle `minimax/music-2.6` est fourni par MiniMax via Cloudflare AI Gateway. Le tarif publié est de 0,15 USD par piste générée. Vérifier le tarif courant avant de modifier les prix CDS Music.
+- Le Worker audio passe par le gateway `cds-music-audio`. Son mode est actuellement `postpaid`, facturé directement sur le compte Cloudflare ; aucune recharge prépayée n'a encore été effectuée.
+- Pour basculer vers un solde prépayé, charger les crédits AI Gateway puis modifier `Workers AI Billing` du gateway vers `Unified billing`. Le Worker transmet déjà l'identifiant du gateway à `env.AI.run()`.
 - Les crédits AI Gateway sont prépayés en USD ; les achats ont des frais de 5 % et nécessitent une carte de crédit/débit non prépayée. Montant minimal documenté : 10 USD.
+- Le modèle Llama utilisé pour les paroles relève de la facturation Workers AI en Neurons (allocation gratuite de 10 000 Neurons/jour, partagée par les modèles concernés).
 
 ## Consommation Workers AI
 Le tableau de bord Cloudflare > Workers AI permet de consulter les Neurons consommés. La documentation indique une allocation gratuite de 10 000 Neurons par jour, partagée entre les modèles Workers AI ; au-delà, un compte Workers Paid facture la consommation supplémentaire. Les paroles utilisent le modèle 8B afin de limiter la consommation. Les limites quotidiennes se réinitialisent à 00:00 UTC.
