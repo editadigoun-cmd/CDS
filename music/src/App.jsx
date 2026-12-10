@@ -234,6 +234,14 @@ function App() {
               <div className="landing-bottomline"><span><ShieldCheck size={14}/> Simple à créer</span><span><Headphones size={14}/> Écoutez votre idée prendre vie</span><button onClick={()=>setActive("Forfaits & tarifs")}>Voir les tarifs <ArrowUpRight size={14}/></button></div>
             </div>
             <div className="section-heading"><div><span className="eyebrow">VOTRE MUSIQUE, VOS RÈGLES</span><h2>Qu’avez-vous envie de créer ?</h2></div><span className="section-sub">Tout commence avec votre inspiration.</span></div>
+            <section className="showcase-section" aria-labelledby="showcase-title">
+              <div className="section-heading showcase-heading"><div><span className="eyebrow">À DÉCOUVRIR EN MUSIQUE</span><h2 id="showcase-title">Quelques créations du studio.</h2><p>Écoutez nos réalisations et imaginez la vôtre.</p></div></div>
+              <div className="showcase-grid">
+                <article className="showcase-card"><img src="/showcase/covers/cds-music.png" alt="Pochette CDS Music"/><div className="showcase-card-body"><span className="showcase-kicker">CRÉATION DU STUDIO</span><h3>CDS Music</h3><audio controls preload="none" src="/api/showcase-audio/cds-music">Votre navigateur ne prend pas en charge la lecture audio.</audio></div></article>
+                <article className="showcase-card"><img src="/showcase/covers/joyeux-anniversaire-fernande.png" alt="Pochette Joyeux anniversaire Fernande"/><div className="showcase-card-body"><span className="showcase-kicker">CHANSON PERSONNALISÉE</span><h3>Joyeux anniversaire Fernande</h3><audio controls preload="none" src="/api/showcase-audio/joyeux-anniversaire-fernande">Votre navigateur ne prend pas en charge la lecture audio.</audio></div></article>
+                <article className="showcase-card"><img src="/showcase/covers/mon-amour-pour-toujours.png" alt="Pochette romantique Mon amour pour toujours"/><div className="showcase-card-body"><span className="showcase-kicker">DUO ROMANTIQUE</span><h3>Toi et moi, pour toujours</h3><audio controls preload="none" src="/api/showcase-audio/toi-et-moi-pour-toujours">Votre navigateur ne prend pas en charge la lecture audio.</audio></div></article>
+              </div>
+            </section>
             <div className="quick-grid">
               <button className="quick-card" onClick={openCreator}><span className="quick-icon purple"><Sparkles size={20}/></span><strong>Une création libre</strong><small>Créez librement.</small><span className="quick-arrow"><ArrowUpRight size={17}/></span></button>
               <button className="quick-card" onClick={()=>{setKind("personnalisee");openCreator();}}><span className="quick-icon pink"><Heart size={20}/></span><strong>Une chanson personnalisée</strong><small>Une chanson qui vous ressemble.</small><span className="quick-arrow"><ArrowUpRight size={17}/></span></button>
