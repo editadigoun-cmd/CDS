@@ -1,6 +1,6 @@
 import {json,markOrderPaid,markOrderRefunded,queuePaidGuest} from "../_lib.js";
 import {sendBrevo} from "../_email.js";
-const fedapaySecret=env=>String(fedapaySecret(env)||env.FEDAPAY_API_SECRET||env.FEDAPAY_SECRET||"").trim();
+const fedapaySecret=env=>String(env.FEDAPAY_SECRET_KEY||env.FEDAPAY_API_SECRET||env.FEDAPAY_SECRET||"").trim();
 const apiBase=env=>String(env.FEDAPAY_ENVIRONMENT||"live").toLowerCase()==="sandbox"?"https://sandbox-api.fedapay.com/v1":"https://api.fedapay.com/v1";
 async function retrieve(env,id) {
  const r=await fetch(apiBase(env)+"/transactions/"+encodeURIComponent(id),{headers:{authorization:"Bearer "+fedapaySecret(env),accept:"application/json"}});
