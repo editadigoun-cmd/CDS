@@ -1,6 +1,5 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import App from "./App.jsx";
 import "./styles.css";
 
 const rootElement = document.getElementById("root");
@@ -48,9 +47,17 @@ if (!rootElement) {
     caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith("cds-music-")).map(key => caches.delete(key)))).catch(() => {});
   }
 
-  createRoot(rootElement).render(
-    <React.StrictMode>
-      <StartupErrorBoundary><App /></StartupErrorBoundary>
-    </React.StrictMode>
-  );
+  import("./App.jsx")
+    .then(({ default: App }) => {
+      createRoot(rootElement).render(
+        <React.StrictMode>
+          <StartupErrorBoundary><App /></StartupErrorBoundary>
+        </React.StrictMode>
+      );
+    })
+    .catch(error => {
+      console.error("CDS Music import error:", error);
+      rootElement.textContent = "CDS Music : impossible de charger le studio. " + String(error?.message || error);
+      rootElement.style.cssText = "min-height:100vh;padding:28px;background:#100d12;color:#ffb5b5;font:14px system-ui";
+    });
 }
