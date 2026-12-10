@@ -772,3 +772,10 @@ body{overflow-x:clip}
 @media(max-width:760px){
  .landing-create-btn{width:auto;max-width:100%;min-height:52px;padding:14px 22px!important;margin-top:20px!important}
 }
+
+
+/* Liens éditoriaux SEO discrets, intégrés à l'accueil */
+.seo-topic-links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 22px;padding:22px 10px 8px;margin:4px auto 18px;max-width:900px}
+.seo-topic-links a{color:#c9a9a7;font-size:12px;font-weight:600;text-decoration:none;transition:color .2s}
+.seo-topic-links a:hover{color:#ff9a7a;text-decoration:underline}
+@media(max-width:760px){.seo-topic-links{gap:10px 16px;padding:18px 4px 8px}.seo-topic-links a{font-size:11px}}
