@@ -203,10 +203,7 @@ function App() {
                 <div className="eyebrow"><Sparkles size={14}/> CDS MUSIC · VOTRE STUDIO CRÉATIF</div>
                 <h1>Faites entendre<br/><em>ce que vous imaginez.</em></h1>
                 <p>Votre idée devient une chanson.</p>
-                <div className="landing-prompt">
-                  <textarea value={prompt} onChange={e=>setPrompt(e.target.value)} placeholder="Décrivez la chanson que vous avez en tête…" aria-label="Décrivez votre idée de chanson"/>
-                  <div className="landing-prompt-bottom"><span><WandSparkles size={14}/> Pas besoin de connaître la musique</span><button className="primary-btn" onClick={openCreator}><Sparkles size={17}/> Créer ma chanson <ArrowUpRight size={16}/></button></div>
-                </div>
+                <button className="primary-btn landing-create-btn" onClick={openCreator}><Sparkles size={17}/> Créer ma chanson <ArrowUpRight size={16}/></button>
                 <div className="landing-tags"><span>Afrobeat</span><span>Gospel</span><span>R&B</span><span>Amapiano</span><span>Zouk</span></div>
               </div>
               <div className="landing-art-row" aria-hidden="true">
