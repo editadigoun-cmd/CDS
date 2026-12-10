@@ -1,5 +1,5 @@
 import {json} from "./_lib.js";
-const fedapaySecret=env=>String(fedapaySecret(env)||env.FEDAPAY_API_SECRET||env.FEDAPAY_SECRET||"").trim();
+const fedapaySecret=env=>String(env.FEDAPAY_SECRET_KEY||env.FEDAPAY_API_SECRET||env.FEDAPAY_SECRET||"").trim();
 const apiBase=env=>String(env.FEDAPAY_ENVIRONMENT||"live").toLowerCase()==="sandbox"?"https://sandbox-api.fedapay.com/v1":"https://api.fedapay.com/v1";
 async function fedapay(env,path,options={}){const r=await fetch(apiBase(env)+path,{...options,headers:{authorization:"Bearer "+fedapaySecret(env),"content-type":"application/json",accept:"application/json",...(options.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||d.error||"FedaPay ("+r.status+").");return d;}
 const unwrap=d=>d?.["v1/transaction"]||d?.["v1/transaction/token"]||d?.transaction||d?.data||d;
