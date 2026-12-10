@@ -789,3 +789,46 @@ body{overflow-x:clip}
 /* Logo CDS Music fourni dans le dépôt */
 .intro-full-logo{display:block;width:min(340px,78vw);height:auto;max-height:116px;object-fit:contain}
 .brand-mark img{object-fit:contain}
+
+
+/* Identité CDS Music — palette strictement alignée sur le logo bleu nuit, bleu électrique et orange */
+:root{--bg:#07142f;--panel:#0c2044;--panel2:#102b58;--line:#203d68;--muted:#a8bad7;--text:#f4f7ff;--accent:#ff7900;--accent-ink:#07142f}
+body,.app-shell{background:#07142f!important;color:#f4f7ff}
+.sidebar{background:#081a3a!important;border-color:#1d3b68!important}
+.sidebar-full-logo{display:block;width:100%;max-width:205px;height:auto;max-height:74px;object-fit:contain;object-position:left center;margin:0 4px 42px}
+.topbar{background:#091b3bF2!important;border-color:#203d68!important}
+.topbar-context{display:flex!important;align-items:center;gap:18px;min-width:0}
+.topbar-full-logo{display:block;width:clamp(115px,15vw,185px);height:42px;object-fit:contain;object-position:left center}
+.topbar-context>span{display:none!important}
+.topbar-context strong{font:700 13px Manrope;color:#f4f7ff}
+.account-btn{background:#ff7900!important;border:1px solid #ff7900!important;color:#07142f!important;border-radius:10px;font-weight:850;padding:11px 18px}
+.account-btn:hover{background:#ff9633!important}
+.guest-icon{display:none!important}
+.workspace-label{color:#8fa9d0!important}
+.nav-item{color:#c2d0e8!important}
+.nav-item:hover{background:#102b58!important;color:#fff!important}
+.nav-item.active{background:linear-gradient(105deg,#ff7900,#ff9a2f)!important;color:#07142f!important;box-shadow:0 8px 22px #ff790033!important}
+.guest-card,.panel,.creator-aside,.price-card,.track-list,.quick-card,.process-card,.occasion-card,.benefit-card{background:#0c2044!important;border-color:#203d68!important}
+.guest-card{color:#f4f7ff!important}
+.guest-card span,.section-sub,.page-heading p,.quick-card small,.process-card p,.occasion-card p,.benefit-card p{color:#a8bad7!important}
+.eyebrow,.step-title>span,.field-hint svg,.privacy-note svg,.secure-note svg{color:#ff8a18!important}
+.primary-btn,.intro-enter{background:linear-gradient(105deg,#ff7900,#ff9b2e)!important;border-color:#ff7900!important;color:#07142f!important;box-shadow:0 9px 24px #ff790033!important}
+.primary-btn:hover,.intro-enter:hover{filter:brightness(1.08)}
+.secondary-btn,.ghost-btn{background:#102b58!important;border-color:#31517f!important;color:#f4f7ff!important}
+.quick-icon,.type-symbol,.process-icon,.benefit-icon,.aside-feature>span{background:#0877e822!important;color:#48a0ff!important}
+.type-card,.summary-grid>div,.summary-prompt,.search-box,.filter-btn,.idea-input,.field-columns select,.form-step input,.account-field input{background:#071a39!important;border-color:#294875!important;color:#f4f7ff!important}
+.type-card.selected,.choice-chip.chosen{background:#102b58!important;border-color:#ff7900!important;box-shadow:inset 3px 0 #ff7900!important}
+.choice-chip{background:#0b2044!important;border-color:#294875!important;color:#dce8fa!important}
+.step-number{border-color:#31517f!important}
+.step-item.current .step-number,.step-item.done .step-number{background:#ff7900!important;border-color:#ff7900!important;color:#07142f!important}
+.account-modal{background:#0c2044!important;border-color:#31517f!important}
+.account-field input:focus,.idea-input:focus,.form-step input:focus,.field-columns select:focus{border-color:#ff7900!important;box-shadow:0 0 0 3px #ff790022!important}
+.intro-screen{background:radial-gradient(ellipse at 50% 40%,#102d60 0%,#081a3a 52%,#050f24 100%)!important}
+.intro-aura-left,.intro-aura-right{background:#0877e8!important}
+.intro-kicker,.intro-copy h1 em{color:#ff8a18!important}
+.intro-kicker i,.landing-topline i{background:#ff7900!important;box-shadow:0 0 14px #ff7900!important}
+.intro-screen .intro-disc{border-color:#31517f!important}
+.intro-screen .intro-disc-center{background:#ff7900!important;color:#07142f!important}
+.intro-screen .intro-eq i{background:#0877e8!important}
+.intro-enter{background:linear-gradient(105deg,#ff7900,#ff9b2e)!important}
+@media(max-width:760px){.sidebar-full-logo{max-width:185px;margin-bottom:36px}.topbar-full-logo{width:105px;height:35px}.topbar-context{gap:8px}.topbar-context strong{font-size:11px}.account-btn{padding:9px 12px;font-size:11px}.account-btn span{display:inline!important}}
