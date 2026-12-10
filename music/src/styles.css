@@ -900,3 +900,22 @@ textarea:-webkit-autofill{
   caret-color:#ff8a18!important;
   transition:background-color 99999s ease-out 0s
 }
+
+/* CDS Music — attente de génération premium */
+.generation-stage{position:relative;isolation:isolate;min-height:calc(100dvh - 76px);overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:34px 22px;background:radial-gradient(ellipse at 50% 44%,#123a72 0%,#0a2047 38%,#06142e 76%)}
+.generation-stage:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(130deg,transparent 25%,#1689ff0c 50%,transparent 75%);background-size:220% 100%;animation:generationSweep 7s linear infinite}
+.generation-orbit{position:absolute;z-index:-1;border:1px solid #3b8bda25;border-radius:50%;width:min(82vw,680px);aspect-ratio:1;animation:generationRotate 26s linear infinite}
+.generation-orbit-a{transform:scale(.76) rotate(25deg);border-style:dashed}.generation-orbit-b{transform:scale(1.08) rotate(-20deg);animation-direction:reverse}
+.generation-stage-inner{display:flex;align-items:center;flex-direction:column;width:min(100%,560px)}
+.generation-disc{position:relative;width:188px;height:188px;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle at center,#07142f 0 3px,#183765 4px 5px,#091a38 6px 8px);border:1px solid #6eb6ff55;box-shadow:0 0 0 12px #238aff0a,0 0 65px #168bff35,0 28px 80px #0008;animation:generationFloat 4.2s ease-in-out infinite}
+.generation-disc:before,.generation-disc:after{content:"";position:absolute;inset:-15px;border:1px solid #4ba4ff30;border-radius:50%;animation:generationPulse 3s ease-out infinite}.generation-disc:after{inset:-30px;animation-delay:1.5s}
+.generation-disc-core{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#ff9a36,#ff6900);color:#07142f;box-shadow:0 0 35px #ff790066}
+.generation-equalizer{position:absolute;bottom:26px;display:flex;align-items:center;gap:4px;height:19px}.generation-equalizer i{width:3px;height:7px;border-radius:5px;background:#65baff;animation:generationBars .8s ease-in-out infinite alternate}.generation-equalizer i:nth-child(2n){animation-delay:.2s}.generation-equalizer i:nth-child(3n){animation-delay:.45s}.generation-equalizer i:nth-child(4n){animation-delay:.1s}
+.generation-brand{margin-top:38px;font:800 11px Manrope,sans-serif;letter-spacing:.34em;color:#a8c9f3}.generation-brand span{color:#ff9130}
+.generation-stage h1{font:700 clamp(27px,4vw,40px)/1.15 Manrope,sans-serif;letter-spacing:-.045em;color:#f4f8ff;margin:16px 0 8px}
+.generation-track-name{color:#9db7db;font-size:14px;margin:0 0 28px;max-width:90%;overflow-wrap:anywhere}
+.generation-progress{width:min(290px,72vw);height:3px;background:#ffffff18;border-radius:9px;overflow:hidden}.generation-progress i{display:block;width:38%;height:100%;border-radius:9px;background:linear-gradient(90deg,#168bff,#ff922f);box-shadow:0 0 14px #278cff;animation:generationProgress 2.8s ease-in-out infinite}
+.generation-caption{font-size:9px;font-weight:800;letter-spacing:.28em;color:#7397c5;margin-top:17px}
+@keyframes generationRotate{to{rotate:360deg}}@keyframes generationFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}@keyframes generationPulse{0%{transform:scale(.94);opacity:.65}100%{transform:scale(1.16);opacity:0}}@keyframes generationBars{from{height:4px;opacity:.55}to{height:19px;opacity:1}}@keyframes generationProgress{0%{transform:translateX(-120%)}100%{transform:translateX(290%)}}@keyframes generationSweep{to{background-position:-220% 0}}
+@media(max-width:760px){.generation-stage{min-height:calc(100dvh - 68px);padding:24px 18px}.generation-disc{width:154px;height:154px}.generation-disc-core{width:66px;height:66px}.generation-brand{margin-top:32px}.generation-stage h1{font-size:29px}}
+@media(prefers-reduced-motion:reduce){.generation-stage:before,.generation-orbit,.generation-disc,.generation-disc:before,.generation-disc:after,.generation-equalizer i,.generation-progress i{animation:none!important}}
