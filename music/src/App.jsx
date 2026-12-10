@@ -69,7 +69,7 @@ function App() {
     <div className="app-shell">
       <aside className={`sidebar ${mobileMenu ? "sidebar-open" : ""}`}>
         <div className="brand">
-          <div className="brand-mark"><img src="/icon.svg" alt="CDS Music" /></div>
+          <div className="brand-mark"><img src="/icon.png" alt="CDS Music" /></div>
           <div><strong>CDS<span> MUSIC</span></strong><small>VOTRE ESPACE MUSICAL</small></div>
           <button className="icon-btn mobile-close" onClick={() => setMobileMenu(false)} aria-label="Fermer"><X size={19}/></button>
         </div>
@@ -268,7 +268,7 @@ function App() {
       {introVisible && <div className="intro-screen" role="dialog" aria-label="Bienvenue dans CDS Music">
         <div className="intro-grain"/><div className="intro-aura intro-aura-left"/><div className="intro-aura intro-aura-right"/>
         <div className="intro-content">
-          <div className="intro-brand"><div className="intro-logo"><img src="/icon.svg" alt="" /></div><span>CDS <b>MUSIC</b></span></div>
+          <div className="intro-brand"><img className="intro-full-logo" src="/logo.png" alt="CDS Music" /></div>
           <div className="intro-disc-wrap"><div className="intro-ring intro-ring-one"/><div className="intro-ring intro-ring-two"/><div className="intro-disc"><div className="intro-disc-center"><AudioLines size={28}/></div></div><div className="intro-eq"><i/><i/><i/><i/><i/><i/><i/><i/><i/></div></div>
           <div className="intro-copy"><span className="intro-kicker"><i/> VOTRE STUDIO MUSICAL</span><h1>Votre imagination.<br/><em>Votre musique.</em></h1><p>Chaque grande chanson commence par une idée.</p></div>
           <button className="intro-enter" onClick={()=>setIntroVisible(false)}>Entrer dans le studio <ArrowUpRight size={17}/></button>
