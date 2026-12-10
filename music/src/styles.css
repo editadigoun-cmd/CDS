@@ -765,3 +765,10 @@ body{overflow-x:clip}
  .creator-page-heading h1{max-width:calc(100% - 108px)}
  .creator-page-heading .text-back{min-width:94px;min-height:40px;padding:0 10px!important}
 }
+
+
+/* Accueil : un seul appel à l'action, sans champ de description */
+.landing-create-btn{display:inline-flex!important;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:16px 28px!important;margin:24px auto 0!important;border:0!important;border-radius:14px!important;cursor:pointer}
+@media(max-width:760px){
+ .landing-create-btn{width:auto;max-width:100%;min-height:52px;padding:14px 22px!important;margin-top:20px!important}
+}
