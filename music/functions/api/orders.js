@@ -1,7 +1,7 @@
 import {json,body,requireUser} from "./_lib.js";
 import {sendBrevo} from "./_email.js";
 const prices={1:400,3:1000,5:1500};
-const fedapaySecret=env=>String(fedapaySecret(env)||env.FEDAPAY_API_SECRET||env.FEDAPAY_SECRET||"").trim();
+const fedapaySecret=env=>String(env.FEDAPAY_SECRET_KEY||env.FEDAPAY_API_SECRET||env.FEDAPAY_SECRET||"").trim();
 const apiBase=env=>String(env.FEDAPAY_ENVIRONMENT||"live").toLowerCase()==="sandbox"?"https://sandbox-api.fedapay.com/v1":"https://api.fedapay.com/v1";
 async function fedapay(env,path,options={}) {
  const response=await fetch(apiBase(env)+path,{...options,headers:{authorization:"Bearer "+fedapaySecret(env),"content-type":"application/json",accept:"application/json",...(options.headers||{})}});
