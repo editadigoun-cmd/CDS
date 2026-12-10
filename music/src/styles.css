@@ -919,3 +919,18 @@ textarea:-webkit-autofill{
 @keyframes generationRotate{to{rotate:360deg}}@keyframes generationFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}@keyframes generationPulse{0%{transform:scale(.94);opacity:.65}100%{transform:scale(1.16);opacity:0}}@keyframes generationBars{from{height:4px;opacity:.55}to{height:19px;opacity:1}}@keyframes generationProgress{0%{transform:translateX(-120%)}100%{transform:translateX(290%)}}@keyframes generationSweep{to{background-position:-220% 0}}
 @media(max-width:760px){.generation-stage{min-height:calc(100dvh - 68px);padding:24px 18px}.generation-disc{width:154px;height:154px}.generation-disc-core{width:66px;height:66px}.generation-brand{margin-top:32px}.generation-stage h1{font-size:29px}}
 @media(prefers-reduced-motion:reduce){.generation-stage:before,.generation-orbit,.generation-disc,.generation-disc:before,.generation-disc:after,.generation-equalizer i,.generation-progress i{animation:none!important}}
+
+/* Corrections mobile : fermeture du tiroir et alignement du compte */
+@media(max-width:760px){
+ .sidebar{width:min(86vw,360px);left:calc(-1 * min(86vw,360px));box-sizing:border-box;padding-left:18px;padding-right:18px;overflow-y:auto}
+ .sidebar.sidebar-open{left:0}
+ .sidebar .brand{position:relative;display:flex;align-items:flex-start;width:100%;min-height:100px;padding:12px 48px 24px 0;box-sizing:border-box}
+ .sidebar .sidebar-full-logo{width:min(100%,205px);max-width:205px;margin:0;object-position:left top}
+ .sidebar .mobile-close{position:absolute!important;top:14px!important;right:0!important;left:auto!important;margin:0!important;width:42px;height:42px;display:grid!important;place-items:center;z-index:5;border:1px solid #36547f!important;border-radius:12px!important;background:#102b58!important;color:#f4f7ff!important;flex:0 0 42px}
+ .topbar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;padding:0 14px!important}
+ .topbar-context{flex:1 1 auto!important;min-width:0!important;display:flex!important;justify-content:flex-start!important}
+ .topbar-full-logo{width:clamp(108px,34vw,145px)!important;height:40px!important}
+ .top-actions{flex:0 0 auto!important;margin-left:auto!important;display:flex!important;justify-content:flex-end!important;align-items:center!important;gap:0!important}
+ .top-actions .account-btn{margin-left:auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important;padding:10px 15px!important;font-size:12px!important;min-height:42px}
+ .top-actions .account-btn span{display:inline!important}
+}
