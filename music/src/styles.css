@@ -391,3 +391,5 @@ body{background:radial-gradient(ellipse at 78% -12%,#4c43852b,transparent 38%),v
 .lyrics-preview p{white-space:pre-wrap;max-height:260px;overflow:auto}
 @keyframes lyricsPulse{50%{opacity:.35;transform:scale(.8)}}
 @media(max-width:680px){.stepper{gap:10px 14px}.step-item{font-size:11px;gap:6px}.step-number{width:29px;height:29px;flex:0 0 29px}.lyrics-toolbar{align-items:flex-start;flex-direction:column}.lyrics-editor{min-height:260px}}
+
+.primary-btn:disabled,.secondary-btn:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
