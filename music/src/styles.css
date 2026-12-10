@@ -372,3 +372,22 @@ body{background:radial-gradient(ellipse at 78% -12%,#4c43852b,transparent 38%),v
 /* Solde de générations disponible */
 .credits-badge{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid rgba(124,92,255,.22);border-radius:999px;background:rgba(124,92,255,.08);color:var(--accent,#8b6cff);font-size:12px;font-weight:700;white-space:nowrap}
 @media(max-width:560px){.credits-badge{padding:7px 9px;font-size:11px}}
+
+/* Paroles assistées et parcours en quatre étapes */
+.stepper{gap:clamp(8px,2vw,22px);flex-wrap:wrap}
+.step-item{min-width:0}
+.lyrics-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 12px}
+.lyrics-toolbar>span{display:flex;align-items:center;gap:8px;color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.1em}
+.lyrics-toolbar .secondary-btn{min-height:38px}
+.lyrics-editor{min-height:310px;white-space:pre-wrap}
+.lyrics-loading,.lyrics-error,.lyrics-empty{border:1px solid var(--line);border-radius:12px;padding:16px;background:#121410;color:#b9bdaf;font-size:13px;line-height:1.6;margin:12px 0}
+.lyrics-loading{display:flex;align-items:center;gap:10px}
+.loading-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px #d5f36a20;animation:lyricsPulse 1.2s infinite}
+.lyrics-error{border-color:#9b594e;color:#f0b5a9}
+.lyrics-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;padding:30px 20px}
+.lyrics-empty svg{color:var(--accent)}
+.lyrics-empty strong{color:#f2f2ee;font-size:16px}
+.lyrics-empty p{margin:0}
+.lyrics-preview p{white-space:pre-wrap;max-height:260px;overflow:auto}
+@keyframes lyricsPulse{50%{opacity:.35;transform:scale(.8)}}
+@media(max-width:680px){.stepper{gap:10px 14px}.step-item{font-size:11px;gap:6px}.step-number{width:29px;height:29px;flex:0 0 29px}.lyrics-toolbar{align-items:flex-start;flex-direction:column}.lyrics-editor{min-height:260px}}
