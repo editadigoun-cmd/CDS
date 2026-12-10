@@ -1,4 +1,4 @@
-import {json,markOrderPaid,markOrderRefunded} from "../_lib.js";
+import {json,markOrderPaid,markOrderRefunded,queuePaidGuest} from "../_lib.js";
 import {sendBrevo} from "../_email.js";
 const apiBase=env=>String(env.FEDAPAY_ENVIRONMENT||"live").toLowerCase()==="sandbox"?"https://sandbox-api.fedapay.com/v1":"https://api.fedapay.com/v1";
 async function retrieve(env,id) {
@@ -9,13 +9,14 @@ async function retrieve(env,id) {
 }
 async function reconcile(env,transactionId,expectedOrderId) {
  const tx=await retrieve(env,transactionId);
- const row=await env.DB.prepare("SELECT id,user_id,email,amount_xof,status,pack_count FROM orders WHERE payment_reference=?").bind(String(transactionId)).first();
+ const row=await env.DB.prepare("SELECT id,user_id,email,amount_xof,status,pack_count,creation_payload FROM orders WHERE payment_reference=?").bind(String(transactionId)).first();
  if(!row||(expectedOrderId&&row.id!==expectedOrderId))return {ok:false,status:"unknown"};
  if(Number(tx.amount)!==Number(row.amount_xof))return {ok:false,status:"amount_mismatch"};
  const currency=tx.currency?.iso||tx.currency?.code||tx.currency;if(currency&&String(currency).toUpperCase()!=="XOF")return {ok:false,status:"currency_mismatch"};
  const status=String(tx.status||"").toLowerCase();
  if(status==="approved") {
   const transitioned=await markOrderPaid(env,row);
+  await queuePaidGuest(env,row);
   if(transitioned)await sendBrevo(env,{to:row.email,subject:"Paiement confirmé — CDS Music",text:"Votre paiement de "+row.amount_xof+" FCFA a été confirmé. Votre création est maintenant disponible dans votre bibliothèque.",html:"<p>Votre paiement de <strong>"+row.amount_xof+" FCFA</strong> a été confirmé.</p><p>Votre création CDS Music est maintenant disponible dans votre bibliothèque.</p>"}).catch(()=>{});
   return {ok:true,status:"paid"};
  }
