@@ -220,6 +220,12 @@ function App() {
               <button className="quick-card" onClick={()=>{setKind("evenement");openCreator();}}><span className="quick-icon gold"><Disc3 size={20}/></span><strong>Un événement</strong><small>Célébrez vos moments.</small><span className="quick-arrow"><ArrowUpRight size={17}/></span></button>
               <button className="quick-card" onClick={()=>{setKind("marque");openCreator();}}><span className="quick-icon cyan"><AudioLines size={20}/></span><strong>Une identité sonore</strong><small>Votre signature sonore.</small><span className="quick-arrow"><ArrowUpRight size={17}/></span></button>
             </div>
+            <nav className="seo-topic-links" aria-label="Découvrir les créations musicales">
+              <a href="/chanson-personnalisee/">Chanson personnalisée</a>
+              <a href="/chanson-anniversaire/">Chanson d’anniversaire</a>
+              <a href="/chanson-mariage/">Chanson de mariage</a>
+              <a href="/jingle-publicitaire/">Jingle publicitaire</a>
+            </nav>
             <div className="home-intro-band">
               <div><span className="eyebrow">DE L’IDÉE AU MORCEAU</span><h2>Votre histoire mérite<br/>sa propre bande-son.</h2><p>Une idée suffit pour commencer.</p><button className="primary-btn" onClick={openCreator}>Imaginer ma chanson <ArrowUpRight size={17}/></button></div>
               <div className="home-intro-art"><div className="intro-disc"><Disc3 size={66}/></div><span className="intro-note note-a">♪</span><span className="intro-note note-b">♫</span><span className="intro-tag">100 % votre univers</span></div>
