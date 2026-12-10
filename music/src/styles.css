@@ -630,3 +630,23 @@ body,.app-shell{font-family:Inter,"Aptos",system-ui,-apple-system,"Segoe UI",san
  .process-card,.occasion-card{padding:20px!important;min-height:170px}
 }
 @media(prefers-reduced-motion:reduce){.intro-screen *{animation:none!important;transition:none!important}}
+
+
+/* Accueil : le premier écran se fond dans le décor, sans effet de carte ou de cadre */
+.music-landing-hero{
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  overflow:visible;
+  padding-left:clamp(20px,4vw,64px);
+  padding-right:clamp(20px,4vw,64px);
+}
+.music-landing-hero .landing-orb{z-index:-1;pointer-events:none}
+.music-landing-hero .landing-center,
+.music-landing-hero .landing-topline,
+.music-landing-hero .landing-art-row,
+.music-landing-hero .landing-bottomline{position:relative;z-index:1}
+@media(max-width:760px){
+  .music-landing-hero{padding:18px 12px 20px!important;border:0!important;border-radius:0!important}
+}
