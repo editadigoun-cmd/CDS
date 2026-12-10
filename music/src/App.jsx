@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from "react";
 import {
   AudioLines, BadgeCheck, ChevronDown, ChevronLeft, ChevronRight, CircleHelp,
   Clock3, CreditCard, Disc3, Download, Headphones, Home, Library, LockKeyhole,
-  Menu, Mic2, Music2, Plus, Search, Settings2, ShieldCheck, Sparkles, UserRound,
+  Menu, Mic2, Music2, Plus, Search, Settings2, ShieldCheck, Sparkles, UserRound, CalendarDays, Megaphone,
   Wallet, WandSparkles, X, Play, Pause, Check, ArrowUpRight, Heart, SlidersHorizontal, Eye, EyeOff
 } from "lucide-react";
 
@@ -119,11 +119,11 @@ function App() {
                   <div className="step-title"><span>ÉTAPE 1 / 4</span><h2>Quelle chanson souhaitez-vous créer ?</h2><p>Choisissez votre point de départ. Vous pourrez préciser votre idée ensuite.</p></div>
                   <div className="creation-types">
                     {[
-                      ["libre","Création libre","Une idée, une émotion, un univers…","✦"],
-                      ["personnalisee","Chanson personnalisée","Pour une personne, une histoire ou un message.","♡"],
-                      ["evenement","Un événement","Anniversaire, mariage, célébration, hommage…","✧"],
-                      ["marque","Une marque ou un projet","Jingle, publicité, identité sonore…","◈"]
-                    ].map(([id,name,desc,symbol]) => <button key={id} className={`type-card ${kind===id?"selected":""}`} onClick={() => setKind(id)}><span className="type-symbol">{symbol}</span><span className="type-copy"><strong>{name}</strong><small>{desc}</small></span><span className="radio-dot">{kind===id && <Check size={12}/>}</span></button>)}
+                      ["libre","Création libre","Une idée, une émotion, un univers…",WandSparkles],
+                      ["personnalisee","Chanson personnalisée","Pour une personne, une histoire ou un message.",Heart],
+                      ["evenement","Un événement","Anniversaire, mariage, célébration, hommage…",CalendarDays],
+                      ["marque","Une marque ou un projet","Jingle, publicité, identité sonore…",Megaphone]
+                    ].map(([id,name,desc,Icon]) => <button key={id} type="button" className={`type-card ${kind===id?"selected":""}`} onClick={() => setKind(id)}><span className="type-symbol"><Icon size={25} strokeWidth={1.8}/></span><span className="type-copy"><strong>{name}</strong><small>{desc}</small></span><span className="radio-dot">{kind===id && <Check size={12}/>}</span></button>)}
                   </div>
                   <label className="field-label" htmlFor="idea">Décrivez votre idée <span>Obligatoire · 8 caractères minimum</span></label>
                   <textarea id="idea" className="idea-input" value={prompt} onChange={e=>setPrompt(e.target.value)} placeholder="Ex. : Une chanson pleine d’énergie qui parle de persévérance et de réussite…"/>
