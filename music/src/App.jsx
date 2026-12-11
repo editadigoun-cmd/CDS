@@ -322,8 +322,24 @@ function App() {
 function TrackRow({track,playing,onPlay,onDownload}) {
   const audioRef=useRef(null);
   const [isPlaying,setIsPlaying]=useState(false);
-  const toggle=async()=>{if(!track.audioUrl){onPlay?.();return;}try{if(audioRef.current.paused){await audioRef.current.play();setIsPlaying(true);}else{audioRef.current.pause();setIsPlaying(false);}}catch{setIsPlaying(false);}};
-  return <div className="track-row"><button className={`track-art ${track.color}`} onClick={toggle} aria-label={isPlaying?"Mettre en pause":"Écouter"}>{isPlaying?<Pause size={19}/>:<Play size={19}/>}</button><div className="track-info"><strong>{track.title}</strong><span>{track.style}</span>{track.audioUrl&&<audio ref={audioRef} src={track.audioUrl} controls preload="none" onPlay={()=>setIsPlaying(true)} onPause={()=>setIsPlaying(false)} onEnded={()=>setIsPlaying(false)}/>}</div><span className="track-date">{track.date}</span><span className={`status ${track.status==="Prête"?"ready":"pending"}`}>{track.status}</span><span className="track-duration">{track.duration}</span><button className="icon-btn" onClick={onDownload} aria-label={track.audioUrl?"Télécharger":track.status==="En cours"?"Génération en cours":"Débloquer le téléchargement"}>{track.audioUrl?<Download size={17}/>:track.status==="En cours"?<Clock3 size={17}/>:<Download size={17}/>}</button></div>;
+  const [currentTime,setCurrentTime]=useState(0);
+  const [duration,setDuration]=useState(0);
+  const formatTime=value=>{if(!Number.isFinite(value))return "0:00";const m=Math.floor(value/60),s=Math.floor(value%60);return m+":"+String(s).padStart(2,"0");};
+  const toggle=async()=>{if(!track.audioUrl){onPlay?.();return;}try{if(audioRef.current.paused)await audioRef.current.play();else audioRef.current.pause();}catch{setIsPlaying(false);}};
+  const seek=e=>{const next=Number(e.target.value);if(audioRef.current&&duration){audioRef.current.currentTime=next;setCurrentTime(next);}};
+  const progress=duration?Math.min(100,(currentTime/duration)*100):0;
+  return <div className="track-row">
+    <button className={`track-art ${track.color}`} onClick={toggle} aria-label={isPlaying?"Mettre en pause":"Écouter"}>{isPlaying?<Pause size={19}/>:<Play size={19}/>}</button>
+    <div className="track-info">
+      <div className="track-title-line"><strong>{track.title}</strong><span className={`status ${track.status==="Prête"?"ready":"pending"}`}>{track.status}</span></div>
+      <span className="track-style">{track.style}</span>
+      {track.audioUrl&&<div className="track-player">
+        <audio ref={audioRef} src={track.audioUrl} preload="metadata" onLoadedMetadata={e=>setDuration(e.currentTarget.duration||0)} onTimeUpdate={e=>setCurrentTime(e.currentTarget.currentTime)} onPlay={()=>setIsPlaying(true)} onPause={()=>setIsPlaying(false)} onEnded={()=>setIsPlaying(false)}/>
+        <div className="track-player-controls"><button className="player-toggle" onClick={toggle} aria-label={isPlaying?"Pause":"Lecture"}>{isPlaying?<Pause size={15}/>:<Play size={15}/>}</button><span className="player-time">{formatTime(currentTime)}</span><input className="player-seek" type="range" min="0" max={duration||100} step="0.1" value={duration?currentTime:0} onChange={seek} style={{"--player-progress":progress+"%"}} aria-label="Position dans la chanson"/><span className="player-time">{formatTime(duration)}</span></div>
+      </div>}
+    </div>
+    <div className="track-row-actions"><span className="track-date">{track.date}</span><button className="track-download" onClick={onDownload} aria-label={track.audioUrl?"Télécharger":track.status==="En cours"?"Génération en cours":"Débloquer le téléchargement"}>{track.audioUrl?<Download size={17}/>:track.status==="En cours"?<Clock3 size={17}/>:<Download size={17}/>}</button></div>
+  </div>;
 }
 
 export default App;
