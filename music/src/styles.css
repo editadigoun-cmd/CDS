@@ -991,3 +991,18 @@ textarea:-webkit-autofill{
 @keyframes generationLivePulse{0%{box-shadow:0 0 0 0 #39df9a80;opacity:1}70%{box-shadow:0 0 0 7px #39df9a00;opacity:.8}100%{box-shadow:0 0 0 0 #39df9a00;opacity:1}}
 @media(max-width:760px){.generation-wait-note{max-width:330px;min-height:20px;margin-top:12px;font-size:12px;line-height:1.55;padding:0 5px}}
 @media(prefers-reduced-motion:reduce){.generation-wait-note,.generation-live-dot{animation:none}}
+
+
+/* Lecteur vitrine CDS Music — commandes cohérentes avec la bibliothèque */
+.showcase-player{display:flex;align-items:center;gap:9px;min-width:0;width:100%;padding:10px 11px;border:1px solid #31517e;border-radius:13px;background:#091a35}
+.showcase-player audio{display:none!important}
+.showcase-play{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:0;border-radius:50%;background:#d5f36a;color:#10213b}
+.showcase-time{font-size:10px;font-variant-numeric:tabular-nums;color:#d5e1f4;white-space:nowrap}
+.showcase-seek{width:100%;min-width:24px;height:4px;margin:0;appearance:none;border-radius:8px;outline:0;cursor:pointer;background:linear-gradient(to right,#ff922f 0 var(--showcase-progress),#3b5272 var(--showcase-progress) 100%)}
+.showcase-seek::-webkit-slider-thumb{appearance:none;width:11px;height:11px;border-radius:50%;background:#f7f8ff;border:2px solid #ff922f}
+.showcase-seek::-moz-range-thumb{width:9px;height:9px;border-radius:50%;background:#f7f8ff;border:2px solid #ff922f}
+.library-empty-note{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;padding:15px 16px;border:1px solid #29466e;border-radius:14px;background:linear-gradient(110deg,#10264a,#0d1e3b);font-size:13px;line-height:1.55;color:#b8c8df}
+.library-empty-note>svg{flex:0 0 auto;color:#ff9a45}
+.library-empty-note .text-back{display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin:0 0 0 auto;padding:9px 15px;border:1px solid #ff922f;border-radius:10px;background:#ff922f;color:#111a2a;font-size:12px;font-weight:800;white-space:nowrap}
+.library-empty-note .text-back:hover{background:#ffab55;border-color:#ffab55}
+@media(max-width:560px){.showcase-player{gap:6px;padding:8px 7px}.showcase-play{width:30px;height:30px;flex-basis:30px}.showcase-time{font-size:9px}.library-empty-note{align-items:flex-start}.library-empty-note .text-back{margin:4px 0 0 28px}}
