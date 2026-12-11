@@ -243,12 +243,12 @@ function App() {
             <section className="showcase-section" aria-labelledby="showcase-title">
               <div className="section-heading showcase-heading"><div><span className="eyebrow">À DÉCOUVRIR EN MUSIQUE</span><h2 id="showcase-title">Quelques créations du studio.</h2><p>Écoutez nos réalisations et imaginez la vôtre.</p></div></div>
               <div className="showcase-grid">
-                <article className="showcase-card"><img src="/showcase/covers/cds-music.png" alt="Pochette CDS Music"/><div className="showcase-card-body"><span className="showcase-kicker">CRÉATION DU STUDIO</span><h3>CDS Music</h3><audio controls preload="none" src="/api/showcase-audio/cds-music">Votre navigateur ne prend pas en charge la lecture audio.</audio></div></article>
-                <article className="showcase-card"><img src="/showcase/covers/joyeux-anniversaire-fernande.png" alt="Pochette Joyeux anniversaire Fernande"/><div className="showcase-card-body"><span className="showcase-kicker">CHANSON PERSONNALISÉE</span><h3>Joyeux anniversaire Fernande</h3><audio controls preload="none" src="/api/showcase-audio/joyeux-anniversaire-fernande">Votre navigateur ne prend pas en charge la lecture audio.</audio></div></article>
-                <article className="showcase-card"><img src="/showcase/covers/mon-amour-pour-toujours.png" alt="Pochette romantique Mon amour pour toujours"/><div className="showcase-card-body"><span className="showcase-kicker">DUO ROMANTIQUE</span><h3>Toi et moi, pour toujours</h3><audio controls preload="none" src="/api/showcase-audio/toi-et-moi-pour-toujours">Votre navigateur ne prend pas en charge la lecture audio.</audio></div></article>
-                <article className="showcase-card"><img src="/showcase/covers/maman-pardonne-moi.png" alt="Pochette Maman, pardonne-moi"/><div className="showcase-card-body"><span className="showcase-kicker">HOMMAGE À UNE MÈRE</span><h3>Maman, pardonne-moi</h3><audio controls preload="none" src="/api/showcase-audio/maman-pardonne-moi">Votre navigateur ne prend pas en charge la lecture audio.</audio></div></article>
-                <article className="showcase-card"><img src="/showcase/covers/tu-mas-brise-le-coeur.png" alt="Pochette Tu m’as brisé le cœur"/><div className="showcase-card-body"><span className="showcase-kicker">AFRO-ZOUK · VOIX FÉMININE</span><h3>Tu m’as brisé le cœur</h3><audio controls preload="none" src="/api/showcase-audio/tu-mas-brise-le-coeur">Votre navigateur ne prend pas en charge la lecture audio.</audio></div></article>
-                <article className="showcase-card"><img src="/showcase/covers/je-ne-vais-pas-abandonner.png" alt="Pochette Je ne vais pas abandonner"/><div className="showcase-card-body"><span className="showcase-kicker">CHANSON INSPIRANTE</span><h3>Je ne vais pas abandonner</h3><audio controls preload="none" src="/api/showcase-audio/je-ne-vais-pas-abandonner">Votre navigateur ne prend pas en charge la lecture audio.</audio></div></article>
+                <article className="showcase-card"><img src="/showcase/covers/cds-music.png" alt="Pochette CDS Music"/><div className="showcase-card-body"><span className="showcase-kicker">CRÉATION DU STUDIO</span><h3>CDS Music</h3><ShowcasePlayer src="/api/showcase-audio/cds-music"/></div></article>
+                <article className="showcase-card"><img src="/showcase/covers/joyeux-anniversaire-fernande.png" alt="Pochette Joyeux anniversaire Fernande"/><div className="showcase-card-body"><span className="showcase-kicker">CHANSON PERSONNALISÉE</span><h3>Joyeux anniversaire Fernande</h3><ShowcasePlayer src="/api/showcase-audio/joyeux-anniversaire-fernande"/></div></article>
+                <article className="showcase-card"><img src="/showcase/covers/mon-amour-pour-toujours.png" alt="Pochette romantique Mon amour pour toujours"/><div className="showcase-card-body"><span className="showcase-kicker">DUO ROMANTIQUE</span><h3>Toi et moi, pour toujours</h3><ShowcasePlayer src="/api/showcase-audio/toi-et-moi-pour-toujours"/></div></article>
+                <article className="showcase-card"><img src="/showcase/covers/maman-pardonne-moi.png" alt="Pochette Maman, pardonne-moi"/><div className="showcase-card-body"><span className="showcase-kicker">HOMMAGE À UNE MÈRE</span><h3>Maman, pardonne-moi</h3><ShowcasePlayer src="/api/showcase-audio/maman-pardonne-moi"/></div></article>
+                <article className="showcase-card"><img src="/showcase/covers/tu-mas-brise-le-coeur.png" alt="Pochette Tu m’as brisé le cœur"/><div className="showcase-card-body"><span className="showcase-kicker">AFRO-ZOUK · VOIX FÉMININE</span><h3>Tu m’as brisé le cœur</h3><ShowcasePlayer src="/api/showcase-audio/tu-mas-brise-le-coeur"/></div></article>
+                <article className="showcase-card"><img src="/showcase/covers/je-ne-vais-pas-abandonner.png" alt="Pochette Je ne vais pas abandonner"/><div className="showcase-card-body"><span className="showcase-kicker">CHANSON INSPIRANTE</span><h3>Je ne vais pas abandonner</h3><ShowcasePlayer src="/api/showcase-audio/je-ne-vais-pas-abandonner"/></div></article>
               </div>
             </section>
             <div className="quick-grid">
@@ -317,6 +317,24 @@ function App() {
       {toast && <div className="toast"><BadgeCheck size={17}/>{toast}</div>}
     </div>
   );
+}
+
+function ShowcasePlayer({src}) {
+  const audioRef=useRef(null);
+  const [playing,setPlaying]=useState(false);
+  const [current,setCurrent]=useState(0);
+  const [duration,setDuration]=useState(0);
+  const fmt=n=>{if(!Number.isFinite(n))return "0:00";return Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0");};
+  const toggle=async()=>{const audio=audioRef.current;if(!audio)return;try{if(audio.paused)await audio.play();else audio.pause();}catch{setPlaying(false);}};
+  const seek=e=>{const v=Number(e.target.value);if(audioRef.current){audioRef.current.currentTime=v;setCurrent(v);}};
+  const progress=duration?Math.min(100,current/duration*100):0;
+  return <div className="showcase-player">
+    <audio ref={audioRef} src={src} preload="none" onLoadedMetadata={e=>setDuration(e.currentTarget.duration||0)} onDurationChange={e=>setDuration(e.currentTarget.duration||0)} onTimeUpdate={e=>setCurrent(e.currentTarget.currentTime)} onPlay={e=>{document.querySelectorAll("audio").forEach(other=>{if(other!==e.currentTarget)other.pause();});setPlaying(true);}} onPause={()=>setPlaying(false)} onEnded={()=>{setPlaying(false);setCurrent(0);}}/>
+    <button className="showcase-play" onClick={toggle} aria-label={playing?"Mettre en pause":"Écouter"}>{playing?<Pause size={16}/>:<Play size={16}/>}</button>
+    <span className="showcase-time">{fmt(current)}</span>
+    <input className="showcase-seek" type="range" min="0" max={duration||100} step="0.1" value={duration?current:0} onChange={seek} style={{"--showcase-progress":progress+"%"}} aria-label="Position dans la chanson"/>
+    <span className="showcase-time">{fmt(duration)}</span>
+  </div>;
 }
 
 function TrackRow({track,playing,onPlay,onDownload}) {
