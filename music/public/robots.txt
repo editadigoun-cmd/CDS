@@ -1,4 +1,19 @@
 User-agent: *
 Allow: /
 
+# Autoriser la découverte dans les réponses de recherche ChatGPT
+User-agent: OAI-SearchBot
+Allow: /
+
+# Autoriser les consultations de pages déclenchées par les utilisateurs
+User-agent: ChatGPT-User
+Allow: /
+
+# Autoriser les moteurs de recherche classiques
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 Sitemap: https://music.codecraftdigital.online/sitemap.xml
