@@ -1,3 +1,28 @@
+
+
+/* Lecteur audio personnalisé et cartes de bibliothèque responsives */
+.track-row{align-items:center;gap:14px;padding:17px 18px;background:linear-gradient(110deg,#10264a,#0d1e3b)}
+.track-art{width:48px;height:48px;flex:0 0 48px;border-radius:13px;box-shadow:0 6px 18px #d5f36a20}
+.track-info{flex:1 1 auto;min-width:0}
+.track-title-line{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.track-title-line strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f4f7ff}
+.track-title-line .status{flex:0 0 auto}
+.track-style{display:block!important;color:#9fb1cc!important;font-size:12px!important;margin-top:5px!important}
+.track-player{margin-top:12px;padding:9px 11px;border:1px solid #31517e;border-radius:13px;background:#091a35}
+.track-player audio{display:none}
+.track-player-controls{display:flex;align-items:center;gap:9px;min-width:0}
+.player-toggle{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border:0;border-radius:50%;background:#d5f36a;color:#10213b;cursor:pointer}
+.player-time{font-size:10px;font-variant-numeric:tabular-nums;color:#b9c8df;white-space:nowrap}
+.player-seek{width:100%;min-width:30px;height:4px;margin:0;appearance:none;border-radius:8px;outline:0;cursor:pointer;background:linear-gradient(to right,#ff922f 0 var(--player-progress),#3b5272 var(--player-progress) 100%)}
+.player-seek::-webkit-slider-thumb{appearance:none;width:11px;height:11px;border-radius:50%;background:#f7f8ff;border:2px solid #ff922f}
+.player-seek::-moz-range-thumb{width:9px;height:9px;border-radius:50%;background:#f7f8ff;border:2px solid #ff922f}
+.track-row-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.track-download{width:38px;height:38px;display:grid;place-items:center;border:1px solid #36547d;border-radius:11px;background:#142c50;color:#dce8fb;cursor:pointer}
+.track-download:hover{border-color:#ff922f;color:#ffad62}
+.top-actions{gap:10px}
+.credits-badge{flex:0 0 auto;min-width:0;gap:5px;padding:7px 9px;font-size:11px}
+@media(max-width:760px){.top-actions{gap:7px!important}.top-actions .help-link{display:none!important}.top-actions .credits-badge{padding:7px 8px!important;font-size:10px!important;gap:4px!important}.top-actions .credits-badge svg{width:11px;height:11px}.top-actions .account-btn{padding:9px 10px!important;font-size:11px!important;max-width:112px;overflow:hidden}.top-actions .account-btn span{overflow:hidden;text-overflow:ellipsis;max-width:82px}.topbar-full-logo{width:clamp(92px,29vw,116px)!important;height:36px!important}}
+@media(max-width:560px){.track-row{display:grid;grid-template-columns:42px minmax(0,1fr) 36px;gap:10px;padding:14px 11px;align-items:center}.track-art{width:42px;height:42px;min-width:42px;flex-basis:42px;border-radius:12px}.track-info{width:100%;min-width:0}.track-title-line .status{font-size:9px;padding:4px 7px}.track-style{font-size:11px!important}.track-player{margin-top:10px;padding:8px}.track-player-controls{gap:7px}.player-time{font-size:9px}.player-toggle{width:28px;height:28px;flex-basis:28px}.track-row-actions{justify-content:center}.track-date{display:none}.track-download{width:34px;height:34px;border:0;background:transparent}.track-list{border-radius:18px}.topbar{gap:7px!important;padding:0 10px!important}.topbar-context{flex:1 1 0!important}.topbar-full-logo{width:clamp(84px,26vw,104px)!important}.top-actions .credits-badge{padding:6px 7px!important}.top-actions .account-btn{padding:8px 9px!important;max-width:104px}}
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
 :root{font-family:'DM Sans',sans-serif;color:#f2f2ee;background:#111210;font-synthesis:none;text-rendering:optimizeLegibility;--bg:#111210;--panel:#191b18;--panel2:#20221e;--line:#30332d;--muted:#a3a69b;--text:#f2f2ee;--accent:#d5f36a;--accent-ink:#171a10}
 *{box-sizing:border-box}body{margin:0;min-width:320px;background:var(--bg)}button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}.app-shell{min-height:100vh;display:flex;background:var(--bg)}
