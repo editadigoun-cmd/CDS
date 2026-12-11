@@ -20,24 +20,23 @@ export async function onRequestGet({request,env}) {
 export async function onRequestPost({request,env}) {
  const auth=await requireUser(request,env);if(auth.response)return auth.response;
  if(!fedapaySecret(env))return json({error:"FedaPay n'est pas configuré sur le serveur."},503);
- const d=await body(request),count=Number(d?.packCount),creationId=String(d?.creationId||"");
+ const d=await body(request),count=Number(d?.packCount),creationId=String(d?.creationId||"").trim();
  if(!prices[count])return json({error:"Ce forfait n'est pas disponible."},400);
- if(!creationId)return json({error:"Enregistrez d'abord votre création."},400);
- const creation=await env.DB.prepare("SELECT id,title FROM creations WHERE id=? AND user_id=?").bind(creationId,auth.user.id).first();
- if(!creation)return json({error:"Création introuvable."},404);
+ const creation=creationId?await env.DB.prepare("SELECT id,title FROM creations WHERE id=? AND user_id=?").bind(creationId,auth.user.id).first():null;
+ if(creationId&&!creation)return json({error:"Création introuvable."},404);
  const orderId=crypto.randomUUID(),origin=new URL(request.url).origin;
- await env.DB.prepare("INSERT INTO orders(id,user_id,email,pack_count,amount_xof,status,payment_provider,creation_payload) VALUES(?,?,?,?,?,'awaiting_payment','fedapay',?)").bind(orderId,auth.user.id,auth.user.email,count,prices[count],JSON.stringify({creationId})).run();
+ await env.DB.prepare("INSERT INTO orders(id,user_id,email,pack_count,amount_xof,status,payment_provider,creation_payload) VALUES(?,?,?,?,?,'awaiting_payment','fedapay',?)").bind(orderId,auth.user.id,auth.user.email,count,prices[count],JSON.stringify(creation?{creationId:creation.id}:{})).run();
  try {
   const first=String(auth.user.full_name||"Client").trim().split(/\s+/)[0]||"Client";
   const last=String(auth.user.full_name||"CDS Music").trim().split(/\s+/).slice(1).join(" ")||"Music";
-  const created=unwrap(await fedapay(env,"/transactions",{method:"POST",body:JSON.stringify({description:"CDS Music — "+count+" chanson(s) — "+creation.title,amount:prices[count],currency:{iso:"XOF"},callback_url:origin+"/api/fedapay/return?orderId="+encodeURIComponent(orderId),customer:{firstname:first,lastname:last,email:auth.user.email}})}));
+  const created=unwrap(await fedapay(env,"/transactions",{method:"POST",body:JSON.stringify({description:"CDS Music — Pack de "+count+" chanson(s)"+(creation?" — "+creation.title:""),amount:prices[count],currency:{iso:"XOF"},callback_url:origin+"/api/fedapay/return?orderId="+encodeURIComponent(orderId),customer:{firstname:first,lastname:last,email:auth.user.email}})}));
   const transactionId=String(created?.id||"");
   if(!transactionId)throw new Error("FedaPay n'a pas retourné d'identifiant de transaction.");
   const tokenData=unwrap(await fedapay(env,"/transactions/"+encodeURIComponent(transactionId)+"/token",{method:"POST",body:"{}"}));
   const checkoutUrl=tokenData?.url||tokenData?.token_url||tokenData?.payment_url||tokenData?.["url"];
   if(!checkoutUrl||!/^https:\/\//i.test(checkoutUrl))throw new Error("FedaPay n'a pas retourné de lien de paiement.");
   await env.DB.prepare("UPDATE orders SET payment_reference=?,updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(transactionId,orderId).run();
-  return json({order:{id:orderId,packCount:count,amountXof:prices[count],status:"awaiting_payment",creationId},payment:{provider:"FedaPay",checkoutUrl,transactionId}},201);
+  return json({order:{id:orderId,packCount:count,amountXof:prices[count],status:"awaiting_payment",creationId:creation?.id||null},payment:{provider:"FedaPay",checkoutUrl,transactionId}},201);
  } catch(e) {
   await env.DB.prepare("UPDATE orders SET status='payment_error',updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(orderId).run();
   return json({error:"Impossible d'initialiser le paiement FedaPay.",detail:String(e.message||e).slice(0,240)},502);
