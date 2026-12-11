@@ -334,7 +334,7 @@ function TrackRow({track,playing,onPlay,onDownload}) {
       <div className="track-title-line"><strong>{track.title}</strong><span className={`status ${track.status==="Prête"?"ready":"pending"}`}>{track.status}</span></div>
       <span className="track-style">{track.style}</span>
       {track.audioUrl&&<div className="track-player">
-        <audio ref={audioRef} src={track.audioUrl} preload="metadata" onLoadedMetadata={e=>setDuration(e.currentTarget.duration||0)} onTimeUpdate={e=>setCurrentTime(e.currentTarget.currentTime)} onPlay={()=>setIsPlaying(true)} onPause={()=>setIsPlaying(false)} onEnded={()=>setIsPlaying(false)}/>
+        <audio ref={audioRef} src={track.audioUrl} preload="metadata" onLoadedMetadata={e=>setDuration(e.currentTarget.duration||0)} onTimeUpdate={e=>setCurrentTime(e.currentTarget.currentTime)} onPlay={e=>{document.querySelectorAll("audio").forEach(other=>{if(other!==e.currentTarget)other.pause();});setIsPlaying(true);}} onPause={()=>setIsPlaying(false)} onEnded={()=>setIsPlaying(false)}/>
         <div className="track-player-controls"><button className="player-toggle" onClick={toggle} aria-label={isPlaying?"Pause":"Lecture"}>{isPlaying?<Pause size={15}/>:<Play size={15}/>}</button><span className="player-time">{formatTime(currentTime)}</span><input className="player-seek" type="range" min="0" max={duration||100} step="0.1" value={duration?currentTime:0} onChange={seek} style={{"--player-progress":progress+"%"}} aria-label="Position dans la chanson"/><span className="player-time">{formatTime(duration)}</span></div>
       </div>}
     </div>
