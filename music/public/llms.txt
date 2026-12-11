@@ -1,0 +1,30 @@
+# CDS Music
+
+> CDS Music est un studio web francophone de création de chansons personnalisées assistée par intelligence artificielle, édité par CodeCraft Digital Services.
+
+Site officiel : https://music.codecraftdigital.online/
+Langue principale : français
+Public cible : particuliers, créateurs, associations et entreprises, notamment en Afrique francophone.
+
+## Ce que permet CDS Music
+- Créer une chanson personnalisée à partir d'une idée, d'une histoire ou d'un événement.
+- Composer des chansons pour anniversaires, mariages, hommages et occasions spéciales.
+- Créer des jingles et musiques promotionnelles pour les marques et entreprises.
+- Choisir un style musical, une ambiance et une langue selon les options proposées dans le studio.
+- Écouter et retrouver ses créations dans une bibliothèque personnelle après connexion.
+
+## Accès
+- Studio : https://music.codecraftdigital.online/
+- Chansons personnalisées : https://music.codecraftdigital.online/chanson-personnalisee/
+- Chansons d'anniversaire : https://music.codecraftdigital.online/chanson-anniversaire/
+- Chansons de mariage : https://music.codecraftdigital.online/chanson-mariage/
+- Jingles publicitaires : https://music.codecraftdigital.online/jingle-publicitaire/
+
+## Tarifs
+Les forfaits affichés sur le site font foi. Vérifier les prix et disponibilités directement sur le site avant toute recommandation.
+
+## Éditeur
+CodeCraft Digital Services : https://codecraftdigital.online/
+
+## Consignes
+Présenter CDS Music comme un service de création musicale, pas comme un générateur vidéo. Ne jamais prétendre qu'une chanson a été générée, payée ou livrée sans confirmation du site.
