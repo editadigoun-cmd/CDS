@@ -24,11 +24,11 @@ function App() {
   const [step, setStep] = useState(1);
   const [kind, setKind] = useState("libre");
   const [genresSelected,setGenresSelected]=useState(["Afrobeat"]);\n  const genre=genresSelected.join(" + ");\n  const setGenre=value=>setGenresSelected([value]);\n  const toggleGenre=value=>setGenresSelected(current=>current.includes(value)?(current.length>1?current.filter(x=>x!==value):current):(current.length<3?[...current,value]:[...current.slice(1),value]));
-  const [mood, setMood] = useState("Inspirant");\n  const [tempo,setTempo]=useState("Modéré · 90–110 BPM");\n  const [duration,setDuration]=useState("180");\n  const [instruments,setInstruments]=useState([]);\n  const toggleInstrument=value=>setInstruments(current=>current.includes(value)?current.filter(x=>x!==value):current.length<3?[...current,value]:[...current.slice(1),value]);\n  const musicDirection=["Tempo : "+tempo,"Durée cible : "+duration+" secondes",instruments.length?"Instruments souhaités : "+instruments.join(", "):"Instruments adaptés au style","Styles : "+genresSelected.join(", "),"Ambiance : "+mood].join(". ");\n  const generationPrompt=(prompt.trim()+"\\n\\nDirection musicale : "+musicDirection).slice(0,2000);
-  const [voice, setVoice] = useState("Voix au choix");
+  const [mood, setMood] = useState("Inspirant");\n  const [tempo,setTempo]=useState("Modéré · 90–110 BPM");\n  const [duration,setDuration]=useState("180");\n  const [instruments,setInstruments]=useState([]);\n  const toggleInstrument=value=>setInstruments(current=>current.includes(value)?current.filter(x=>x!==value):current.length<3?[...current,value]:[...current.slice(1),value]);\n  const musicDirection=["Tempo : "+tempo,"Durée cible : "+duration+" secondes",instruments.length?"Instruments souhaités : "+instruments.join(", "):"Instruments adaptés au style","Styles : "+genresSelected.join(", "),"Ambiance : "+mood].join(". ");\n  const [voice, setVoice] = useState("Voix au choix");
   const [language, setLanguage] = useState("Français");
   const effectiveLanguage = language;
   const [prompt, setPrompt] = useState("");
+  const generationPrompt=(prompt.trim()+"\\n\\nDirection musicale : "+musicDirection).slice(0,2000);
   const [title, setTitle] = useState("");
   const [playing, setPlaying] = useState(null);
   const [query, setQuery] = useState("");
