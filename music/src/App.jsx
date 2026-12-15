@@ -28,7 +28,7 @@ function App() {
   const [language, setLanguage] = useState("Français");
   const effectiveLanguage = language;
   const [prompt, setPrompt] = useState("");
-  const generationPrompt=(prompt.trim()+"\\n\\nDirection musicale : "+musicDirection).slice(0,2000);
+  const generationPrompt=(prompt.trim()+"\n\nDirection musicale : "+musicDirection).slice(0,2000);
   const [title, setTitle] = useState("");
   const [playing, setPlaying] = useState(null);
   const [query, setQuery] = useState("");
