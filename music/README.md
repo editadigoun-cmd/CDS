@@ -8,7 +8,7 @@ Application web CDS Music, déployée séparément sur Cloudflare Pages depuis c
 - Base de données : Cloudflare D1 (utilisateurs, sessions, créations, paroles, commandes, projets invités, réinitialisations et crédits).
 - Fichiers audio : Cloudflare R2.
 - Paroles : Cloudflare Workers AI avec `@cf/meta/llama-3.1-8b-instruct-fast` (modèle texte léger).
-- Audio : MiniMax Music 2.6 via l’API de file d’attente fal.ai (`fal-ai/minimax-music/v2.6`), appelée côté serveur depuis le Worker `cds-music-ai`.
+- Audio : Mureka 9.5 en moteur principal via Fal AI (`mureka/v9.5/generate/song` et `mureka/v9.5/generate/instrumental`), appelé côté serveur depuis le Worker `cds-music-ai`. MiniMax Music 2.6 (`fal-ai/minimax-music/v2.6`) reste le moteur de secours automatique si Mureka échoue.
 - Traitement en arrière-plan : Cloudflare Queues (`cds-music-generation`) avec file d'échec (`cds-music-generation-dlq`).
 - Paiements : FedaPay (XOF).
 - E-mails transactionnels : Brevo.
@@ -49,7 +49,7 @@ Liaisons :
 - File de génération : `MUSIC_GENERATION_QUEUE` (Cloudflare Queue `cds-music-generation`)
 
 
-Le Worker `cds-music-ai` possède les liaisons `AI`, `DB`, `AUDIO_BUCKET`, `FAL_KEY` et `MUSIC_GENERATION_QUEUE`. Il expose la rédaction des paroles via Workers AI et consomme la file `cds-music-generation` pour générer les chansons en arrière-plan via fal.ai. Le modèle texte est `@cf/meta/llama-3.1-8b-instruct-fast` ; le modèle audio est `fal-ai/minimax-music/v2.6`.
+Le Worker `cds-music-ai` possède les liaisons `AI`, `DB`, `AUDIO_BUCKET`, `FAL_KEY` et `MUSIC_GENERATION_QUEUE`. Il expose la rédaction des paroles via Workers AI et consomme la file `cds-music-generation` pour générer les chansons en arrière-plan via Fal AI. Le modèle texte est `@cf/meta/llama-3.1-8b-instruct-fast` ; le modèle audio principal est `mureka/v9.5`, avec `fal-ai/minimax-music/v2.6` comme secours automatique.
 
 ## Parcours fonctionnels
 - Inscription, connexion, déconnexion et réinitialisation de mot de passe.
@@ -79,7 +79,7 @@ Activer les notifications de transactions (approbation, annulation, déclin et r
 Dans Brevo, vérifier que l'expéditeur `editadigoun@gmail.com` est autorisé pour l'envoi. Les secrets sont gérés dans Cloudflare et ne doivent jamais être ajoutés au dépôt.
 
 ## Paiement et facturation de la génération audio
-- Le modèle audio `fal-ai/minimax-music/v2.6` est appelé directement par le Worker via l’API fal.ai avec le secret `FAL_KEY`. Le tarif affiché par fal.ai est de 0,15 USD par piste ; vérifier le tarif courant avant de modifier les prix CDS Music.
+- Le modèle audio principal `mureka/v9.5` est appelé par le Worker via l’API fal.ai avec le secret `FAL_KEY`. Le tarif Fal affiché est de 0,15 USD par chanson lorsque les paroles sont fournies et de 0,50 USD lorsque la génération se fait à partir d'un prompt seul. MiniMax Music 2.6 reste disponible comme secours automatique ; vérifier les tarifs Fal courants avant de modifier les prix CDS Music.
 - La génération audio est donc facturée par fal.ai, et non par Cloudflare AI Gateway. Le secret `FAL_KEY` ne doit jamais être exposé dans le navigateur ni commité dans GitHub.
 - Le modèle Llama utilisé pour les paroles relève de la facturation Workers AI en Neurons (allocation gratuite de 10 000 Neurons/jour, partagée par les modèles concernés).
 
